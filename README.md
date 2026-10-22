@@ -1,5 +1,7 @@
 # nyc-executive-orders
 
+### Live! view the corpus at https://betanyc.github.io/nyc-eo-explorer
+
 > 🚧 **Work in progress.** This project is in process: the corpus is usable today, but text quality, metadata, and coverage are still being refined, and data shapes may change. Nothing here should yet be treated as a complete or authoritative record. [Issues](../../issues) and contributions welcome.
 
 An open, complete, machine-readable archive of **New York City mayoral executive orders** — the public compilation the City is _legally required_ to maintain.
