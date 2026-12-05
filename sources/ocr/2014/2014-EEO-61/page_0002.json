@@ -1,0 +1,378 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        200,
+        196,
+        1526,
+        627
+      ],
+      "category": "Text",
+      "text": "§ 1. Pursuant to the powers vested in the Mayor of the City of New York by the laws of the State of New York and the City of New York, including but not limited to the New York Executive Law, the Charter and Administrative Code of the City of New York, and the common law authority to protect the public in the event of an emergency, I hereby extend the State of Emergency first declared in Executive Order 163 dated October 28, 2012, and subsequently extended most recently in Emergency Executive Order 54 dated July 20, 2014.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3072,
+          "min": -1.1529
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0004,
+          "min": -0.0004
+        },
+        "text": {
+          "n_tokens": 126,
+          "mean": -0.0005,
+          "min": -0.0381
+        }
+      },
+      "ink": {
+        "ink_px": 49715,
+        "area_px": 555560,
+        "density": 0.08949,
+        "chars": 527,
+        "chars_per_1k_ink": 10.6
+      }
+    },
+    {
+      "bbox": [
+        198,
+        659,
+        1524,
+        936
+      ],
+      "category": "Text",
+      "text": "§ 2. This State of Emergency has been extended because the damage from the storm, including widespread structural damage and debris, and the continued disruption of public transportation and other vital services such as heat, hot water and electricity in some areas, creates conditions that imperil the public safety.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2054,
+          "min": -1.2578
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 57,
+          "mean": -0.0005,
+          "min": -0.0244
+        }
+      },
+      "ink": {
+        "ink_px": 30355,
+        "area_px": 356592,
+        "density": 0.08513,
+        "chars": 317,
+        "chars_per_1k_ink": 10.44
+      }
+    },
+    {
+      "bbox": [
+        198,
+        966,
+        1521,
+        1088
+      ],
+      "category": "Text",
+      "text": "§ 3. This Proclamation shall be effective immediately. It shall remain in effect for thirty (30) days unless it is terminated or modified at an earlier date.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2004,
+          "min": -1.0569
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 35,
+          "mean": -0.0001,
+          "min": -0.0014
+        }
+      },
+      "ink": {
+        "ink_px": 14109,
+        "area_px": 158916,
+        "density": 0.08878,
+        "chars": 157,
+        "chars_per_1k_ink": 11.13
+      }
+    },
+    {
+      "bbox": [
+        927,
+        1195,
+        1341,
+        1276
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2452,
+          "min": -1.5297
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.3486,
+          "min": -0.3486
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 5045,
+        "area_px": 33866,
+        "density": 0.14897,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        907,
+        1276,
+        1094,
+        1353
+      ],
+      "category": "Caption",
+      "text": "Bill de Blasio\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.1693,
+          "min": -1.066
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.07,
+          "min": -0.07
+        },
+        "text": {
+          "n_tokens": 5,
+          "mean": -0.0003,
+          "min": -0.0007
+        }
+      },
+      "ink": {
+        "ink_px": 2125,
+        "area_px": 14399,
+        "density": 0.14758,
+        "chars": 20,
+        "chars_per_1k_ink": 9.41
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 401,
+    "content": {
+      "n_tokens": 223,
+      "mean": -0.0004,
+      "min": -0.0381,
+      "p05": -0.0002,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 143,
+          "token_id": 31608,
+          "logprob": -0.0381,
+          "text": " Emergency"
+        },
+        {
+          "index": 247,
+          "token_id": 16772,
+          "logprob": -0.0244,
+          "text": " imper"
+        },
+        {
+          "index": 35,
+          "token_id": 17851,
+          "logprob": -0.0218,
+          "text": "§"
+        },
+        {
+          "index": 56,
+          "token_id": 6872,
+          "logprob": -0.0028,
+          "text": " laws"
+        },
+        {
+          "index": 307,
+          "token_id": 26127,
+          "logprob": -0.0014,
+          "text": " thirty"
+        },
+        {
+          "index": 196,
+          "token_id": 17851,
+          "logprob": -0.0007,
+          "text": "§"
+        },
+        {
+          "index": 393,
+          "token_id": 27476,
+          "logprob": -0.0007,
+          "text": "Bill"
+        },
+        {
+          "index": 289,
+          "token_id": 17851,
+          "logprob": -0.0003,
+          "text": "§"
+        },
+        {
+          "index": 397,
+          "token_id": 85574,
+          "logprob": -0.0002,
+          "text": "Mayor"
+        },
+        {
+          "index": 244,
+          "token_id": 11450,
+          "logprob": -0.0002,
+          "text": " creates"
+        },
+        {
+          "index": 395,
+          "token_id": 92393,
+          "logprob": -0.0002,
+          "text": " Blasio"
+        },
+        {
+          "index": 396,
+          "token_id": 1699,
+          "logprob": -0.0002,
+          "text": "\\n"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 105,
+      "mean": -0.2178,
+      "min": -1.5297,
+      "p05": -1.0564,
+      "p50": -0.0001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 331,
+          "token_id": 22,
+          "logprob": -1.5297,
+          "text": "7"
+        },
+        {
+          "index": 184,
+          "token_id": 21,
+          "logprob": -1.2578,
+          "text": "6"
+        },
+        {
+          "index": 7,
+          "token_id": 15,
+          "logprob": -1.1529,
+          "text": "0"
+        },
+        {
+          "index": 12,
+          "token_id": 21,
+          "logprob": -1.0877,
+          "text": "6"
+        },
+        {
+          "index": 375,
+          "token_id": 19,
+          "logprob": -1.066,
+          "text": "4"
+        },
+        {
+          "index": 271,
+          "token_id": 16,
+          "logprob": -1.0569,
+          "text": "1"
+        },
+        {
+          "index": 349,
+          "token_id": 21,
+          "logprob": -1.0545,
+          "text": "6"
+        },
+        {
+          "index": 18,
+          "token_id": 21,
+          "logprob": -1.0364,
+          "text": "6"
+        },
+        {
+          "index": 179,
+          "token_id": 19,
+          "logprob": -1.0276,
+          "text": "4"
+        },
+        {
+          "index": 260,
+          "token_id": 23,
+          "logprob": -0.9986,
+          "text": "8"
+        },
+        {
+          "index": 277,
+          "token_id": 23,
+          "logprob": -0.9976,
+          "text": "8"
+        },
+        {
+          "index": 343,
+          "token_id": 16,
+          "logprob": -0.9905,
+          "text": "1"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 401,
+      "mean": -0.0574,
+      "min": -1.5297,
+      "p05": -0.6326,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 242.83,
+    "std": 47.77,
+    "dark_fraction": 0.04377
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 101569,
+    "rule_px": 0,
+    "covered_px": 101346,
+    "covered_fraction": 0.9978,
+    "uncovered_px": 223,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

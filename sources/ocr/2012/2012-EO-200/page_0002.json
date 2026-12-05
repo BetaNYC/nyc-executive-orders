@@ -1,0 +1,378 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        207,
+        203,
+        1495,
+        316
+      ],
+      "category": "Text",
+      "text": "work with relevant state and federal agencies and departments to clear debris and downed trees\nin affected areas, on both public and private property.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3195,
+          "min": -1.5501
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 28,
+          "mean": -0.014,
+          "min": -0.3886
+        }
+      },
+      "ink": {
+        "ink_px": 14534,
+        "area_px": 146148,
+        "density": 0.09945,
+        "chars": 150,
+        "chars_per_1k_ink": 10.32
+      }
+    },
+    {
+      "bbox": [
+        205,
+        357,
+        1525,
+        545
+      ],
+      "category": "List-item",
+      "text": "§ 2. City agencies shall enter private residential property as needed to remove debris in\naccordance with the Governor's order. Where necessary, such agencies shall utilize available\nprocedures under state and local law to gain access.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2826,
+          "min": -1.3968
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.3167,
+          "min": -0.6335
+        },
+        "text": {
+          "n_tokens": 47,
+          "mean": -0.0113,
+          "min": -0.5234
+        }
+      },
+      "ink": {
+        "ink_px": 21566,
+        "area_px": 242896,
+        "density": 0.08879,
+        "chars": 235,
+        "chars_per_1k_ink": 10.9
+      }
+    },
+    {
+      "bbox": [
+        205,
+        587,
+        1523,
+        778
+      ],
+      "category": "List-item",
+      "text": "§ 3. The Commissioner of the Business Integrity Commission is authorized to waive license and registration requirements for the collection, removal or disposal of trade waste where the Commissioner determines it is appropriate to do so to effectuate the purposes of this Order.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2539,
+          "min": -1.2492
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0003,
+          "min": -0.0006
+        },
+        "text": {
+          "n_tokens": 48,
+          "mean": -0.0017,
+          "min": -0.0789
+        }
+      },
+      "ink": {
+        "ink_px": 25942,
+        "area_px": 246772,
+        "density": 0.10513,
+        "chars": 277,
+        "chars_per_1k_ink": 10.68
+      }
+    },
+    {
+      "bbox": [
+        305,
+        818,
+        910,
+        853
+      ],
+      "category": "List-item",
+      "text": "§ 4. This order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.284,
+          "min": -1.2779
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0019,
+          "min": -0.0037
+        },
+        "text": {
+          "n_tokens": 11,
+          "mean": -0.0003,
+          "min": -0.0024
+        }
+      },
+      "ink": {
+        "ink_px": 4269,
+        "area_px": 21708,
+        "density": 0.19666,
+        "chars": 46,
+        "chars_per_1k_ink": 10.78
+      }
+    },
+    {
+      "bbox": [
+        1011,
+        931,
+        1497,
+        1084
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.3307,
+          "min": -1.5982
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0515,
+          "min": -0.0515
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 9961,
+        "area_px": 74536,
+        "density": 0.13364,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 311,
+    "content": {
+      "n_tokens": 134,
+      "mean": -0.0075,
+      "min": -0.5234,
+      "p05": -0.0014,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 116,
+          "token_id": 1699,
+          "logprob": -0.5234,
+          "text": "\\n"
+        },
+        {
+          "index": 51,
+          "token_id": 1699,
+          "logprob": -0.3886,
+          "text": "\\n"
+        },
+        {
+          "index": 197,
+          "token_id": 5723,
+          "logprob": -0.0789,
+          "text": " license"
+        },
+        {
+          "index": 99,
+          "token_id": 17851,
+          "logprob": -0.0051,
+          "text": "§"
+        },
+        {
+          "index": 182,
+          "token_id": 17851,
+          "logprob": -0.0029,
+          "text": "§"
+        },
+        {
+          "index": 52,
+          "token_id": 258,
+          "logprob": -0.0029,
+          "text": "in"
+        },
+        {
+          "index": 265,
+          "token_id": 17851,
+          "logprob": -0.0024,
+          "text": "§"
+        },
+        {
+          "index": 62,
+          "token_id": 1189,
+          "logprob": -0.0009,
+          "text": ".\""
+        },
+        {
+          "index": 117,
+          "token_id": 4475,
+          "logprob": -0.0009,
+          "text": "acc"
+        },
+        {
+          "index": 275,
+          "token_id": 1189,
+          "logprob": -0.0007,
+          "text": ".\""
+        },
+        {
+          "index": 135,
+          "token_id": 776,
+          "logprob": -0.0006,
+          "text": "pro"
+        },
+        {
+          "index": 145,
+          "token_id": 1189,
+          "logprob": -0.0003,
+          "text": ".\""
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 104,
+      "mean": -0.2789,
+      "min": -1.5982,
+      "p05": -1.3739,
+      "p50": -0.0007,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 295,
+          "token_id": 22,
+          "logprob": -1.5982,
+          "text": "7"
+        },
+        {
+          "index": 7,
+          "token_id": 22,
+          "logprob": -1.5501,
+          "text": "7"
+        },
+        {
+          "index": 12,
+          "token_id": 18,
+          "logprob": -1.5279,
+          "text": "3"
+        },
+        {
+          "index": 81,
+          "token_id": 20,
+          "logprob": -1.3968,
+          "text": "5"
+        },
+        {
+          "index": 18,
+          "token_id": 20,
+          "logprob": -1.3885,
+          "text": "5"
+        },
+        {
+          "index": 23,
+          "token_id": 21,
+          "logprob": -1.3835,
+          "text": "6"
+        },
+        {
+          "index": 75,
+          "token_id": 22,
+          "logprob": -1.3193,
+          "text": "7"
+        },
+        {
+          "index": 70,
+          "token_id": 20,
+          "logprob": -1.3188,
+          "text": "5"
+        },
+        {
+          "index": 86,
+          "token_id": 20,
+          "logprob": -1.288,
+          "text": "5"
+        },
+        {
+          "index": 252,
+          "token_id": 18,
+          "logprob": -1.2779,
+          "text": "3"
+        },
+        {
+          "index": 237,
+          "token_id": 20,
+          "logprob": -1.2615,
+          "text": "5"
+        },
+        {
+          "index": 153,
+          "token_id": 20,
+          "logprob": -1.2492,
+          "text": "5"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 311,
+      "mean": -0.0968,
+      "min": -1.5982,
+      "p05": -1.1437,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 246.61,
+    "std": 41.77,
+    "dark_fraction": 0.03098
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 76408,
+    "rule_px": 0,
+    "covered_px": 76272,
+    "covered_fraction": 0.99822,
+    "uncovered_px": 136,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

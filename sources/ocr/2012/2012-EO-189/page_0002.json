@@ -1,0 +1,281 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        217,
+        200,
+        1500,
+        1090
+      ],
+      "category": "Text",
+      "text": "of Transportation, New York City Housing Authority, Department of Housing Preservation and Development, Department of Design and Construction, Department of Homeless Services, Department of Correction, Department of Parks and Recreation, Department of Citywide Administrative Services, Office of Citywide Event Coordination and Management, Office of Labor Relations, School Construction Authority, Department of Education, Department of Information Technology and Telecommunications, Department for the Aging, Department of Small Business Services, Department of Consumer Affairs, Office of Media and Entertainment and Department of Cultural Affairs, Taxi and Limousine Commission, and other relevant departments and agencies, are directed, by and through themselves and others as needed, to undertake whatever activities and measures are needed, including revocation of street activity and other related event permits, to protect life and property or bring the emergency situation under control.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.3466,
+          "min": -1.8029
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0002,
+          "min": -0.0002
+        },
+        "text": {
+          "n_tokens": 163,
+          "mean": -0.0006,
+          "min": -0.1002
+        }
+      },
+      "ink": {
+        "ink_px": 92908,
+        "area_px": 1133586,
+        "density": 0.08196,
+        "chars": 996,
+        "chars_per_1k_ink": 10.72
+      }
+    },
+    {
+      "bbox": [
+        214,
+        1120,
+        1496,
+        1938
+      ],
+      "category": "Text",
+      "text": "§ 2. Re-occupation of commercial and residential buildings in Zone A. as defined by the Office of Emergency Management, shall take place in the following manner. The Commissioner of the Department of Buildings shall issue guidelines and directions for re-occupation of buildings in the various portions of Zone A. Such guidelines shall include what information, if any, owners of buildings must provide to the Department of Buildings prior to re-occupation. Owners, residents, employees of businesses, and other members of the public (other than authorized government personnel and essential emergency personnel) may re-occupy buildings in Zone A only upon determination by the Department of Buildings that re-occupation is permitted. The Commissioner of Buildings may also issue guidelines and directions for the re-occupancy of residential and commercial buildings damaged by the storm that are located outside of Zone A, as appropriate.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.27,
+          "min": -1.5303
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0015,
+          "min": -0.0015
+        },
+        "text": {
+          "n_tokens": 170,
+          "mean": -0.0021,
+          "min": -0.2519
+        }
+      },
+      "ink": {
+        "ink_px": 86425,
+        "area_px": 1040755,
+        "density": 0.08304,
+        "chars": 939,
+        "chars_per_1k_ink": 10.86
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 408,
+    "content": {
+      "n_tokens": 333,
+      "mean": -0.0014,
+      "min": -0.2519,
+      "p05": -0.0002,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 251,
+          "token_id": 13,
+          "logprob": -0.2519,
+          "text": "."
+        },
+        {
+          "index": 49,
+          "token_id": 323,
+          "logprob": -0.1002,
+          "text": " and"
+        },
+        {
+          "index": 236,
+          "token_id": 17851,
+          "logprob": -0.081,
+          "text": "§"
+        },
+        {
+          "index": 268,
+          "token_id": 13,
+          "logprob": -0.0125,
+          "text": "."
+        },
+        {
+          "index": 384,
+          "token_id": 23785,
+          "logprob": -0.0038,
+          "text": "occup"
+        },
+        {
+          "index": 242,
+          "token_id": 58262,
+          "logprob": -0.0026,
+          "text": "occupation"
+        },
+        {
+          "index": 252,
+          "token_id": 438,
+          "logprob": -0.0025,
+          "text": " as"
+        },
+        {
+          "index": 284,
+          "token_id": 58262,
+          "logprob": -0.0024,
+          "text": "occupation"
+        },
+        {
+          "index": 366,
+          "token_id": 58262,
+          "logprob": -0.0014,
+          "text": "occupation"
+        },
+        {
+          "index": 349,
+          "token_id": 23785,
+          "logprob": -0.0008,
+          "text": "occup"
+        },
+        {
+          "index": 60,
+          "token_id": 5379,
+          "logprob": -0.0008,
+          "text": " Home"
+        },
+        {
+          "index": 113,
+          "token_id": 369,
+          "logprob": -0.0007,
+          "text": " for"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 43,
+      "mean": -0.2931,
+      "min": -1.8029,
+      "p05": -1.5136,
+      "p50": -0.0013,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 22,
+          "logprob": -1.8029,
+          "text": "7"
+        },
+        {
+          "index": 18,
+          "token_id": 15,
+          "logprob": -1.5488,
+          "text": "0"
+        },
+        {
+          "index": 218,
+          "token_id": 21,
+          "logprob": -1.5303,
+          "text": "6"
+        },
+        {
+          "index": 12,
+          "token_id": 15,
+          "logprob": -1.3636,
+          "text": "0"
+        },
+        {
+          "index": 206,
+          "token_id": 19,
+          "logprob": -1.2605,
+          "text": "4"
+        },
+        {
+          "index": 224,
+          "token_id": 23,
+          "logprob": -1.1286,
+          "text": "8"
+        },
+        {
+          "index": 212,
+          "token_id": 15,
+          "logprob": -0.7487,
+          "text": "0"
+        },
+        {
+          "index": 23,
+          "token_id": 24,
+          "logprob": -0.6329,
+          "text": "9"
+        },
+        {
+          "index": 211,
+          "token_id": 17,
+          "logprob": -0.5766,
+          "text": "2"
+        },
+        {
+          "index": 24,
+          "token_id": 15,
+          "logprob": -0.4566,
+          "text": "0"
+        },
+        {
+          "index": 16,
+          "token_id": 20,
+          "logprob": -0.4287,
+          "text": "5"
+        },
+        {
+          "index": 10,
+          "token_id": 17,
+          "logprob": -0.3485,
+          "text": "2"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 408,
+      "mean": -0.0322,
+      "min": -1.8029,
+      "p05": -0.0215,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 233.11,
+    "std": 64.12,
+    "dark_fraction": 0.07923
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      791.76
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 179333,
+    "rule_px": 0,
+    "covered_px": 179333,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

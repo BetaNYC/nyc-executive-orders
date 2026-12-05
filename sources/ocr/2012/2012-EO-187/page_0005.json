@@ -1,0 +1,378 @@
+{
+  "page": 5,
+  "source_image": "page_0005.png",
+  "elements": [
+    {
+      "bbox": [
+        413,
+        204,
+        1526,
+        624
+      ],
+      "category": "List-item",
+      "text": "a. work by a Department of Housing Preservation and Development contractor or employee or another government contractor or employee related to storm damage on buildings for which the Department of Buildings records indicate a red placard has been issued and as to which the Commissioner of Buildings has issued an order to perform or arrange the performance of the emergency demolition pursuant to Administrative Code §28-215.1; and",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3662,
+          "min": -1.7753
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0011,
+          "min": -0.0022
+        },
+        "text": {
+          "n_tokens": 78,
+          "mean": -0.0004,
+          "min": -0.0234
+        }
+      },
+      "ink": {
+        "ink_px": 40897,
+        "area_px": 454615,
+        "density": 0.08996,
+        "chars": 432,
+        "chars_per_1k_ink": 10.56
+      }
+    },
+    {
+      "bbox": [
+        409,
+        664,
+        1522,
+        1550
+      ],
+      "category": "List-item",
+      "text": "b. work by the private owner and the owner's contractor that is related to storm damage on buildings for which the Department of Buildings records indicate a red placard has been issued and as to which the Commissioner of Buildings has (i) issued an order to perform or arrange the performance of the emergency demolition work pursuant to Administrative Code §28-215.1, (ii) determined that such work can be performed by the private owner and its contractor rather than by the City or its contractor and (iii) notified the Department of Housing Preservation and Development to hold execution of the work. The Commissioner shall impose such conditions and requirements as may be deemed appropriate for the safe and expeditious performance of the work by the owner and the owner's contractor and the owner and the owner's contractor shall comply with such conditions and requirements.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.3044,
+          "min": -1.413
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0009,
+          "min": -0.0017
+        },
+        "text": {
+          "n_tokens": 167,
+          "mean": -0.0005,
+          "min": -0.0701
+        }
+      },
+      "ink": {
+        "ink_px": 80871,
+        "area_px": 960498,
+        "density": 0.0842,
+        "chars": 882,
+        "chars_per_1k_ink": 10.91
+      }
+    },
+    {
+      "bbox": [
+        197,
+        1587,
+        1513,
+        1700
+      ],
+      "category": "List-item",
+      "text": "§ 5. This Order shall take effect immediately. It shall remain in effect for five (5) days unless it is terminated or modified at an earlier date.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2721,
+          "min": -1.47
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.2685,
+          "min": -0.5369
+        },
+        "text": {
+          "n_tokens": 33,
+          "mean": -0.001,
+          "min": -0.028
+        }
+      },
+      "ink": {
+        "ink_px": 12235,
+        "area_px": 145996,
+        "density": 0.0838,
+        "chars": 146,
+        "chars_per_1k_ink": 11.93
+      }
+    },
+    {
+      "bbox": [
+        887,
+        1812,
+        1478,
+        1992
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.3954,
+          "min": -1.7078
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0021,
+          "min": -0.0021
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 9681,
+        "area_px": 106200,
+        "density": 0.09116,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        902,
+        1897,
+        1215,
+        1970
+      ],
+      "category": "Caption",
+      "text": "Michael R. Bloomberg\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2749,
+          "min": -1.2928
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.2255,
+          "min": -0.2255
+        },
+        "text": {
+          "n_tokens": 6,
+          "mean": -0.0006,
+          "min": -0.002
+        }
+      },
+      "ink": {
+        "ink_px": 2918,
+        "area_px": 23162,
+        "density": 0.12598,
+        "chars": 26,
+        "chars_per_1k_ink": 8.91
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 467,
+    "content": {
+      "n_tokens": 284,
+      "mean": -0.0005,
+      "min": -0.0701,
+      "p05": -0.0004,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 168,
+          "token_id": 5557,
+          "logprob": -0.0701,
+          "text": " damage"
+        },
+        {
+          "index": 374,
+          "token_id": 320,
+          "logprob": -0.028,
+          "text": " ("
+        },
+        {
+          "index": 48,
+          "token_id": 476,
+          "logprob": -0.0234,
+          "text": " or"
+        },
+        {
+          "index": 356,
+          "token_id": 17851,
+          "logprob": -0.0049,
+          "text": "§"
+        },
+        {
+          "index": 458,
+          "token_id": 25516,
+          "logprob": -0.002,
+          "text": "Michael"
+        },
+        {
+          "index": 307,
+          "token_id": 6372,
+          "logprob": -0.0016,
+          "text": " owner"
+        },
+        {
+          "index": 195,
+          "token_id": 320,
+          "logprob": -0.0012,
+          "text": " ("
+        },
+        {
+          "index": 204,
+          "token_id": 30893,
+          "logprob": -0.0009,
+          "text": " arrange"
+        },
+        {
+          "index": 209,
+          "token_id": 12851,
+          "logprob": -0.0008,
+          "text": " emergency"
+        },
+        {
+          "index": 462,
+          "token_id": 1699,
+          "logprob": -0.0007,
+          "text": "\\n"
+        },
+        {
+          "index": 92,
+          "token_id": 30893,
+          "logprob": -0.0007,
+          "text": " arrange"
+        },
+        {
+          "index": 461,
+          "token_id": 36553,
+          "logprob": -0.0006,
+          "text": " Bloomberg"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 110,
+      "mean": -0.3055,
+      "min": -1.7753,
+      "p05": -1.4705,
+      "p50": -0.001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 18,
+          "logprob": -1.7753,
+          "text": "3"
+        },
+        {
+          "index": 414,
+          "token_id": 17,
+          "logprob": -1.7078,
+          "text": "2"
+        },
+        {
+          "index": 12,
+          "token_id": 19,
+          "logprob": -1.7044,
+          "text": "4"
+        },
+        {
+          "index": 23,
+          "token_id": 19,
+          "logprob": -1.5867,
+          "text": "4"
+        },
+        {
+          "index": 18,
+          "token_id": 21,
+          "logprob": -1.498,
+          "text": "6"
+        },
+        {
+          "index": 408,
+          "token_id": 23,
+          "logprob": -1.4709,
+          "text": "8"
+        },
+        {
+          "index": 337,
+          "token_id": 18,
+          "logprob": -1.47,
+          "text": "3"
+        },
+        {
+          "index": 402,
+          "token_id": 17,
+          "logprob": -1.4688,
+          "text": "2"
+        },
+        {
+          "index": 325,
+          "token_id": 22,
+          "logprob": -1.4533,
+          "text": "7"
+        },
+        {
+          "index": 396,
+          "token_id": 22,
+          "logprob": -1.4463,
+          "text": "7"
+        },
+        {
+          "index": 126,
+          "token_id": 19,
+          "logprob": -1.413,
+          "text": "4"
+        },
+        {
+          "index": 132,
+          "token_id": 17,
+          "logprob": -1.3452,
+          "text": "2"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 467,
+      "mean": -0.0733,
+      "min": -1.7753,
+      "p05": -0.6158,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 237.59,
+    "std": 59.18,
+    "dark_fraction": 0.06292
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 143778,
+    "rule_px": 0,
+    "covered_px": 143684,
+    "covered_fraction": 0.99935,
+    "uncovered_px": 94,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

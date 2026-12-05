@@ -1,0 +1,276 @@
+{
+  "page": 3,
+  "source_image": "page_0003.png",
+  "elements": [
+    {
+      "bbox": [
+        198,
+        202,
+        1505,
+        320
+      ],
+      "category": "Text",
+      "text": "§ 7. This Order shall take effect immediately. It shall remain in effect for five (5) days unless it is terminated or modified at an earlier date.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3681,
+          "min": -1.7603
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 33,
+          "mean": -0.0001,
+          "min": -0.0021
+        }
+      },
+      "ink": {
+        "ink_px": 7846,
+        "area_px": 153986,
+        "density": 0.05095,
+        "chars": 146,
+        "chars_per_1k_ink": 18.61
+      }
+    },
+    {
+      "bbox": [
+        878,
+        387,
+        1440,
+        680
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.4428,
+          "min": -1.7483
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0012,
+          "min": -0.0012
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 2769,
+        "area_px": 164934,
+        "density": 0.01679,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 101,
+    "content": {
+      "n_tokens": 33,
+      "mean": -0.0001,
+      "min": -0.0021,
+      "p05": -0.0001,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 35,
+          "token_id": 17851,
+          "logprob": -0.0021,
+          "text": "§"
+        },
+        {
+          "index": 55,
+          "token_id": 8,
+          "logprob": -0.0001,
+          "text": ")"
+        },
+        {
+          "index": 42,
+          "token_id": 1896,
+          "logprob": -0.0001,
+          "text": " take"
+        },
+        {
+          "index": 52,
+          "token_id": 4236,
+          "logprob": -0.0,
+          "text": " five"
+        },
+        {
+          "index": 57,
+          "token_id": 7241,
+          "logprob": -0.0,
+          "text": " unless"
+        },
+        {
+          "index": 40,
+          "token_id": 7217,
+          "logprob": -0.0,
+          "text": " Order"
+        },
+        {
+          "index": 48,
+          "token_id": 7146,
+          "logprob": -0.0,
+          "text": " remain"
+        },
+        {
+          "index": 44,
+          "token_id": 7069,
+          "logprob": -0.0,
+          "text": " immediately"
+        },
+        {
+          "index": 60,
+          "token_id": 31272,
+          "logprob": -0.0,
+          "text": " terminated"
+        },
+        {
+          "index": 62,
+          "token_id": 10807,
+          "logprob": -0.0,
+          "text": " modified"
+        },
+        {
+          "index": 67,
+          "token_id": 1189,
+          "logprob": -0.0,
+          "text": ".\""
+        },
+        {
+          "index": 53,
+          "token_id": 320,
+          "logprob": -0.0,
+          "text": " ("
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 40,
+      "mean": -0.3852,
+      "min": -1.7603,
+      "p05": -1.7192,
+      "p50": -0.0029,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 23,
+          "logprob": -1.7603,
+          "text": "8"
+        },
+        {
+          "index": 91,
+          "token_id": 15,
+          "logprob": -1.7483,
+          "text": "0"
+        },
+        {
+          "index": 18,
+          "token_id": 20,
+          "logprob": -1.7177,
+          "text": "5"
+        },
+        {
+          "index": 80,
+          "token_id": 22,
+          "logprob": -1.549,
+          "text": "7"
+        },
+        {
+          "index": 12,
+          "token_id": 17,
+          "logprob": -1.4669,
+          "text": "2"
+        },
+        {
+          "index": 75,
+          "token_id": 23,
+          "logprob": -1.4515,
+          "text": "8"
+        },
+        {
+          "index": 86,
+          "token_id": 15,
+          "logprob": -1.4503,
+          "text": "0"
+        },
+        {
+          "index": 23,
+          "token_id": 15,
+          "logprob": -1.0755,
+          "text": "0"
+        },
+        {
+          "index": 90,
+          "token_id": 23,
+          "logprob": -0.8419,
+          "text": "8"
+        },
+        {
+          "index": 74,
+          "token_id": 22,
+          "logprob": -0.4445,
+          "text": "7"
+        },
+        {
+          "index": 85,
+          "token_id": 19,
+          "logprob": -0.401,
+          "text": "4"
+        },
+        {
+          "index": 22,
+          "token_id": 17,
+          "logprob": -0.3892,
+          "text": "2"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 101,
+      "mean": -0.1584,
+      "min": -1.7603,
+      "p05": -1.4515,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 253.89,
+    "std": 12.8,
+    "dark_fraction": 0.00281
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      613.0,
+      787.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1498,
+      2187
+    ],
+    "ink_px": 10616,
+    "rule_px": 0,
+    "covered_px": 10615,
+    "covered_fraction": 0.99991,
+    "uncovered_px": 1,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

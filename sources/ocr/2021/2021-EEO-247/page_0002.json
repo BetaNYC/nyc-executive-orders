@@ -1,0 +1,310 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        187,
+        185,
+        1502,
+        270
+      ],
+      "category": "Text",
+      "text": "whichever occurs first. Additional declarations to extend the State of Emergency for additional\nperiods not to exceed thirty (30) days shall be issued if needed.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3009,
+          "min": -1.6074
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 33,
+          "mean": -0.013,
+          "min": -0.4287
+        }
+      },
+      "ink": {
+        "ink_px": 7567,
+        "area_px": 111026,
+        "density": 0.06816,
+        "chars": 161,
+        "chars_per_1k_ink": 21.28
+      }
+    },
+    {
+      "bbox": [
+        870,
+        274,
+        1199,
+        382
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3336,
+          "min": -1.577
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 2347,
+        "area_px": 35532,
+        "density": 0.06605,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        888,
+        385,
+        1088,
+        458
+      ],
+      "category": "Caption",
+      "text": "Bill de Blasio,\nMAYOR",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.226,
+          "min": -1.0792
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0182,
+          "min": -0.0182
+        },
+        "text": {
+          "n_tokens": 8,
+          "mean": -0.0009,
+          "min": -0.0036
+        }
+      },
+      "ink": {
+        "ink_px": 1238,
+        "area_px": 14800,
+        "density": 0.08365,
+        "chars": 21,
+        "chars_per_1k_ink": 16.96
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 144,
+    "content": {
+      "n_tokens": 41,
+      "mean": -0.0106,
+      "min": -0.4287,
+      "p05": -0.0025,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 50,
+          "token_id": 1699,
+          "logprob": -0.4287,
+          "text": "\\n"
+        },
+        {
+          "index": 137,
+          "token_id": 77,
+          "logprob": -0.0036,
+          "text": "n"
+        },
+        {
+          "index": 136,
+          "token_id": 26266,
+          "logprob": -0.0025,
+          "text": ",\\"
+        },
+        {
+          "index": 135,
+          "token_id": 92393,
+          "logprob": -0.0004,
+          "text": " Blasio"
+        },
+        {
+          "index": 51,
+          "token_id": 19304,
+          "logprob": -0.0002,
+          "text": "period"
+        },
+        {
+          "index": 133,
+          "token_id": 27476,
+          "logprob": -0.0002,
+          "text": "Bill"
+        },
+        {
+          "index": 36,
+          "token_id": 45569,
+          "logprob": -0.0001,
+          "text": "ichever"
+        },
+        {
+          "index": 139,
+          "token_id": 3022,
+          "logprob": -0.0001,
+          "text": "AY"
+        },
+        {
+          "index": 35,
+          "token_id": 1312,
+          "logprob": -0.0001,
+          "text": "wh"
+        },
+        {
+          "index": 47,
+          "token_id": 31608,
+          "logprob": -0.0001,
+          "text": " Emergency"
+        },
+        {
+          "index": 43,
+          "token_id": 13036,
+          "logprob": -0.0001,
+          "text": " extend"
+        },
+        {
+          "index": 37,
+          "token_id": 13666,
+          "logprob": -0.0,
+          "text": " occurs"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 60,
+      "mean": -0.2728,
+      "min": -1.6074,
+      "p05": -1.3564,
+      "p50": -0.0002,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 22,
+          "logprob": -1.6074,
+          "text": "7"
+        },
+        {
+          "index": 75,
+          "token_id": 15,
+          "logprob": -1.577,
+          "text": "0"
+        },
+        {
+          "index": 86,
+          "token_id": 24,
+          "logprob": -1.364,
+          "text": "9"
+        },
+        {
+          "index": 12,
+          "token_id": 20,
+          "logprob": -1.356,
+          "text": "5"
+        },
+        {
+          "index": 91,
+          "token_id": 17,
+          "logprob": -1.3408,
+          "text": "2"
+        },
+        {
+          "index": 18,
+          "token_id": 17,
+          "logprob": -1.1347,
+          "text": "2"
+        },
+        {
+          "index": 110,
+          "token_id": 20,
+          "logprob": -1.0792,
+          "text": "5"
+        },
+        {
+          "index": 80,
+          "token_id": 19,
+          "logprob": -0.9516,
+          "text": "4"
+        },
+        {
+          "index": 116,
+          "token_id": 23,
+          "logprob": -0.9134,
+          "text": "8"
+        },
+        {
+          "index": 105,
+          "token_id": 23,
+          "logprob": -0.7006,
+          "text": "8"
+        },
+        {
+          "index": 115,
+          "token_id": 23,
+          "logprob": -0.6932,
+          "text": "8"
+        },
+        {
+          "index": 74,
+          "token_id": 22,
+          "logprob": -0.6908,
+          "text": "7"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 144,
+      "mean": -0.1167,
+      "min": -1.6074,
+      "p05": -0.9459,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 254.43,
+    "std": 9.03,
+    "dark_fraction": 0.00171
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      611.76,
+      791.76
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 11269,
+    "rule_px": 0,
+    "covered_px": 11152,
+    "covered_fraction": 0.98962,
+    "uncovered_px": 117,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

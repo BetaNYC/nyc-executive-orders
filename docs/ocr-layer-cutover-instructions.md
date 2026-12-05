@@ -94,7 +94,14 @@ uv run --extra vlm-cuda python scripts/run_post1974_ocr.py \
 
 The first run measured 4h02m for 1,086 documents / 1,799 pages on an RTX 6000
 Ada with 4 workers. At 1,049 pages expect roughly **2.5 hours**, and size the
-rented time against `MAX_HOURS` in `execute-post-1974-ocr.sh` accordingly.
+rented time against `MAX_HOURS` in `run_full_vlm_post_1974.sh` accordingly.
+
+To run it on a rented DigitalOcean GPU instead of a local card, the wrapper
+passes the floor through:
+
+```bash
+./run_full_vlm_post_1974.sh --min-dark-fraction 0 --max-hours 5
+```
 
 Interrupting is safe; re-running resumes at the first missing page.
 

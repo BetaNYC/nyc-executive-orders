@@ -1,0 +1,315 @@
+{
+  "page": 16,
+  "source_image": "page_0016.png",
+  "elements": [
+    {
+      "bbox": [
+        226,
+        198,
+        825,
+        798
+      ],
+      "category": "Table",
+      "text": "<table><thead><tr><td>Zoning Resolution Section</td><td>Paragraph</td></tr></thead><tbody><tr><td>94-10</td><td></td></tr><tr><td>111-20</td><td>(c)</td></tr><tr><td>112-103</td><td></td></tr><tr><td>123-66</td><td></td></tr><tr><td>128-30</td><td></td></tr><tr><td>131-40</td><td></td></tr><tr><td>131-421</td><td>a(2)</td></tr><tr><td>131-423</td><td>a</td></tr><tr><td>131-431</td><td>a(1)</td></tr><tr><td>131-432</td><td>a</td></tr><tr><td>131-441</td><td>a(1)</td></tr><tr><td>131-443</td><td>a</td></tr><tr><td>131-45</td><td>a</td></tr></tbody></table>",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.3485,
+          "min": -1.5432
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.001,
+          "min": -0.001
+        },
+        "text": {
+          "n_tokens": 299,
+          "mean": -0.0024,
+          "min": -0.5236
+        }
+      },
+      "ink": {
+        "ink_px": 35791,
+        "area_px": 357604,
+        "density": 0.10009,
+        "chars": 560,
+        "chars_per_1k_ink": 15.65
+      }
+    },
+    {
+      "bbox": [
+        241,
+        873,
+        1375,
+        948
+      ],
+      "category": "List-item",
+      "text": "2. Provisions Suspended by Paragraph (i) of Subdivision (b) of Section 3 of this Executive Order",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3141,
+          "min": -1.4872
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.2947,
+          "min": -0.5894
+        },
+        "text": {
+          "n_tokens": 25,
+          "mean": -0.0063,
+          "min": -0.1418
+        }
+      },
+      "ink": {
+        "ink_px": 11966,
+        "area_px": 84750,
+        "density": 0.14119,
+        "chars": 96,
+        "chars_per_1k_ink": 8.02
+      }
+    },
+    {
+      "bbox": [
+        226,
+        986,
+        825,
+        1985
+      ],
+      "category": "Table",
+      "text": "<table><thead><tr><td>Zoning Resolution Section</td><td>Paragraph</td></tr></thead><tbody><tr><td>23-44</td><td>b (5)</td></tr><tr><td>23-44</td><td>b (5)</td></tr><tr><td>23-44</td><td>b (5)</td></tr><tr><td>23-631</td><td>a</td></tr><tr><td>23-631</td><td>b</td></tr><tr><td>23-631</td><td>c</td></tr><tr><td>23-631</td><td>d</td></tr><tr><td>23-631</td><td>e</td></tr><tr><td>23-631</td><td>f</td></tr><tr><td>23-631</td><td>g</td></tr><tr><td>23-631</td><td>h (3)</td></tr><tr><td>23-631</td><td>h (4)</td></tr><tr><td>23-632</td><td>a</td></tr><tr><td>23-633</td><td></td></tr><tr><td>23-634</td><td></td></tr><tr><td>23-64</td><td></td></tr><tr><td>23-651</td><td>b (2)</td></tr><tr><td>23-661</td><td></td></tr><tr><td>23-662</td><td></td></tr><tr><td>23-663</td><td></td></tr><tr><td>23-691</td><td></td></tr><tr><td>23-692</td><td></td></tr><tr><td>23-693</td><td></td></tr></tbody></table>",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2671,
+          "min": -1.4371
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0004,
+          "min": -0.0004
+        },
+        "text": {
+          "n_tokens": 493,
+          "mean": -0.0003,
+          "min": -0.0551
+        }
+      },
+      "ink": {
+        "ink_px": 55997,
+        "area_px": 595010,
+        "density": 0.09411,
+        "chars": 899,
+        "chars_per_1k_ink": 16.05
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 923,
+    "content": {
+      "n_tokens": 817,
+      "mean": -0.0012,
+      "min": -0.5236,
+      "p05": -0.0004,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 40,
+          "token_id": 1296,
+          "logprob": -0.5236,
+          "text": "td"
+        },
+        {
+          "index": 368,
+          "token_id": 17,
+          "logprob": -0.1418,
+          "text": "2"
+        },
+        {
+          "index": 35,
+          "token_id": 1784,
+          "logprob": -0.1272,
+          "text": "><"
+        },
+        {
+          "index": 468,
+          "token_id": 320,
+          "logprob": -0.0551,
+          "text": " ("
+        },
+        {
+          "index": 34,
+          "token_id": 2005,
+          "logprob": -0.0234,
+          "text": "table"
+        },
+        {
+          "index": 434,
+          "token_id": 1296,
+          "logprob": -0.0206,
+          "text": "td"
+        },
+        {
+          "index": 44,
+          "token_id": 11113,
+          "logprob": -0.0155,
+          "text": " Section"
+        },
+        {
+          "index": 919,
+          "token_id": 29,
+          "logprob": -0.0142,
+          "text": ">"
+        },
+        {
+          "index": 438,
+          "token_id": 11113,
+          "logprob": -0.0142,
+          "text": " Section"
+        },
+        {
+          "index": 391,
+          "token_id": 17880,
+          "logprob": -0.0128,
+          "text": " Executive"
+        },
+        {
+          "index": 738,
+          "token_id": 1472,
+          "logprob": -0.0061,
+          "text": "></"
+        },
+        {
+          "index": 41,
+          "token_id": 63416,
+          "logprob": -0.0055,
+          "text": ">Z"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 60,
+      "mean": -0.2984,
+      "min": -1.5432,
+      "p05": -1.4392,
+      "p50": -0.0001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 21,
+          "logprob": -1.5432,
+          "text": "6"
+        },
+        {
+          "index": 344,
+          "token_id": 18,
+          "logprob": -1.4872,
+          "text": "3"
+        },
+        {
+          "index": 17,
+          "token_id": 20,
+          "logprob": -1.4786,
+          "text": "5"
+        },
+        {
+          "index": 416,
+          "token_id": 20,
+          "logprob": -1.4371,
+          "text": "5"
+        },
+        {
+          "index": 350,
+          "token_id": 20,
+          "logprob": -1.411,
+          "text": "5"
+        },
+        {
+          "index": 405,
+          "token_id": 21,
+          "logprob": -1.3917,
+          "text": "6"
+        },
+        {
+          "index": 12,
+          "token_id": 23,
+          "logprob": -1.3154,
+          "text": "8"
+        },
+        {
+          "index": 339,
+          "token_id": 16,
+          "logprob": -1.2991,
+          "text": "1"
+        },
+        {
+          "index": 22,
+          "token_id": 23,
+          "logprob": -1.1988,
+          "text": "8"
+        },
+        {
+          "index": 400,
+          "token_id": 21,
+          "logprob": -1.1733,
+          "text": "6"
+        },
+        {
+          "index": 355,
+          "token_id": 23,
+          "logprob": -1.1072,
+          "text": "8"
+        },
+        {
+          "index": 410,
+          "token_id": 20,
+          "logprob": -1.0059,
+          "text": "5"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 923,
+      "mean": -0.0205,
+      "min": -1.5432,
+      "p05": -0.0018,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 243.05,
+    "std": 48.27,
+    "dark_fraction": 0.04484
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 105773,
+    "rule_px": 1503,
+    "covered_px": 103754,
+    "covered_fraction": 0.99505,
+    "uncovered_px": 516,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

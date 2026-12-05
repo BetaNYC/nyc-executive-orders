@@ -1,0 +1,349 @@
+{
+  "page": 4,
+  "source_image": "page_0004.png",
+  "elements": [
+    {
+      "bbox": [
+        648,
+        202,
+        1484,
+        390
+      ],
+      "category": "Text",
+      "text": "hazard applicable to the building location shown on the\nFEMA Advisory Base Flood Elevation Map and the FEMA\nFIRMs 360497/FEMA FIS 360497;",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3428,
+          "min": -1.5249
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0008,
+          "min": -0.0008
+        },
+        "text": {
+          "n_tokens": 45,
+          "mean": -0.0043,
+          "min": -0.082
+        }
+      },
+      "ink": {
+        "ink_px": 15270,
+        "area_px": 156792,
+        "density": 0.09739,
+        "chars": 137,
+        "chars_per_1k_ink": 8.97
+      }
+    },
+    {
+      "bbox": [
+        546,
+        431,
+        1482,
+        1004
+      ],
+      "category": "List-item",
+      "text": "ii. in V-Zones, the minimum elevation below which flood-damage-resistant materials must be used shall be the sum of:\n   (A) the Zoning Design Flood Elevation and (B) the difference between the Design Flood Elevation for flood-damage-resistant materials in Table 5-1, and the Design Flood Elevation for V Zones shown in Table 4-1, for the applicable structural occupancy category of ASCE 24, as amended by 1 RCNY 3606-04;",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.3102,
+          "min": -1.5932
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.001,
+          "min": -0.002
+        },
+        "text": {
+          "n_tokens": 109,
+          "mean": -0.0081,
+          "min": -0.5921
+        }
+      },
+      "ink": {
+        "ink_px": 40520,
+        "area_px": 532743,
+        "density": 0.07606,
+        "chars": 420,
+        "chars_per_1k_ink": 10.37
+      }
+    },
+    {
+      "bbox": [
+        541,
+        1045,
+        1478,
+        1542
+      ],
+      "category": "List-item",
+      "text": "iii. in V Zones, the minimum elevation of utilities and attendant equipment shall be the sum of: (A) the Zoning Design Flood Elevation and (B) the difference between the Design Flood Elevation for utilities and attendant equipment in Table 7-1, and the Design Flood Elevation for V Zones shown in Table 4-1, for the applicable structural occupancy category of ASCE 24, as amended by 1 RCNY 3606-04; and",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2583,
+          "min": -1.3218
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 101,
+          "mean": -0.0003,
+          "min": -0.0317
+        }
+      },
+      "ink": {
+        "ink_px": 38472,
+        "area_px": 462330,
+        "density": 0.08321,
+        "chars": 402,
+        "chars_per_1k_ink": 10.45
+      }
+    },
+    {
+      "bbox": [
+        537,
+        1584,
+        1470,
+        1928
+      ],
+      "category": "List-item",
+      "text": "iv. for all one- or two-family residences located in A Zones, all enclosures below the Zoning Design Flood Elevation with a vertical clearance of five feet or greater, except for wet-flood proofed enclosures for stairs and vestibules, shall be of an open lattice type construction.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2561,
+          "min": -1.3126
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0008,
+          "min": -0.0015
+        },
+        "text": {
+          "n_tokens": 60,
+          "mean": -0.0001,
+          "min": -0.0009
+        }
+      },
+      "ink": {
+        "ink_px": 25590,
+        "area_px": 318990,
+        "density": 0.08022,
+        "chars": 281,
+        "chars_per_1k_ink": 10.98
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 465,
+    "content": {
+      "n_tokens": 315,
+      "mean": -0.0035,
+      "min": -0.5921,
+      "p05": -0.0009,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 144,
+          "token_id": 256,
+          "logprob": -0.5921,
+          "text": "  "
+        },
+        {
+          "index": 142,
+          "token_id": 7190,
+          "logprob": -0.1271,
+          "text": ":\\"
+        },
+        {
+          "index": 45,
+          "token_id": 1699,
+          "logprob": -0.082,
+          "text": "\\n"
+        },
+        {
+          "index": 60,
+          "token_id": 21634,
+          "logprob": -0.079,
+          "text": "Ms"
+        },
+        {
+          "index": 117,
+          "token_id": 3808,
+          "logprob": -0.0633,
+          "text": "ii"
+        },
+        {
+          "index": 130,
+          "token_id": 1737,
+          "logprob": -0.0521,
+          "text": "-d"
+        },
+        {
+          "index": 277,
+          "token_id": 7096,
+          "logprob": -0.0317,
+          "text": " equipment"
+        },
+        {
+          "index": 118,
+          "token_id": 13,
+          "logprob": -0.0206,
+          "text": "."
+        },
+        {
+          "index": 59,
+          "token_id": 2801,
+          "logprob": -0.0184,
+          "text": "IR"
+        },
+        {
+          "index": 160,
+          "token_id": 6672,
+          "logprob": -0.0134,
+          "text": " difference"
+        },
+        {
+          "index": 79,
+          "token_id": 10892,
+          "logprob": -0.0069,
+          "text": ";\""
+        },
+        {
+          "index": 51,
+          "token_id": 468,
+          "logprob": -0.0048,
+          "text": " E"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 88,
+      "mean": -0.2673,
+      "min": -1.5932,
+      "p05": -1.4586,
+      "p50": -0.0002,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 87,
+          "token_id": 21,
+          "logprob": -1.5932,
+          "text": "6"
+        },
+        {
+          "index": 104,
+          "token_id": 19,
+          "logprob": -1.5309,
+          "text": "4"
+        },
+        {
+          "index": 18,
+          "token_id": 19,
+          "logprob": -1.5249,
+          "text": "4"
+        },
+        {
+          "index": 7,
+          "token_id": 23,
+          "logprob": -1.4964,
+          "text": "8"
+        },
+        {
+          "index": 12,
+          "token_id": 17,
+          "logprob": -1.4798,
+          "text": "2"
+        },
+        {
+          "index": 98,
+          "token_id": 17,
+          "logprob": -1.4191,
+          "text": "2"
+        },
+        {
+          "index": 251,
+          "token_id": 17,
+          "logprob": -1.3218,
+          "text": "2"
+        },
+        {
+          "index": 372,
+          "token_id": 22,
+          "logprob": -1.3126,
+          "text": "7"
+        },
+        {
+          "index": 384,
+          "token_id": 15,
+          "logprob": -1.2934,
+          "text": "0"
+        },
+        {
+          "index": 239,
+          "token_id": 20,
+          "logprob": -1.2782,
+          "text": "5"
+        },
+        {
+          "index": 245,
+          "token_id": 23,
+          "logprob": -1.2645,
+          "text": "8"
+        },
+        {
+          "index": 378,
+          "token_id": 19,
+          "logprob": -1.2569,
+          "text": "4"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 465,
+      "mean": -0.053,
+      "min": -1.5932,
+      "p05": -0.1396,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 240.66,
+    "std": 53.67,
+    "dark_fraction": 0.05293
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 119956,
+    "rule_px": 0,
+    "covered_px": 119852,
+    "covered_fraction": 0.99913,
+    "uncovered_px": 104,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

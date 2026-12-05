@@ -1,0 +1,344 @@
+{
+  "page": 4,
+  "source_image": "page_0004.png",
+  "elements": [
+    {
+      "bbox": [
+        458,
+        204,
+        1523,
+        394
+      ],
+      "category": "Text",
+      "text": "red placard has been issued and as to which the Commissioner of Buildings\nhas issued an order to perform or arrange the performance of the emergency\ndemolition pursuant to Administrative Code §28-215.1; and",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.345,
+          "min": -1.5675
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0006,
+          "min": -0.0006
+        },
+        "text": {
+          "n_tokens": 48,
+          "mean": -0.0111,
+          "min": -0.5244
+        }
+      },
+      "ink": {
+        "ink_px": 20265,
+        "area_px": 197790,
+        "density": 0.10246,
+        "chars": 206,
+        "chars_per_1k_ink": 10.17
+      }
+    },
+    {
+      "bbox": [
+        407,
+        434,
+        1518,
+        1316
+      ],
+      "category": "List-item",
+      "text": "b. work by the private owner and the owner's contractor that is related to storm damage on buildings for which the Department of Buildings records indicate a red placard has been issued and as to which the Commissioner of Buildings has (i) issued an order to perform or arrange the performance of the emergency demolition work pursuant to Administrative Code §28-215.1, (ii) determined that such work can be performed by the private owner and its contractor rather than by the City or its contractor and (iii) notified the Department of Housing Preservation and Development to hold execution of the work. The Commissioner shall impose such conditions and requirements as may be deemed appropriate for the safe and expeditious performance of the work by the owner and the owner's contractor and the owner and the owner's contractor shall comply with such conditions and requirements.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.3017,
+          "min": -1.5097
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0215,
+          "min": -0.0431
+        },
+        "text": {
+          "n_tokens": 167,
+          "mean": -0.0033,
+          "min": -0.5244
+        }
+      },
+      "ink": {
+        "ink_px": 84944,
+        "area_px": 957898,
+        "density": 0.08868,
+        "chars": 882,
+        "chars_per_1k_ink": 10.38
+      }
+    },
+    {
+      "bbox": [
+        193,
+        1356,
+        1508,
+        1466
+      ],
+      "category": "List-item",
+      "text": "§ 3. This Order shall take effect immediately. It shall remain in effect for five\n(5) days unless it is terminated or modified at an earlier date.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2564,
+          "min": -1.3898
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0362,
+          "min": -0.0724
+        },
+        "text": {
+          "n_tokens": 34,
+          "mean": -0.0192,
+          "min": -0.635
+        }
+      },
+      "ink": {
+        "ink_px": 13054,
+        "area_px": 143412,
+        "density": 0.09102,
+        "chars": 146,
+        "chars_per_1k_ink": 11.18
+      }
+    },
+    {
+      "bbox": [
+        896,
+        1582,
+        1474,
+        1738
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.3173,
+          "min": -1.5662
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0157,
+          "min": -0.0157
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 10731,
+        "area_px": 90012,
+        "density": 0.11922,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 394,
+    "content": {
+      "n_tokens": 249,
+      "mean": -0.007,
+      "min": -0.635,
+      "p05": -0.0005,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 343,
+          "token_id": 1699,
+          "logprob": -0.635,
+          "text": "\\n"
+        },
+        {
+          "index": 137,
+          "token_id": 5557,
+          "logprob": -0.5244,
+          "text": " damage"
+        },
+        {
+          "index": 49,
+          "token_id": 1699,
+          "logprob": -0.5244,
+          "text": "\\n"
+        },
+        {
+          "index": 325,
+          "token_id": 17851,
+          "logprob": -0.0158,
+          "text": "§"
+        },
+        {
+          "index": 274,
+          "token_id": 323,
+          "logprob": -0.0065,
+          "text": " and"
+        },
+        {
+          "index": 276,
+          "token_id": 6372,
+          "logprob": -0.0063,
+          "text": " owner"
+        },
+        {
+          "index": 35,
+          "token_id": 1151,
+          "logprob": -0.0043,
+          "text": "red"
+        },
+        {
+          "index": 65,
+          "token_id": 336,
+          "logprob": -0.0042,
+          "text": "em"
+        },
+        {
+          "index": 273,
+          "token_id": 6372,
+          "logprob": -0.0021,
+          "text": " owner"
+        },
+        {
+          "index": 286,
+          "token_id": 1189,
+          "logprob": -0.0012,
+          "text": ".\""
+        },
+        {
+          "index": 344,
+          "token_id": 7,
+          "logprob": -0.0008,
+          "text": "("
+        },
+        {
+          "index": 173,
+          "token_id": 30893,
+          "logprob": -0.0007,
+          "text": " arrange"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 87,
+      "mean": -0.2847,
+      "min": -1.5675,
+      "p05": -1.5398,
+      "p50": -0.0009,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 12,
+          "token_id": 19,
+          "logprob": -1.5675,
+          "text": "4"
+        },
+        {
+          "index": 18,
+          "token_id": 18,
+          "logprob": -1.5674,
+          "text": "3"
+        },
+        {
+          "index": 372,
+          "token_id": 17,
+          "logprob": -1.5662,
+          "text": "2"
+        },
+        {
+          "index": 378,
+          "token_id": 19,
+          "logprob": -1.5636,
+          "text": "4"
+        },
+        {
+          "index": 7,
+          "token_id": 23,
+          "logprob": -1.5527,
+          "text": "8"
+        },
+        {
+          "index": 90,
+          "token_id": 22,
+          "logprob": -1.5097,
+          "text": "7"
+        },
+        {
+          "index": 23,
+          "token_id": 19,
+          "logprob": -1.4566,
+          "text": "4"
+        },
+        {
+          "index": 366,
+          "token_id": 21,
+          "logprob": -1.4314,
+          "text": "6"
+        },
+        {
+          "index": 294,
+          "token_id": 18,
+          "logprob": -1.3898,
+          "text": "3"
+        },
+        {
+          "index": 107,
+          "token_id": 21,
+          "logprob": -1.3843,
+          "text": "6"
+        },
+        {
+          "index": 95,
+          "token_id": 19,
+          "logprob": -1.3802,
+          "text": "4"
+        },
+        {
+          "index": 312,
+          "token_id": 21,
+          "logprob": -1.2702,
+          "text": "6"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 394,
+      "mean": -0.0674,
+      "min": -1.5675,
+      "p05": -0.4623,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 240.01,
+    "std": 54.79,
+    "dark_fraction": 0.05637
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 129115,
+    "rule_px": 0,
+    "covered_px": 128994,
+    "covered_fraction": 0.99906,
+    "uncovered_px": 121,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

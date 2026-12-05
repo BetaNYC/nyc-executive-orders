@@ -1,0 +1,310 @@
+{
+  "page": 3,
+  "source_image": "page_0003.png",
+  "elements": [
+    {
+      "bbox": [
+        207,
+        203,
+        1530,
+        472
+      ],
+      "category": "Text",
+      "text": "has been issued a red placard by the Department of Buildings. Applications and permits for\nelectrical and plumbing work not associated with above mentioned alteration or new building\nwork shall be eligible for suspension of fees if the applicant submits certification by a NYC\nlicensed electrician or licensed plumber that such work is due to applicable storm damage.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3542,
+          "min": -1.6909
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 67,
+          "mean": -0.014,
+          "min": -0.9308
+        }
+      },
+      "ink": {
+        "ink_px": 33755,
+        "area_px": 347010,
+        "density": 0.09727,
+        "chars": 367,
+        "chars_per_1k_ink": 10.87
+      }
+    },
+    {
+      "bbox": [
+        207,
+        510,
+        1527,
+        625
+      ],
+      "category": "Text",
+      "text": "§ 3. This Order shall take effect immediately. It shall remain in effect for five\n(5) days unless it is terminated or modified at an earlier date.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2961,
+          "min": -1.436
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.1443,
+          "min": -0.1443
+        },
+        "text": {
+          "n_tokens": 34,
+          "mean": -0.0119,
+          "min": -0.3881
+        }
+      },
+      "ink": {
+        "ink_px": 12278,
+        "area_px": 148350,
+        "density": 0.08276,
+        "chars": 146,
+        "chars_per_1k_ink": 11.89
+      }
+    },
+    {
+      "bbox": [
+        912,
+        775,
+        1489,
+        931
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.4115,
+          "min": -1.6954
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.1453,
+          "min": -0.1453
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 10088,
+        "area_px": 89856,
+        "density": 0.11227,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 204,
+    "content": {
+      "n_tokens": 101,
+      "mean": -0.0133,
+      "min": -0.9308,
+      "p05": -0.0012,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 52,
+          "token_id": 59,
+          "logprob": -0.9308,
+          "text": "\\"
+        },
+        {
+          "index": 155,
+          "token_id": 1699,
+          "logprob": -0.3881,
+          "text": "\\n"
+        },
+        {
+          "index": 137,
+          "token_id": 17851,
+          "logprob": -0.0151,
+          "text": "§"
+        },
+        {
+          "index": 91,
+          "token_id": 88586,
+          "logprob": -0.0039,
+          "text": " plumber"
+        },
+        {
+          "index": 156,
+          "token_id": 7,
+          "logprob": -0.0015,
+          "text": "("
+        },
+        {
+          "index": 54,
+          "token_id": 767,
+          "logprob": -0.0012,
+          "text": "lect"
+        },
+        {
+          "index": 101,
+          "token_id": 1189,
+          "logprob": -0.0009,
+          "text": ".\""
+        },
+        {
+          "index": 86,
+          "token_id": 71711,
+          "logprob": -0.0006,
+          "text": "licensed"
+        },
+        {
+          "index": 85,
+          "token_id": 1699,
+          "logprob": -0.0003,
+          "text": "\\n"
+        },
+        {
+          "index": 87,
+          "token_id": 9072,
+          "logprob": -0.0002,
+          "text": " electric"
+        },
+        {
+          "index": 99,
+          "token_id": 13458,
+          "logprob": -0.0001,
+          "text": " storm"
+        },
+        {
+          "index": 84,
+          "token_id": 33285,
+          "logprob": -0.0001,
+          "text": " NYC"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 60,
+      "mean": -0.341,
+      "min": -1.6954,
+      "p05": -1.5061,
+      "p50": -0.013,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 183,
+          "token_id": 20,
+          "logprob": -1.6954,
+          "text": "5"
+        },
+        {
+          "index": 7,
+          "token_id": 22,
+          "logprob": -1.6909,
+          "text": "7"
+        },
+        {
+          "index": 12,
+          "token_id": 18,
+          "logprob": -1.6225,
+          "text": "3"
+        },
+        {
+          "index": 23,
+          "token_id": 17,
+          "logprob": -1.5,
+          "text": "2"
+        },
+        {
+          "index": 125,
+          "token_id": 20,
+          "logprob": -1.436,
+          "text": "5"
+        },
+        {
+          "index": 120,
+          "token_id": 22,
+          "logprob": -1.371,
+          "text": "7"
+        },
+        {
+          "index": 178,
+          "token_id": 17,
+          "logprob": -1.3313,
+          "text": "2"
+        },
+        {
+          "index": 194,
+          "token_id": 16,
+          "logprob": -1.2582,
+          "text": "1"
+        },
+        {
+          "index": 189,
+          "token_id": 24,
+          "logprob": -1.2356,
+          "text": "9"
+        },
+        {
+          "index": 114,
+          "token_id": 15,
+          "logprob": -1.0902,
+          "text": "0"
+        },
+        {
+          "index": 109,
+          "token_id": 22,
+          "logprob": -1.0887,
+          "text": "7"
+        },
+        {
+          "index": 18,
+          "token_id": 15,
+          "logprob": -1.0088,
+          "text": "0"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 204,
+      "mean": -0.107,
+      "min": -1.6954,
+      "p05": -1.0767,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 249.1,
+    "std": 34.4,
+    "dark_fraction": 0.022
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 56217,
+    "rule_px": 0,
+    "covered_px": 56121,
+    "covered_fraction": 0.99829,
+    "uncovered_px": 96,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

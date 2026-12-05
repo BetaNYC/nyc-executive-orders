@@ -1,0 +1,344 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        189,
+        185,
+        1394,
+        263
+      ],
+      "category": "Text",
+      "text": "Officer. The Chief Public Realm Officer shall convene and coordinate agency liaisons as necessary to accomplish their duties.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2925,
+          "min": -1.3887
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 23,
+          "mean": -0.001,
+          "min": -0.0177
+        }
+      },
+      "ink": {
+        "ink_px": 5145,
+        "area_px": 93536,
+        "density": 0.05501,
+        "chars": 125,
+        "chars_per_1k_ink": 24.3
+      }
+    },
+    {
+      "bbox": [
+        277,
+        298,
+        886,
+        336
+      ],
+      "category": "Text",
+      "text": "§ 4. This Order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.2219,
+          "min": -1.1616
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0298,
+          "min": -0.0298
+        },
+        "text": {
+          "n_tokens": 11,
+          "mean": -0.0001,
+          "min": -0.0007
+        }
+      },
+      "ink": {
+        "ink_px": 1992,
+        "area_px": 23673,
+        "density": 0.08415,
+        "chars": 46,
+        "chars_per_1k_ink": 23.09
+      }
+    },
+    {
+      "bbox": [
+        899,
+        364,
+        1322,
+        471
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3945,
+          "min": -1.6931
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0008,
+          "min": -0.0008
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 2536,
+        "area_px": 45154,
+        "density": 0.05616,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        891,
+        515,
+        1054,
+        592
+      ],
+      "category": "Caption",
+      "text": "Eric Adams\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2072,
+          "min": -1.1743
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0263,
+          "min": -0.0263
+        },
+        "text": {
+          "n_tokens": 4,
+          "mean": -0.0002,
+          "min": -0.0004
+        }
+      },
+      "ink": {
+        "ink_px": 851,
+        "area_px": 12628,
+        "density": 0.06739,
+        "chars": 16,
+        "chars_per_1k_ink": 18.8
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 175,
+    "content": {
+      "n_tokens": 38,
+      "mean": -0.0006,
+      "min": -0.0177,
+      "p05": -0.0021,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 35,
+          "token_id": 4596,
+          "logprob": -0.0177,
+          "text": "Off"
+        },
+        {
+          "index": 41,
+          "token_id": 41106,
+          "logprob": -0.0029,
+          "text": " Realm"
+        },
+        {
+          "index": 52,
+          "token_id": 5871,
+          "logprob": -0.0019,
+          "text": " necessary"
+        },
+        {
+          "index": 92,
+          "token_id": 17851,
+          "logprob": -0.0007,
+          "text": "§"
+        },
+        {
+          "index": 168,
+          "token_id": 49454,
+          "logprob": -0.0004,
+          "text": "Eric"
+        },
+        {
+          "index": 171,
+          "token_id": 85574,
+          "logprob": -0.0003,
+          "text": "Mayor"
+        },
+        {
+          "index": 49,
+          "token_id": 54816,
+          "logprob": -0.0002,
+          "text": " lia"
+        },
+        {
+          "index": 44,
+          "token_id": 10138,
+          "logprob": -0.0001,
+          "text": " conven"
+        },
+        {
+          "index": 99,
+          "token_id": 1896,
+          "logprob": -0.0001,
+          "text": " take"
+        },
+        {
+          "index": 54,
+          "token_id": 22054,
+          "logprob": -0.0001,
+          "text": " accomplish"
+        },
+        {
+          "index": 102,
+          "token_id": 1189,
+          "logprob": -0.0001,
+          "text": ".\""
+        },
+        {
+          "index": 39,
+          "token_id": 14344,
+          "logprob": -0.0,
+          "text": " Chief"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 79,
+      "mean": -0.2663,
+      "min": -1.6931,
+      "p05": -1.3893,
+      "p50": -0.0003,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 121,
+          "token_id": 17,
+          "logprob": -1.6931,
+          "text": "2"
+        },
+        {
+          "index": 115,
+          "token_id": 19,
+          "logprob": -1.6019,
+          "text": "4"
+        },
+        {
+          "index": 126,
+          "token_id": 16,
+          "logprob": -1.5183,
+          "text": "1"
+        },
+        {
+          "index": 110,
+          "token_id": 24,
+          "logprob": -1.3945,
+          "text": "9"
+        },
+        {
+          "index": 18,
+          "token_id": 19,
+          "logprob": -1.3887,
+          "text": "4"
+        },
+        {
+          "index": 7,
+          "token_id": 24,
+          "logprob": -1.3809,
+          "text": "9"
+        },
+        {
+          "index": 23,
+          "token_id": 18,
+          "logprob": -1.2672,
+          "text": "3"
+        },
+        {
+          "index": 145,
+          "token_id": 20,
+          "logprob": -1.1743,
+          "text": "5"
+        },
+        {
+          "index": 75,
+          "token_id": 21,
+          "logprob": -1.1616,
+          "text": "6"
+        },
+        {
+          "index": 12,
+          "token_id": 20,
+          "logprob": -1.1274,
+          "text": "5"
+        },
+        {
+          "index": 65,
+          "token_id": 22,
+          "logprob": -1.1267,
+          "text": "7"
+        },
+        {
+          "index": 156,
+          "token_id": 17,
+          "logprob": -0.9969,
+          "text": "2"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 175,
+      "mean": -0.1204,
+      "min": -1.6931,
+      "p05": -1.1377,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 254.21,
+    "std": 11.02,
+    "dark_fraction": 0.00269
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      611.88,
+      791.88
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 10947,
+    "rule_px": 188,
+    "covered_px": 10524,
+    "covered_fraction": 0.97816,
+    "uncovered_px": 235,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

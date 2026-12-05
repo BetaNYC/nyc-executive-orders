@@ -1,0 +1,344 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        217,
+        209,
+        1536,
+        328
+      ],
+      "category": "Text",
+      "text": "taxicabs; for-hire vehicles licensed by the Taxi and Limousine Commission; and commercial vehicles",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3223,
+          "min": -1.8462
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0012,
+          "min": -0.0012
+        },
+        "text": {
+          "n_tokens": 21,
+          "mean": -0.0185,
+          "min": -0.3869
+        }
+      },
+      "ink": {
+        "ink_px": 7575,
+        "area_px": 152915,
+        "density": 0.04954,
+        "chars": 98,
+        "chars_per_1k_ink": 12.94
+      }
+    },
+    {
+      "bbox": [
+        430,
+        362,
+        1060,
+        407
+      ],
+      "category": "Text",
+      "text": "§ 2. This Order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.1823,
+          "min": -1.0081
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.1432,
+          "min": -0.1432
+        },
+        "text": {
+          "n_tokens": 11,
+          "mean": -0.011,
+          "min": -0.1207
+        }
+      },
+      "ink": {
+        "ink_px": 3630,
+        "area_px": 28980,
+        "density": 0.12526,
+        "chars": 46,
+        "chars_per_1k_ink": 12.67
+      }
+    },
+    {
+      "bbox": [
+        918,
+        475,
+        1490,
+        727
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3062,
+          "min": -1.2092
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0005,
+          "min": -0.0005
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 9568,
+        "area_px": 144396,
+        "density": 0.06626,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        922,
+        553,
+        1242,
+        635
+      ],
+      "category": "Caption",
+      "text": "Michael R. Bloomberg\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.1445,
+          "min": -1.0548
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0013,
+          "min": -0.0013
+        },
+        "text": {
+          "n_tokens": 6,
+          "mean": -0.0006,
+          "min": -0.003
+        }
+      },
+      "ink": {
+        "ink_px": 2744,
+        "area_px": 26643,
+        "density": 0.10299,
+        "chars": 26,
+        "chars_per_1k_ink": 9.48
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 176,
+    "content": {
+      "n_tokens": 38,
+      "mean": -0.0135,
+      "min": -0.3869,
+      "p05": -0.0206,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 55,
+          "token_id": 11474,
+          "logprob": -0.3869,
+          "text": " vehicles"
+        },
+        {
+          "index": 91,
+          "token_id": 17851,
+          "logprob": -0.1207,
+          "text": "§"
+        },
+        {
+          "index": 167,
+          "token_id": 25516,
+          "logprob": -0.003,
+          "text": "Michael"
+        },
+        {
+          "index": 172,
+          "token_id": 85574,
+          "logprob": -0.0006,
+          "text": "Mayor"
+        },
+        {
+          "index": 48,
+          "token_id": 13589,
+          "logprob": -0.0004,
+          "text": " Lim"
+        },
+        {
+          "index": 35,
+          "token_id": 17616,
+          "logprob": -0.0002,
+          "text": "tax"
+        },
+        {
+          "index": 37,
+          "token_id": 3435,
+          "logprob": -0.0002,
+          "text": "abs"
+        },
+        {
+          "index": 98,
+          "token_id": 1896,
+          "logprob": -0.0002,
+          "text": " take"
+        },
+        {
+          "index": 41,
+          "token_id": 554,
+          "logprob": -0.0001,
+          "text": "ire"
+        },
+        {
+          "index": 170,
+          "token_id": 36553,
+          "logprob": -0.0001,
+          "text": " Bloomberg"
+        },
+        {
+          "index": 40,
+          "token_id": 2832,
+          "logprob": -0.0,
+          "text": "-h"
+        },
+        {
+          "index": 36,
+          "token_id": 292,
+          "logprob": -0.0,
+          "text": "ic"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 80,
+      "mean": -0.2287,
+      "min": -1.8462,
+      "p05": -1.0865,
+      "p50": -0.0013,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 22,
+          "logprob": -1.8462,
+          "text": "7"
+        },
+        {
+          "index": 18,
+          "token_id": 21,
+          "logprob": -1.3355,
+          "text": "6"
+        },
+        {
+          "index": 125,
+          "token_id": 22,
+          "logprob": -1.2092,
+          "text": "7"
+        },
+        {
+          "index": 114,
+          "token_id": 20,
+          "logprob": -1.1191,
+          "text": "5"
+        },
+        {
+          "index": 23,
+          "token_id": 23,
+          "logprob": -1.0848,
+          "text": "8"
+        },
+        {
+          "index": 139,
+          "token_id": 17,
+          "logprob": -1.0548,
+          "text": "2"
+        },
+        {
+          "index": 120,
+          "token_id": 15,
+          "logprob": -1.0111,
+          "text": "0"
+        },
+        {
+          "index": 79,
+          "token_id": 22,
+          "logprob": -1.0081,
+          "text": "7"
+        },
+        {
+          "index": 12,
+          "token_id": 24,
+          "logprob": -0.8574,
+          "text": "9"
+        },
+        {
+          "index": 68,
+          "token_id": 17,
+          "logprob": -0.6769,
+          "text": "2"
+        },
+        {
+          "index": 109,
+          "token_id": 23,
+          "logprob": -0.6488,
+          "text": "8"
+        },
+        {
+          "index": 108,
+          "token_id": 16,
+          "logprob": -0.6431,
+          "text": "1"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 176,
+      "mean": -0.107,
+      "min": -1.8462,
+      "p05": -0.722,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 252.15,
+    "std": 17.94,
+    "dark_fraction": 0.0064
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      613.92,
+      792.72
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1501,
+      2202
+    ],
+    "ink_px": 20773,
+    "rule_px": 0,
+    "covered_px": 20773,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        1003,
+        282,
+        1163,
+        357
+      ],
+      "category": "Text",
+      "text": "Eric Adams\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.3264,
+          "min": -1.5242
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.069,
+          "min": -0.069
+        },
+        "text": {
+          "n_tokens": 4,
+          "mean": -0.0037,
+          "min": -0.0141
+        }
+      },
+      "ink": {
+        "ink_px": 1325,
+        "area_px": 12160,
+        "density": 0.10896,
+        "chars": 16,
+        "chars_per_1k_ink": 12.08
+      }
+    },
+    {
+      "bbox": [
+        845,
+        2056,
+        862,
+        2081
+      ],
+      "category": "Page-footer",
+      "text": "2",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2104,
+          "min": -1.2516
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0005,
+          "min": -0.0007
+        },
+        "text": {
+          "n_tokens": 1,
+          "mean": -0.0004,
+          "min": -0.0004
+        }
+      },
+      "ink": {
+        "ink_px": 71,
+        "area_px": 442,
+        "density": 0.16063,
+        "chars": 1,
+        "chars_per_1k_ink": 14.08
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 81,
+    "content": {
+      "n_tokens": 5,
+      "mean": -0.003,
+      "min": -0.0141,
+      "p05": -0.0114,
+      "p50": -0.0004,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 36,
+          "token_id": 49454,
+          "logprob": -0.0141,
+          "text": "Eric"
+        },
+        {
+          "index": 77,
+          "token_id": 17,
+          "logprob": -0.0004,
+          "text": "2"
+        },
+        {
+          "index": 39,
+          "token_id": 85574,
+          "logprob": -0.0004,
+          "text": "Mayor"
+        },
+        {
+          "index": 38,
+          "token_id": 1699,
+          "logprob": -0.0001,
+          "text": "\\n"
+        },
+        {
+          "index": 37,
+          "token_id": 26234,
+          "logprob": -0.0,
+          "text": " Adams"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 43,
+      "mean": -0.2513,
+      "min": -1.5242,
+      "p05": -1.4331,
+      "p50": -0.0001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 13,
+          "token_id": 17,
+          "logprob": -1.5242,
+          "text": "2"
+        },
+        {
+          "index": 19,
+          "token_id": 18,
+          "logprob": -1.4457,
+          "text": "3"
+        },
+        {
+          "index": 8,
+          "token_id": 18,
+          "logprob": -1.4391,
+          "text": "3"
+        },
+        {
+          "index": 24,
+          "token_id": 22,
+          "logprob": -1.3796,
+          "text": "7"
+        },
+        {
+          "index": 53,
+          "token_id": 21,
+          "logprob": -1.2516,
+          "text": "6"
+        },
+        {
+          "index": 47,
+          "token_id": 20,
+          "logprob": -1.0826,
+          "text": "5"
+        },
+        {
+          "index": 64,
+          "token_id": 16,
+          "logprob": -0.9167,
+          "text": "1"
+        },
+        {
+          "index": 58,
+          "token_id": 17,
+          "logprob": -0.9026,
+          "text": "2"
+        },
+        {
+          "index": 12,
+          "token_id": 23,
+          "logprob": -0.2899,
+          "text": "8"
+        },
+        {
+          "index": 5,
+          "token_id": 16,
+          "logprob": -0.2524,
+          "text": "1"
+        },
+        {
+          "index": 23,
+          "token_id": 20,
+          "logprob": -0.1622,
+          "text": "5"
+        },
+        {
+          "index": 30,
+          "token_id": 1178,
+          "logprob": -0.069,
+          "text": "Text"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 81,
+      "mean": -0.1349,
+      "min": -1.5242,
+      "p05": -1.2516,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 254.8,
+    "std": 6.39,
+    "dark_fraction": 0.00076
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 1707,
+    "rule_px": 282,
+    "covered_px": 1396,
+    "covered_fraction": 0.97965,
+    "uncovered_px": 29,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

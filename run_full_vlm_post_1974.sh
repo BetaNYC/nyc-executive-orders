@@ -74,6 +74,7 @@ PROGRESS_EVERY=25
 LIMIT=""
 YEARS=()
 EO_IDS=()
+MIN_DARK_FRACTION=""
 MAX_HOURS=10
 
 SMOKE=false
@@ -259,6 +260,10 @@ Options:
   --quantization none|8bit|4bit
                           Default none, per the instructions' big-card advice.
   --progress-every N      Progress line every N documents (default 25).
+  --min-dark-fraction F   Passed to run_post1974_ocr.py. Use 0 for the
+                          OCR-layer run: sparse born-digital signature pages
+                          fall under the scan-calibrated floor and would be
+                          skipped as blank (docs/ocr-layer-cutover-instructions.md).
   --size SLUG             Droplet size. Default: the RTX 6000 Ada slug, resolved
                           from the live size list; smoke picks the cheapest GPU.
   --region SLUG           Droplet region. Default: first preferred region the
@@ -295,6 +300,7 @@ while [[ $# -gt 0 ]]; do
         --image)            DROPLET_IMAGE="$2"; shift 2 ;;
         --ssh-key)          SSH_KEY_FILE="$2"; shift 2 ;;
         --max-hours)        MAX_HOURS="$2"; shift 2 ;;
+        --min-dark-fraction) MIN_DARK_FRACTION="$2"; shift 2 ;;
         --no-fetch-renders) FETCH_RENDERS=false; shift ;;
         --keep-box)         KEEP_BOX=true; shift ;;
         --reuse)            REUSE="$2"; shift 2 ;;
@@ -451,6 +457,10 @@ phase_preflight() {
     for t in doctl jq rsync ssh ssh-keygen; do
         command -v "$t" >/dev/null || die "missing local tool: ${t}"
     done
+    # macOS ships openrsync as /usr/bin/rsync, which has no --info=. The upload
+    # and download both use it, so catch this before renting the GPU.
+    rsync --info=stats1 --version >/dev/null 2>&1 \
+        || die "rsync on PATH ($(command -v rsync)) does not support --info= (macOS openrsync). Run:  brew install rsync   and open a new shell"
     doctl account get >/dev/null 2>&1 \
         || die "doctl is not authenticated. Run:  doctl auth init"
     info "doctl account ok"
@@ -698,8 +708,20 @@ export PATH="\$HOME/.local/bin:\$PATH"
 uv --version
 
 cd '${REMOTE_REPO}'
+# Triton JIT-compiles a C helper against the interpreter's Python.h. The image's
+# system python3.12 ships without the -dev headers, so every page failed with
+# "Python.h: No such file or directory". uv's managed Python carries its headers.
+export UV_PYTHON_PREFERENCE=only-managed
 echo "--- syncing the vlm-cuda extra (torch, transformers, bitsandbytes)"
 uv sync --frozen --extra vlm-cuda
+
+echo "--- Python.h for triton:"
+uv run --extra vlm-cuda python -c "
+import os, sys, sysconfig
+h = os.path.join(sysconfig.get_paths()['include'], 'Python.h')
+print(sys.executable, h)
+sys.exit(0 if os.path.exists(h) else 'missing ' + h + ' -- triton cannot compile its CUDA helper')
+"
 
 echo "--- torch sees:"
 uv run --extra vlm-cuda python -c "import torch; print(torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else '')"
@@ -794,6 +816,7 @@ phase_ocr() {
     local args=(--device cuda --quantization "$QUANTIZATION" --workers "$WORKERS"
                 --progress-every "$PROGRESS_EVERY")
     [[ -n "$LIMIT" ]] && args+=(--limit "$LIMIT")
+    [[ -n "$MIN_DARK_FRACTION" ]] && args+=(--min-dark-fraction "$MIN_DARK_FRACTION")
     local y; for y in ${YEARS[@]+"${YEARS[@]}"}; do args+=(--year "$y"); done
     local e; for e in ${EO_IDS[@]+"${EO_IDS[@]}"}; do args+=(--eo-id "$e"); done
 

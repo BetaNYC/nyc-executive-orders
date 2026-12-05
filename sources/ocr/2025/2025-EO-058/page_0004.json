@@ -1,0 +1,378 @@
+{
+  "page": 4,
+  "source_image": "page_0004.png",
+  "elements": [
+    {
+      "bbox": [
+        182,
+        193,
+        1487,
+        281
+      ],
+      "category": "Text",
+      "text": "§ 5. WorkWell NYC shall provide annual reports on citywide workplace wellness activities and participation to the Mayor or the Deputy Mayor responsible for oversight of OLR.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3753,
+          "min": -1.7673
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0014,
+          "min": -0.0014
+        },
+        "text": {
+          "n_tokens": 33,
+          "mean": -0.0003,
+          "min": -0.0072
+        }
+      },
+      "ink": {
+        "ink_px": 11978,
+        "area_px": 113653,
+        "density": 0.10539,
+        "chars": 173,
+        "chars_per_1k_ink": 14.44
+      }
+    },
+    {
+      "bbox": [
+        284,
+        328,
+        930,
+        369
+      ],
+      "category": "Text",
+      "text": "§ 6. This Order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.324,
+          "min": -1.5673
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 11,
+          "mean": -0.0,
+          "min": -0.0002
+        }
+      },
+      "ink": {
+        "ink_px": 3039,
+        "area_px": 27132,
+        "density": 0.11201,
+        "chars": 46,
+        "chars_per_1k_ink": 15.14
+      }
+    },
+    {
+      "bbox": [
+        882,
+        443,
+        1309,
+        544
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3792,
+          "min": -1.9137
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0076,
+          "min": -0.0076
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 2463,
+        "area_px": 43981,
+        "density": 0.056,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        882,
+        552,
+        1041,
+        635
+      ],
+      "category": "Caption",
+      "text": "Eric Adams\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2401,
+          "min": -1.2771
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0015,
+          "min": -0.0015
+        },
+        "text": {
+          "n_tokens": 4,
+          "mean": -0.0002,
+          "min": -0.0005
+        }
+      },
+      "ink": {
+        "ink_px": 1336,
+        "area_px": 13356,
+        "density": 0.10003,
+        "chars": 16,
+        "chars_per_1k_ink": 11.98
+      }
+    },
+    {
+      "bbox": [
+        824,
+        2063,
+        844,
+        2092
+      ],
+      "category": "Page-footer",
+      "text": "4",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2389,
+          "min": -1.2358
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        }
+      },
+      "ink": {
+        "ink_px": 91,
+        "area_px": 600,
+        "density": 0.15167,
+        "chars": 1,
+        "chars_per_1k_ink": 10.99
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 223,
+    "content": {
+      "n_tokens": 49,
+      "mean": -0.0002,
+      "min": -0.0072,
+      "p05": -0.0003,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 35,
+          "token_id": 17851,
+          "logprob": -0.0072,
+          "text": "§"
+        },
+        {
+          "index": 178,
+          "token_id": 49454,
+          "logprob": -0.0005,
+          "text": "Eric"
+        },
+        {
+          "index": 181,
+          "token_id": 85574,
+          "logprob": -0.0003,
+          "text": "Mayor"
+        },
+        {
+          "index": 66,
+          "token_id": 20117,
+          "logprob": -0.0003,
+          "text": "LR"
+        },
+        {
+          "index": 40,
+          "token_id": 11395,
+          "logprob": -0.0002,
+          "text": "Well"
+        },
+        {
+          "index": 102,
+          "token_id": 17851,
+          "logprob": -0.0002,
+          "text": "§"
+        },
+        {
+          "index": 47,
+          "token_id": 3283,
+          "logprob": -0.0001,
+          "text": " city"
+        },
+        {
+          "index": 109,
+          "token_id": 1896,
+          "logprob": -0.0001,
+          "text": " take"
+        },
+        {
+          "index": 49,
+          "token_id": 26368,
+          "logprob": -0.0001,
+          "text": " workplace"
+        },
+        {
+          "index": 51,
+          "token_id": 7488,
+          "logprob": -0.0001,
+          "text": " activities"
+        },
+        {
+          "index": 56,
+          "token_id": 22093,
+          "logprob": -0.0,
+          "text": " Mayor"
+        },
+        {
+          "index": 41,
+          "token_id": 33285,
+          "logprob": -0.0,
+          "text": " NYC"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 101,
+      "mean": -0.2923,
+      "min": -1.9137,
+      "p05": -1.4493,
+      "p50": -0.0003,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 136,
+          "token_id": 19,
+          "logprob": -1.9137,
+          "text": "4"
+        },
+        {
+          "index": 12,
+          "token_id": 18,
+          "logprob": -1.7673,
+          "text": "3"
+        },
+        {
+          "index": 85,
+          "token_id": 15,
+          "logprob": -1.5673,
+          "text": "0"
+        },
+        {
+          "index": 18,
+          "token_id": 22,
+          "logprob": -1.5009,
+          "text": "7"
+        },
+        {
+          "index": 120,
+          "token_id": 17,
+          "logprob": -1.4562,
+          "text": "2"
+        },
+        {
+          "index": 7,
+          "token_id": 17,
+          "logprob": -1.4493,
+          "text": "2"
+        },
+        {
+          "index": 75,
+          "token_id": 19,
+          "logprob": -1.4272,
+          "text": "4"
+        },
+        {
+          "index": 23,
+          "token_id": 16,
+          "logprob": -1.3708,
+          "text": "1"
+        },
+        {
+          "index": 125,
+          "token_id": 18,
+          "logprob": -1.3683,
+          "text": "3"
+        },
+        {
+          "index": 155,
+          "token_id": 17,
+          "logprob": -1.2771,
+          "text": "2"
+        },
+        {
+          "index": 200,
+          "token_id": 19,
+          "logprob": -1.2358,
+          "text": "4"
+        },
+        {
+          "index": 80,
+          "token_id": 23,
+          "logprob": -1.2111,
+          "text": "8"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 223,
+      "mean": -0.1325,
+      "min": -1.9137,
+      "p05": -1.2078,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 253.46,
+    "std": 16.96,
+    "dark_fraction": 0.00532
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      604.8,
+      777.6
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      201,
+      0,
+      1478,
+      2160
+    ],
+    "ink_px": 18990,
+    "rule_px": 0,
+    "covered_px": 18907,
+    "covered_fraction": 0.99563,
+    "uncovered_px": 83,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

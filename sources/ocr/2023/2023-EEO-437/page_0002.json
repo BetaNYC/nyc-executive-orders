@@ -1,0 +1,310 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        193,
+        336,
+        1502,
+        490
+      ],
+      "category": "Text",
+      "text": "§ 3. This Emergency Executive Order shall take effect immediately. The State of Emergency shall remain in effect for a period not to exceed thirty (30) days or until rescinded, whichever occurs first. Additional declarations to extend the State of Emergency for additional periods not to exceed thirty (30) days shall be issued if needed.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3703,
+          "min": -1.6604
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 68,
+          "mean": -0.0015,
+          "min": -0.1003
+        }
+      },
+      "ink": {
+        "ink_px": 18516,
+        "area_px": 198814,
+        "density": 0.09313,
+        "chars": 338,
+        "chars_per_1k_ink": 18.25
+      }
+    },
+    {
+      "bbox": [
+        980,
+        518,
+        1408,
+        633
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3718,
+          "min": -1.4075
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 2740,
+        "area_px": 49105,
+        "density": 0.0558,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        994,
+        635,
+        1155,
+        710
+      ],
+      "category": "Caption",
+      "text": "Eric Adams\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2518,
+          "min": -1.3167
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0182,
+          "min": -0.0182
+        },
+        "text": {
+          "n_tokens": 4,
+          "mean": -0.0002,
+          "min": -0.0006
+        }
+      },
+      "ink": {
+        "ink_px": 1102,
+        "area_px": 12236,
+        "density": 0.09006,
+        "chars": 16,
+        "chars_per_1k_ink": 14.52
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 175,
+    "content": {
+      "n_tokens": 72,
+      "mean": -0.0014,
+      "min": -0.1003,
+      "p05": -0.0002,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 51,
+          "token_id": 31608,
+          "logprob": -0.1003,
+          "text": " Emergency"
+        },
+        {
+          "index": 35,
+          "token_id": 17851,
+          "logprob": -0.0016,
+          "text": "§"
+        },
+        {
+          "index": 168,
+          "token_id": 49454,
+          "logprob": -0.0006,
+          "text": "Eric"
+        },
+        {
+          "index": 171,
+          "token_id": 85574,
+          "logprob": -0.0003,
+          "text": "Mayor"
+        },
+        {
+          "index": 40,
+          "token_id": 31608,
+          "logprob": -0.0001,
+          "text": " Emergency"
+        },
+        {
+          "index": 77,
+          "token_id": 23208,
+          "logprob": -0.0001,
+          "text": " Additional"
+        },
+        {
+          "index": 74,
+          "token_id": 13666,
+          "logprob": -0.0001,
+          "text": " occurs"
+        },
+        {
+          "index": 44,
+          "token_id": 1896,
+          "logprob": -0.0,
+          "text": " take"
+        },
+        {
+          "index": 90,
+          "token_id": 12488,
+          "logprob": -0.0,
+          "text": " exceed"
+        },
+        {
+          "index": 80,
+          "token_id": 13036,
+          "logprob": -0.0,
+          "text": " extend"
+        },
+        {
+          "index": 169,
+          "token_id": 26234,
+          "logprob": -0.0,
+          "text": " Adams"
+        },
+        {
+          "index": 42,
+          "token_id": 7217,
+          "logprob": -0.0,
+          "text": " Order"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 60,
+      "mean": -0.315,
+      "min": -1.6604,
+      "p05": -1.4116,
+      "p50": -0.0009,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 18,
+          "token_id": 17,
+          "logprob": -1.6604,
+          "text": "2"
+        },
+        {
+          "index": 12,
+          "token_id": 21,
+          "logprob": -1.6401,
+          "text": "6"
+        },
+        {
+          "index": 7,
+          "token_id": 18,
+          "logprob": -1.4908,
+          "text": "3"
+        },
+        {
+          "index": 126,
+          "token_id": 18,
+          "logprob": -1.4075,
+          "text": "3"
+        },
+        {
+          "index": 23,
+          "token_id": 15,
+          "logprob": -1.3404,
+          "text": "0"
+        },
+        {
+          "index": 151,
+          "token_id": 20,
+          "logprob": -1.3167,
+          "text": "5"
+        },
+        {
+          "index": 110,
+          "token_id": 15,
+          "logprob": -1.1592,
+          "text": "0"
+        },
+        {
+          "index": 121,
+          "token_id": 23,
+          "logprob": -1.1396,
+          "text": "8"
+        },
+        {
+          "index": 156,
+          "token_id": 15,
+          "logprob": -1.1357,
+          "text": "0"
+        },
+        {
+          "index": 140,
+          "token_id": 19,
+          "logprob": -1.1211,
+          "text": "4"
+        },
+        {
+          "index": 145,
+          "token_id": 20,
+          "logprob": -1.0899,
+          "text": "5"
+        },
+        {
+          "index": 115,
+          "token_id": 23,
+          "logprob": -0.9432,
+          "text": "8"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 175,
+      "mean": -0.1086,
+      "min": -1.6604,
+      "p05": -1.1255,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 250.13,
+    "std": 22.49,
+    "dark_fraction": 0.01035
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 22358,
+    "rule_px": 0,
+    "covered_px": 22358,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

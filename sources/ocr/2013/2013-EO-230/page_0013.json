@@ -1,0 +1,349 @@
+{
+  "page": 13,
+  "source_image": "page_0013.png",
+  "elements": [
+    {
+      "bbox": [
+        650,
+        208,
+        1484,
+        319
+      ],
+      "category": "Text",
+      "text": "the minimum necessary to enable the reconstruction of the\nbuilding.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3167,
+          "min": -1.411
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.3133,
+          "min": -0.3133
+        },
+        "text": {
+          "n_tokens": 12,
+          "mean": -0.0335,
+          "min": -0.3876
+        }
+      },
+      "ink": {
+        "ink_px": 6668,
+        "area_px": 93184,
+        "density": 0.07156,
+        "chars": 67,
+        "chars_per_1k_ink": 10.05
+      }
+    },
+    {
+      "bbox": [
+        520,
+        360,
+        1484,
+        1006
+      ],
+      "category": "List-item",
+      "text": "ii. The provisions of Section 107-23 of the Zoning Resolution are suspended, insofar and to the extent that, as determined in writing by the Commissioner of Buildings a development on the zoning lot does not result in buildings or other structures that extend beyond the footprint of buildings or other structures existing on October 28, 2012. Such suspension shall not affect the terms of a certification previously made by the City Planning Commission pursuant to Section 107-23.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2846,
+          "min": -1.3478
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0014,
+          "min": -0.0028
+        },
+        "text": {
+          "n_tokens": 103,
+          "mean": -0.0014,
+          "min": -0.1129
+        }
+      },
+      "ink": {
+        "ink_px": 45302,
+        "area_px": 617923,
+        "density": 0.07331,
+        "chars": 481,
+        "chars_per_1k_ink": 10.62
+      }
+    },
+    {
+      "bbox": [
+        440,
+        1051,
+        1477,
+        1317
+      ],
+      "category": "List-item",
+      "text": "f. The following provisions apply to buildings existing as of October 28, 2012, located within waterfront blocks, that sustained substantial damage, as defined in Appendix G, due to the effects of Hurricane Sandy:",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2591,
+          "min": -1.277
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0002,
+          "min": -0.0005
+        },
+        "text": {
+          "n_tokens": 46,
+          "mean": -0.0001,
+          "min": -0.003
+        }
+      },
+      "ink": {
+        "ink_px": 20236,
+        "area_px": 274010,
+        "density": 0.07385,
+        "chars": 213,
+        "chars_per_1k_ink": 10.53
+      }
+    },
+    {
+      "bbox": [
+        520,
+        1359,
+        1473,
+        1858
+      ],
+      "category": "List-item",
+      "text": "i. The provisions of 62-50 through 62-59 of the Zoning Resolution (General Requirements for Visual Corridors and Waterfront Public Access Areas) and implementing provisions related thereto are suspended for such buildings that did not exceed 20,000 square feet of floor area prior to Hurricane Sandy, provided that, as determined in writing by the Commissioner of Buildings:",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2342,
+          "min": -1.3886
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0002,
+          "min": -0.0003
+        },
+        "text": {
+          "n_tokens": 83,
+          "mean": -0.0001,
+          "min": -0.0041
+        }
+      },
+      "ink": {
+        "ink_px": 36568,
+        "area_px": 472150,
+        "density": 0.07745,
+        "chars": 374,
+        "chars_per_1k_ink": 10.23
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 394,
+    "content": {
+      "n_tokens": 244,
+      "mean": -0.0023,
+      "min": -0.3876,
+      "p05": -0.0008,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 44,
+          "token_id": 1699,
+          "logprob": -0.3876,
+          "text": "\\n"
+        },
+        {
+          "index": 102,
+          "token_id": 525,
+          "logprob": -0.1129,
+          "text": " are"
+        },
+        {
+          "index": 85,
+          "token_id": 13,
+          "logprob": -0.0206,
+          "text": "."
+        },
+        {
+          "index": 46,
+          "token_id": 1189,
+          "logprob": -0.0082,
+          "text": ".\""
+        },
+        {
+          "index": 84,
+          "token_id": 3808,
+          "logprob": -0.008,
+          "text": "ii"
+        },
+        {
+          "index": 331,
+          "token_id": 37116,
+          "logprob": -0.0041,
+          "text": " Resolution"
+        },
+        {
+          "index": 45,
+          "token_id": 23296,
+          "logprob": -0.0039,
+          "text": "building"
+        },
+        {
+          "index": 237,
+          "token_id": 220,
+          "logprob": -0.003,
+          "text": " "
+        },
+        {
+          "index": 372,
+          "token_id": 6422,
+          "logprob": -0.0025,
+          "text": " floor"
+        },
+        {
+          "index": 35,
+          "token_id": 1782,
+          "logprob": -0.0024,
+          "text": "the"
+        },
+        {
+          "index": 309,
+          "token_id": 72,
+          "logprob": -0.0015,
+          "text": "i"
+        },
+        {
+          "index": 226,
+          "token_id": 13,
+          "logprob": -0.0009,
+          "text": "."
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 88,
+      "mean": -0.2544,
+      "min": -1.411,
+      "p05": -1.3155,
+      "p50": -0.0003,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 18,
+          "token_id": 19,
+          "logprob": -1.411,
+          "text": "4"
+        },
+        {
+          "index": 290,
+          "token_id": 18,
+          "logprob": -1.3886,
+          "text": "3"
+        },
+        {
+          "index": 12,
+          "token_id": 23,
+          "logprob": -1.3638,
+          "text": "8"
+        },
+        {
+          "index": 71,
+          "token_id": 21,
+          "logprob": -1.3478,
+          "text": "6"
+        },
+        {
+          "index": 65,
+          "token_id": 19,
+          "logprob": -1.3362,
+          "text": "4"
+        },
+        {
+          "index": 206,
+          "token_id": 22,
+          "logprob": -1.277,
+          "text": "7"
+        },
+        {
+          "index": 212,
+          "token_id": 22,
+          "logprob": -1.2326,
+          "text": "7"
+        },
+        {
+          "index": 296,
+          "token_id": 23,
+          "logprob": -1.1002,
+          "text": "8"
+        },
+        {
+          "index": 7,
+          "token_id": 15,
+          "logprob": -1.0691,
+          "text": "0"
+        },
+        {
+          "index": 200,
+          "token_id": 16,
+          "logprob": -1.0214,
+          "text": "1"
+        },
+        {
+          "index": 54,
+          "token_id": 15,
+          "logprob": -0.9815,
+          "text": "0"
+        },
+        {
+          "index": 194,
+          "token_id": 15,
+          "logprob": -0.9698,
+          "text": "0"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 394,
+      "mean": -0.0583,
+      "min": -1.411,
+      "p05": -0.4744,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 242.03,
+    "std": 51.2,
+    "dark_fraction": 0.04772
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 108936,
+    "rule_px": 0,
+    "covered_px": 108774,
+    "covered_fraction": 0.99851,
+    "uncovered_px": 162,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

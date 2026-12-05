@@ -1,0 +1,344 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        289,
+        185,
+        1496,
+        514
+      ],
+      "category": "Text",
+      "text": "Charter; Title 9 of the Rules of the City of New York (Procurement Policy Board Rules); and Sections 6-101 through 6-107.1, 6-108.1 through 6-121, and 6-124 through 6-129 of the New York City Administrative Code. Nothing herein shall preclude the DOC from complying with any portions of such laws or rules to the extent that the Commissioner determines that compliance will not interfere with the agency's emergency response and the DOC shall follow the process in Section 315 of the New York City Charter unless the Commissioner determines in writing that doing so will interfere with the agency's response.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2881,
+          "min": -1.4926
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 149,
+          "mean": -0.0004,
+          "min": -0.0549
+        }
+      },
+      "ink": {
+        "ink_px": 29463,
+        "area_px": 395458,
+        "density": 0.0745,
+        "chars": 608,
+        "chars_per_1k_ink": 20.64
+      }
+    },
+    {
+      "bbox": [
+        302,
+        535,
+        1212,
+        579
+      ],
+      "category": "Text",
+      "text": "§ 3. This Emergency Executive Order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2102,
+          "min": -1.1751
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0552,
+          "min": -0.0552
+        },
+        "text": {
+          "n_tokens": 13,
+          "mean": -0.0016,
+          "min": -0.0173
+        }
+      },
+      "ink": {
+        "ink_px": 3245,
+        "area_px": 39908,
+        "density": 0.08131,
+        "chars": 66,
+        "chars_per_1k_ink": 20.34
+      }
+    },
+    {
+      "bbox": [
+        981,
+        607,
+        1305,
+        714
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2878,
+          "min": -1.3109
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.001,
+          "min": -0.001
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 2130,
+        "area_px": 34884,
+        "density": 0.06106,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        991,
+        719,
+        1190,
+        793
+      ],
+      "category": "Caption",
+      "text": "Bill de Blasio,\nMAYOR",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.1685,
+          "min": -0.9753
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0621,
+          "min": -0.0621
+        },
+        "text": {
+          "n_tokens": 8,
+          "mean": -0.0014,
+          "min": -0.0074
+        }
+      },
+      "ink": {
+        "ink_px": 1216,
+        "area_px": 14726,
+        "density": 0.08258,
+        "chars": 21,
+        "chars_per_1k_ink": 17.27
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 308,
+    "content": {
+      "n_tokens": 170,
+      "mean": -0.0006,
+      "min": -0.0549,
+      "p05": -0.0002,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 145,
+          "token_id": 594,
+          "logprob": -0.0549,
+          "text": "'s"
+        },
+        {
+          "index": 219,
+          "token_id": 17851,
+          "logprob": -0.0173,
+          "text": "§"
+        },
+        {
+          "index": 300,
+          "token_id": 26266,
+          "logprob": -0.0074,
+          "text": ",\\"
+        },
+        {
+          "index": 56,
+          "token_id": 1215,
+          "logprob": -0.0068,
+          "text": ");"
+        },
+        {
+          "index": 301,
+          "token_id": 77,
+          "logprob": -0.0036,
+          "text": "n"
+        },
+        {
+          "index": 224,
+          "token_id": 31608,
+          "logprob": -0.0034,
+          "text": " Emergency"
+        },
+        {
+          "index": 35,
+          "token_id": 4768,
+          "logprob": -0.0011,
+          "text": "Char"
+        },
+        {
+          "index": 117,
+          "token_id": 857,
+          "logprob": -0.0003,
+          "text": "clude"
+        },
+        {
+          "index": 119,
+          "token_id": 60355,
+          "logprob": -0.0002,
+          "text": " DOC"
+        },
+        {
+          "index": 297,
+          "token_id": 27476,
+          "logprob": -0.0002,
+          "text": "Bill"
+        },
+        {
+          "index": 170,
+          "token_id": 26569,
+          "logprob": -0.0002,
+          "text": " determines"
+        },
+        {
+          "index": 51,
+          "token_id": 24508,
+          "logprob": -0.0002,
+          "text": "Proc"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 80,
+      "mean": -0.2282,
+      "min": -1.4926,
+      "p05": -1.2088,
+      "p50": -0.0007,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 12,
+          "token_id": 20,
+          "logprob": -1.4926,
+          "text": "5"
+        },
+        {
+          "index": 7,
+          "token_id": 24,
+          "logprob": -1.4254,
+          "text": "9"
+        },
+        {
+          "index": 244,
+          "token_id": 22,
+          "logprob": -1.3109,
+          "text": "7"
+        },
+        {
+          "index": 250,
+          "token_id": 20,
+          "logprob": -1.2096,
+          "text": "5"
+        },
+        {
+          "index": 255,
+          "token_id": 19,
+          "logprob": -1.2088,
+          "text": "4"
+        },
+        {
+          "index": 202,
+          "token_id": 17,
+          "logprob": -1.1751,
+          "text": "2"
+        },
+        {
+          "index": 239,
+          "token_id": 16,
+          "logprob": -0.9812,
+          "text": "1"
+        },
+        {
+          "index": 285,
+          "token_id": 18,
+          "logprob": -0.9753,
+          "text": "3"
+        },
+        {
+          "index": 18,
+          "token_id": 21,
+          "logprob": -0.9524,
+          "text": "6"
+        },
+        {
+          "index": 23,
+          "token_id": 19,
+          "logprob": -0.7181,
+          "text": "4"
+        },
+        {
+          "index": 6,
+          "token_id": 23,
+          "logprob": -0.6966,
+          "text": "8"
+        },
+        {
+          "index": 206,
+          "token_id": 22,
+          "logprob": -0.6932,
+          "text": "7"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 308,
+      "mean": -0.0596,
+      "min": -1.4926,
+      "p05": -0.5421,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 250.93,
+    "std": 24.47,
+    "dark_fraction": 0.01298
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      611.76,
+      791.76
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 36362,
+    "rule_px": 229,
+    "covered_px": 36054,
+    "covered_fraction": 0.99781,
+    "uncovered_px": 79,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

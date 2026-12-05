@@ -1,0 +1,368 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        203,
+        204,
+        1523,
+        465
+      ],
+      "category": "Text",
+      "text": "Charter and Administrative Code of the City of New York, and the common law authority to protect the public in the event of an emergency, I hereby extend the State of Emergency first declared in Executive Order 163 and extended in Executive Orders 186, 205, 225, 251, 282, 312, and 336.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3409,
+          "min": -1.6162
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 85,
+          "mean": -0.0075,
+          "min": -0.6344
+        }
+      },
+      "ink": {
+        "ink_px": 26342,
+        "area_px": 337212,
+        "density": 0.07812,
+        "chars": 286,
+        "chars_per_1k_ink": 10.86
+      }
+    },
+    {
+      "bbox": [
+        201,
+        512,
+        1521,
+        778
+      ],
+      "category": "Text",
+      "text": "§ 2. This State of Emergency has been extended because the damage from the storm, including widespread structural damage and debris, and the continued disruption of public transportation and other vital services such as heat, hot water and electricity in some areas, creates conditions that imperil the public safety.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2876,
+          "min": -1.2158
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.2259,
+          "min": -0.2259
+        },
+        "text": {
+          "n_tokens": 57,
+          "mean": -0.0012,
+          "min": -0.0581
+        }
+      },
+      "ink": {
+        "ink_px": 29643,
+        "area_px": 342380,
+        "density": 0.08658,
+        "chars": 317,
+        "chars_per_1k_ink": 10.69
+      }
+    },
+    {
+      "bbox": [
+        198,
+        820,
+        1518,
+        931
+      ],
+      "category": "Text",
+      "text": "§ 3. This Proclamation shall be effective immediately. It shall remain in effect for thirty (30) days unless it is terminated or modified at an earlier date.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2894,
+          "min": -1.1932
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 35,
+          "mean": -0.0001,
+          "min": -0.0027
+        }
+      },
+      "ink": {
+        "ink_px": 14122,
+        "area_px": 143412,
+        "density": 0.09847,
+        "chars": 157,
+        "chars_per_1k_ink": 11.12
+      }
+    },
+    {
+      "bbox": [
+        906,
+        1128,
+        1219,
+        1201
+      ],
+      "category": "Text",
+      "text": "Michael R. Bloomberg\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2816,
+          "min": -1.4816
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.2283,
+          "min": -0.2283
+        },
+        "text": {
+          "n_tokens": 6,
+          "mean": -0.0011,
+          "min": -0.0052
+        }
+      },
+      "ink": {
+        "ink_px": 3097,
+        "area_px": 23162,
+        "density": 0.13371,
+        "chars": 26,
+        "chars_per_1k_ink": 8.4
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 328,
+    "content": {
+      "n_tokens": 183,
+      "mean": -0.0039,
+      "min": -0.6344,
+      "p05": -0.0012,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 53,
+          "token_id": 6016,
+          "logprob": -0.6344,
+          "text": " protect"
+        },
+        {
+          "index": 155,
+          "token_id": 17851,
+          "logprob": -0.0581,
+          "text": "§"
+        },
+        {
+          "index": 206,
+          "token_id": 16772,
+          "logprob": -0.0066,
+          "text": " imper"
+        },
+        {
+          "index": 319,
+          "token_id": 25516,
+          "logprob": -0.0052,
+          "text": "Michael"
+        },
+        {
+          "index": 171,
+          "token_id": 13458,
+          "logprob": -0.0036,
+          "text": " storm"
+        },
+        {
+          "index": 265,
+          "token_id": 26127,
+          "logprob": -0.0027,
+          "text": " thirty"
+        },
+        {
+          "index": 35,
+          "token_id": 4768,
+          "logprob": -0.0023,
+          "text": "Char"
+        },
+        {
+          "index": 247,
+          "token_id": 17851,
+          "logprob": -0.0016,
+          "text": "§"
+        },
+        {
+          "index": 119,
+          "token_id": 1189,
+          "logprob": -0.0013,
+          "text": ".\""
+        },
+        {
+          "index": 323,
+          "token_id": 1699,
+          "logprob": -0.0012,
+          "text": "\\n"
+        },
+        {
+          "index": 63,
+          "token_id": 358,
+          "logprob": -0.0005,
+          "text": " I"
+        },
+        {
+          "index": 203,
+          "token_id": 11450,
+          "logprob": -0.0004,
+          "text": " creates"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 82,
+      "mean": -0.2904,
+      "min": -1.6162,
+      "p05": -1.4341,
+      "p50": -0.0001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 18,
+          "logprob": -1.6162,
+          "text": "3"
+        },
+        {
+          "index": 18,
+          "token_id": 18,
+          "logprob": -1.6124,
+          "text": "3"
+        },
+        {
+          "index": 12,
+          "token_id": 19,
+          "logprob": -1.5959,
+          "text": "4"
+        },
+        {
+          "index": 289,
+          "token_id": 21,
+          "logprob": -1.4816,
+          "text": "6"
+        },
+        {
+          "index": 23,
+          "token_id": 20,
+          "logprob": -1.4456,
+          "text": "5"
+        },
+        {
+          "index": 132,
+          "token_id": 17,
+          "logprob": -1.2158,
+          "text": "2"
+        },
+        {
+          "index": 235,
+          "token_id": 16,
+          "logprob": -1.1932,
+          "text": "1"
+        },
+        {
+          "index": 127,
+          "token_id": 16,
+          "logprob": -1.1849,
+          "text": "1"
+        },
+        {
+          "index": 295,
+          "token_id": 23,
+          "logprob": -1.1488,
+          "text": "8"
+        },
+        {
+          "index": 219,
+          "token_id": 23,
+          "logprob": -1.1376,
+          "text": "8"
+        },
+        {
+          "index": 143,
+          "token_id": 23,
+          "logprob": -1.1261,
+          "text": "8"
+        },
+        {
+          "index": 138,
+          "token_id": 16,
+          "logprob": -1.0625,
+          "text": "1"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 328,
+      "mean": -0.0749,
+      "min": -1.6162,
+      "p05": -0.6326,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 246.23,
+    "std": 42.14,
+    "dark_fraction": 0.03221
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 78129,
+    "rule_px": 3161,
+    "covered_px": 73204,
+    "covered_fraction": 0.97647,
+    "uncovered_px": 1764,
+    "uncovered_regions": [
+      {
+        "bbox": [
+          927,
+          1056,
+          1020,
+          1104
+        ],
+        "ink_px": 551
+      },
+      {
+        "bbox": [
+          1146,
+          1049,
+          1282,
+          1104
+        ],
+        "ink_px": 512
+      }
+    ],
+    "cell_px": 24
+  }
+}

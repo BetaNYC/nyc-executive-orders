@@ -1,0 +1,378 @@
+{
+  "page": 3,
+  "source_image": "page_0003.png",
+  "elements": [
+    {
+      "bbox": [
+        388,
+        200,
+        1500,
+        320
+      ],
+      "category": "List-item",
+      "text": "d. The Department of Consumer and Worker Protection is directed to conduct inspections as necessary, consistent with applicable law, to ensure all carriage horse owners and drivers comply with existing licensing requirements.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3245,
+          "min": -1.502
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0003,
+          "min": -0.0006
+        },
+        "text": {
+          "n_tokens": 36,
+          "mean": -0.0001,
+          "min": -0.0037
+        }
+      },
+      "ink": {
+        "ink_px": 16015,
+        "area_px": 133947,
+        "density": 0.11956,
+        "chars": 225,
+        "chars_per_1k_ink": 14.05
+      }
+    },
+    {
+      "bbox": [
+        289,
+        353,
+        901,
+        396
+      ],
+      "category": "Text",
+      "text": "§ 3. This Order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.2905,
+          "min": -1.344
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.6958,
+          "min": -0.6958
+        },
+        "text": {
+          "n_tokens": 11,
+          "mean": -0.0025,
+          "min": -0.0269
+        }
+      },
+      "ink": {
+        "ink_px": 3094,
+        "area_px": 26230,
+        "density": 0.11796,
+        "chars": 46,
+        "chars_per_1k_ink": 14.87
+      }
+    },
+    {
+      "bbox": [
+        886,
+        486,
+        1346,
+        588
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3549,
+          "min": -1.5877
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0032,
+          "min": -0.0032
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 2648,
+        "area_px": 46818,
+        "density": 0.05656,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        888,
+        590,
+        1051,
+        667
+      ],
+      "category": "Caption",
+      "text": "Eric Adams\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2345,
+          "min": -1.2463
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0142,
+          "min": -0.0142
+        },
+        "text": {
+          "n_tokens": 4,
+          "mean": -0.0003,
+          "min": -0.0006
+        }
+      },
+      "ink": {
+        "ink_px": 1349,
+        "area_px": 12792,
+        "density": 0.10546,
+        "chars": 16,
+        "chars_per_1k_ink": 11.86
+      }
+    },
+    {
+      "bbox": [
+        828,
+        2047,
+        850,
+        2077
+      ],
+      "category": "Page-footer",
+      "text": "3",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2139,
+          "min": -1.0888
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        }
+      },
+      "ink": {
+        "ink_px": 74,
+        "area_px": 713,
+        "density": 0.10379,
+        "chars": 1,
+        "chars_per_1k_ink": 13.51
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 227,
+    "content": {
+      "n_tokens": 52,
+      "mean": -0.0006,
+      "min": -0.0269,
+      "p05": -0.0005,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 106,
+          "token_id": 17851,
+          "logprob": -0.0269,
+          "text": "§"
+        },
+        {
+          "index": 49,
+          "token_id": 56974,
+          "logprob": -0.0037,
+          "text": " inspections"
+        },
+        {
+          "index": 182,
+          "token_id": 49454,
+          "logprob": -0.0006,
+          "text": "Eric"
+        },
+        {
+          "index": 185,
+          "token_id": 85574,
+          "logprob": -0.0004,
+          "text": "Mayor"
+        },
+        {
+          "index": 43,
+          "token_id": 33086,
+          "logprob": -0.0003,
+          "text": " Worker"
+        },
+        {
+          "index": 62,
+          "token_id": 15223,
+          "logprob": -0.0001,
+          "text": " horse"
+        },
+        {
+          "index": 36,
+          "token_id": 67,
+          "logprob": -0.0001,
+          "text": "d"
+        },
+        {
+          "index": 61,
+          "token_id": 51447,
+          "logprob": -0.0001,
+          "text": " carriage"
+        },
+        {
+          "index": 66,
+          "token_id": 25017,
+          "logprob": -0.0001,
+          "text": " comply"
+        },
+        {
+          "index": 223,
+          "token_id": 18,
+          "logprob": -0.0001,
+          "text": "3"
+        },
+        {
+          "index": 113,
+          "token_id": 1896,
+          "logprob": -0.0001,
+          "text": " take"
+        },
+        {
+          "index": 44,
+          "token_id": 19171,
+          "logprob": -0.0,
+          "text": " Protection"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 102,
+      "mean": -0.2705,
+      "min": -1.5877,
+      "p05": -1.2585,
+      "p50": -0.0004,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 135,
+          "token_id": 21,
+          "logprob": -1.5877,
+          "text": "6"
+        },
+        {
+          "index": 7,
+          "token_id": 23,
+          "logprob": -1.502,
+          "text": "8"
+        },
+        {
+          "index": 12,
+          "token_id": 15,
+          "logprob": -1.4546,
+          "text": "0"
+        },
+        {
+          "index": 124,
+          "token_id": 21,
+          "logprob": -1.4331,
+          "text": "6"
+        },
+        {
+          "index": 94,
+          "token_id": 21,
+          "logprob": -1.344,
+          "text": "6"
+        },
+        {
+          "index": 84,
+          "token_id": 18,
+          "logprob": -1.2591,
+          "text": "3"
+        },
+        {
+          "index": 165,
+          "token_id": 16,
+          "logprob": -1.2463,
+          "text": "1"
+        },
+        {
+          "index": 199,
+          "token_id": 22,
+          "logprob": -1.0888,
+          "text": "7"
+        },
+        {
+          "index": 204,
+          "token_id": 15,
+          "logprob": -1.0536,
+          "text": "0"
+        },
+        {
+          "index": 18,
+          "token_id": 15,
+          "logprob": -1.0141,
+          "text": "0"
+        },
+        {
+          "index": 79,
+          "token_id": 24,
+          "logprob": -0.9879,
+          "text": "9"
+        },
+        {
+          "index": 193,
+          "token_id": 23,
+          "logprob": -0.9742,
+          "text": "8"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 227,
+      "mean": -0.1217,
+      "min": -1.5877,
+      "p05": -0.9697,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 253.11,
+    "std": 18.8,
+    "dark_fraction": 0.00647
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 23180,
+    "rule_px": 0,
+    "covered_px": 23180,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

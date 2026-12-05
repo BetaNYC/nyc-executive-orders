@@ -1,0 +1,349 @@
+{
+  "page": 3,
+  "source_image": "page_0003.png",
+  "elements": [
+    {
+      "bbox": [
+        202,
+        202,
+        1522,
+        700
+      ],
+      "category": "Text",
+      "text": "as determined by the Department of Buildings. Applications and permits for demolition work, alteration work, and new building work and associated work permits and inspections, including for associated plumbing or electrical work, shall be eligible for suspension of fees if the building has been issued a red placard by the Department of Buildings. Applications and permits for electrical and plumbing work not associated with above mentioned alteration or new building work shall be eligible for suspension of fees if the applicant submits certification by a NYC licensed electrician or licensed plumber that such work is due to applicable storm damage.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3497,
+          "min": -1.5614
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 109,
+          "mean": -0.0004,
+          "min": -0.0337
+        }
+      },
+      "ink": {
+        "ink_px": 63504,
+        "area_px": 642124,
+        "density": 0.0989,
+        "chars": 654,
+        "chars_per_1k_ink": 10.3
+      }
+    },
+    {
+      "bbox": [
+        197,
+        740,
+        1520,
+        1081
+      ],
+      "category": "Text",
+      "text": "§ 3. Pursuant to the powers vested in me by paragraph g of subdivision 1 of section 24 of the New York Executive Law to suspend any local laws, ordinances or regulations, or parts thereof, which may prevent, hinder, or delay necessary action in coping with a disaster or recovery therefrom, I hereby suspend, subject to the provisions of section 4 of this order, the following provisions of law:",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2964,
+          "min": -1.3885
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.1438,
+          "min": -0.1438
+        },
+        "text": {
+          "n_tokens": 86,
+          "mean": -0.0012,
+          "min": -0.1018
+        }
+      },
+      "ink": {
+        "ink_px": 35434,
+        "area_px": 440572,
+        "density": 0.08043,
+        "chars": 395,
+        "chars_per_1k_ink": 11.15
+      }
+    },
+    {
+      "bbox": [
+        398,
+        1123,
+        1512,
+        1466
+      ],
+      "category": "List-item",
+      "text": "a. The requirement of Administrative Code §28-105.4.1 that an application for a permit be submitted within two business days after the commencement of the emergency work is suspended; provided that such an application shall be required to be submitted within 90 calendar days after the commencement of the emergency work.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2631,
+          "min": -1.3782
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0005,
+          "min": -0.0009
+        },
+        "text": {
+          "n_tokens": 65,
+          "mean": -0.0,
+          "min": -0.0015
+        }
+      },
+      "ink": {
+        "ink_px": 30945,
+        "area_px": 377300,
+        "density": 0.08202,
+        "chars": 321,
+        "chars_per_1k_ink": 10.37
+      }
+    },
+    {
+      "bbox": [
+        395,
+        1508,
+        1506,
+        1930
+      ],
+      "category": "List-item",
+      "text": "b. The requirements of Building Code (\"BC\") 3306.3.2 in so far as it requires that adjoining property owners be notified of upcoming demolition operations in writing not less than 10 days prior to the scheduled starting date of the demolition; provided that adjoining property owners shall be notified not less than 2 days prior to the scheduled starting date of demolition by posting the written notice on a conspicuous place at the adjoining property or properties.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.24,
+          "min": -1.361
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0043,
+          "min": -0.0086
+        },
+        "text": {
+          "n_tokens": 93,
+          "mean": -0.0003,
+          "min": -0.0265
+        }
+      },
+      "ink": {
+        "ink_px": 44160,
+        "area_px": 464363,
+        "density": 0.0951,
+        "chars": 467,
+        "chars_per_1k_ink": 10.58
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 502,
+    "content": {
+      "n_tokens": 353,
+      "mean": -0.0005,
+      "min": -0.1018,
+      "p05": -0.0002,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 180,
+          "token_id": 17851,
+          "logprob": -0.1018,
+          "text": "§"
+        },
+        {
+          "index": 49,
+          "token_id": 11,
+          "logprob": -0.0337,
+          "text": ","
+        },
+        {
+          "index": 414,
+          "token_id": 320,
+          "logprob": -0.0265,
+          "text": " ("
+        },
+        {
+          "index": 133,
+          "token_id": 88586,
+          "logprob": -0.0053,
+          "text": " plumber"
+        },
+        {
+          "index": 200,
+          "token_id": 3772,
+          "logprob": -0.0022,
+          "text": " section"
+        },
+        {
+          "index": 327,
+          "token_id": 11549,
+          "logprob": -0.0015,
+          "text": " permit"
+        },
+        {
+          "index": 433,
+          "token_id": 429,
+          "logprob": -0.0013,
+          "text": " that"
+        },
+        {
+          "index": 427,
+          "token_id": 304,
+          "logprob": -0.0007,
+          "text": " in"
+        },
+        {
+          "index": 235,
+          "token_id": 61982,
+          "logprob": -0.0007,
+          "text": " coping"
+        },
+        {
+          "index": 265,
+          "token_id": 2974,
+          "logprob": -0.0005,
+          "text": ":\""
+        },
+        {
+          "index": 112,
+          "token_id": 975,
+          "logprob": -0.0005,
+          "text": " work"
+        },
+        {
+          "index": 141,
+          "token_id": 13458,
+          "logprob": -0.0004,
+          "text": " storm"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 87,
+      "mean": -0.2677,
+      "min": -1.5614,
+      "p05": -1.3712,
+      "p50": -0.0001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 17,
+          "logprob": -1.5614,
+          "text": "2"
+        },
+        {
+          "index": 18,
+          "token_id": 17,
+          "logprob": -1.502,
+          "text": "2"
+        },
+        {
+          "index": 151,
+          "token_id": 22,
+          "logprob": -1.3885,
+          "text": "7"
+        },
+        {
+          "index": 279,
+          "token_id": 18,
+          "logprob": -1.3782,
+          "text": "3"
+        },
+        {
+          "index": 12,
+          "token_id": 17,
+          "logprob": -1.3748,
+          "text": "2"
+        },
+        {
+          "index": 285,
+          "token_id": 17,
+          "logprob": -1.363,
+          "text": "2"
+        },
+        {
+          "index": 376,
+          "token_id": 20,
+          "logprob": -1.361,
+          "text": "5"
+        },
+        {
+          "index": 168,
+          "token_id": 16,
+          "logprob": -1.3197,
+          "text": "1"
+        },
+        {
+          "index": 291,
+          "token_id": 21,
+          "logprob": -1.2755,
+          "text": "6"
+        },
+        {
+          "index": 388,
+          "token_id": 21,
+          "logprob": -1.2668,
+          "text": "6"
+        },
+        {
+          "index": 23,
+          "token_id": 15,
+          "logprob": -1.2146,
+          "text": "0"
+        },
+        {
+          "index": 162,
+          "token_id": 15,
+          "logprob": -1.2128,
+          "text": "0"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 502,
+      "mean": -0.0468,
+      "min": -1.5614,
+      "p05": -0.1017,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 233.95,
+    "std": 65.07,
+    "dark_fraction": 0.07625
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 174151,
+    "rule_px": 0,
+    "covered_px": 174043,
+    "covered_fraction": 0.99938,
+    "uncovered_px": 108,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

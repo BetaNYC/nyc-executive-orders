@@ -1,0 +1,310 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        215,
+        206,
+        1520,
+        550
+      ],
+      "category": "Text",
+      "text": "(other than authorized government personnel and essential emergency personnel) may re-\noccupy buildings in Zone A only upon determination by the Department of Buildings that re-\noccupation is permitted. The Commissioner of Buildings may also issue guidelines and\ndirections for the re-occupancy of residential and commercial buildings damaged by the storm\nthat are located outside of Zone A, as appropriate.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3386,
+          "min": -1.6771
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 77,
+          "mean": -0.0028,
+          "min": -0.1851
+        }
+      },
+      "ink": {
+        "ink_px": 38681,
+        "area_px": 441352,
+        "density": 0.08764,
+        "chars": 407,
+        "chars_per_1k_ink": 10.52
+      }
+    },
+    {
+      "bbox": [
+        405,
+        591,
+        1027,
+        626
+      ],
+      "category": "Section-header",
+      "text": "§ 2. This Order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2852,
+          "min": -1.4859
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.2439,
+          "min": -0.4879
+        },
+        "text": {
+          "n_tokens": 11,
+          "mean": -0.0012,
+          "min": -0.0069
+        }
+      },
+      "ink": {
+        "ink_px": 4350,
+        "area_px": 22320,
+        "density": 0.19489,
+        "chars": 46,
+        "chars_per_1k_ink": 10.57
+      }
+    },
+    {
+      "bbox": [
+        897,
+        775,
+        1421,
+        931
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3893,
+          "min": -1.5042
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0069,
+          "min": -0.0069
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 8476,
+        "area_px": 81588,
+        "density": 0.10389,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 191,
+    "content": {
+      "n_tokens": 88,
+      "mean": -0.0026,
+      "min": -0.1851,
+      "p05": -0.0048,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 47,
+          "token_id": 30529,
+          "logprob": -0.1851,
+          "text": "-\\"
+        },
+        {
+          "index": 147,
+          "token_id": 17851,
+          "logprob": -0.0069,
+          "text": "§"
+        },
+        {
+          "index": 48,
+          "token_id": 77,
+          "logprob": -0.0059,
+          "text": "n"
+        },
+        {
+          "index": 34,
+          "token_id": 11993,
+          "logprob": -0.0054,
+          "text": " \"("
+        },
+        {
+          "index": 82,
+          "token_id": 2866,
+          "logprob": -0.0048,
+          "text": "irection"
+        },
+        {
+          "index": 157,
+          "token_id": 1189,
+          "logprob": -0.0048,
+          "text": ".\""
+        },
+        {
+          "index": 49,
+          "token_id": 23785,
+          "logprob": -0.0036,
+          "text": "occup"
+        },
+        {
+          "index": 110,
+          "token_id": 1189,
+          "logprob": -0.0026,
+          "text": ".\""
+        },
+        {
+          "index": 88,
+          "token_id": 23785,
+          "logprob": -0.0022,
+          "text": "occup"
+        },
+        {
+          "index": 66,
+          "token_id": 77,
+          "logprob": -0.0019,
+          "text": "n"
+        },
+        {
+          "index": 67,
+          "token_id": 58262,
+          "logprob": -0.0014,
+          "text": "occupation"
+        },
+        {
+          "index": 151,
+          "token_id": 1096,
+          "logprob": -0.0005,
+          "text": " This"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 61,
+      "mean": -0.3237,
+      "min": -1.6771,
+      "p05": -1.4859,
+      "p50": -0.0069,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 20,
+          "logprob": -1.6771,
+          "text": "5"
+        },
+        {
+          "index": 12,
+          "token_id": 21,
+          "logprob": -1.5322,
+          "text": "6"
+        },
+        {
+          "index": 165,
+          "token_id": 22,
+          "logprob": -1.5042,
+          "text": "7"
+        },
+        {
+          "index": 118,
+          "token_id": 20,
+          "logprob": -1.4859,
+          "text": "5"
+        },
+        {
+          "index": 170,
+          "token_id": 20,
+          "logprob": -1.4277,
+          "text": "5"
+        },
+        {
+          "index": 181,
+          "token_id": 16,
+          "logprob": -1.3293,
+          "text": "1"
+        },
+        {
+          "index": 176,
+          "token_id": 16,
+          "logprob": -1.256,
+          "text": "1"
+        },
+        {
+          "index": 129,
+          "token_id": 22,
+          "logprob": -1.2555,
+          "text": "7"
+        },
+        {
+          "index": 134,
+          "token_id": 21,
+          "logprob": -1.1783,
+          "text": "6"
+        },
+        {
+          "index": 18,
+          "token_id": 15,
+          "logprob": -1.0768,
+          "text": "0"
+        },
+        {
+          "index": 123,
+          "token_id": 16,
+          "logprob": -0.9816,
+          "text": "1"
+        },
+        {
+          "index": 23,
+          "token_id": 15,
+          "logprob": -0.9568,
+          "text": "0"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 191,
+      "mean": -0.1049,
+      "min": -1.6771,
+      "p05": -1.0292,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 249.65,
+    "std": 32.9,
+    "dark_fraction": 0.01994
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 51564,
+    "rule_px": 0,
+    "covered_px": 51507,
+    "covered_fraction": 0.99889,
+    "uncovered_px": 57,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

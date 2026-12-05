@@ -1,0 +1,378 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        203,
+        191,
+        1511,
+        315
+      ],
+      "category": "Text",
+      "text": "§ 2. This Order incorporates any and all relevant provisions of Governor Executive Order No. 202 and subsequent orders issued by the Governor of New York State to address the State of Emergency declared in that Order pursuant to his powers under section 29-a of the Executive Law.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.335,
+          "min": -1.4903
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 58,
+          "mean": -0.0007,
+          "min": -0.0415
+        }
+      },
+      "ink": {
+        "ink_px": 12840,
+        "area_px": 161500,
+        "density": 0.0795,
+        "chars": 280,
+        "chars_per_1k_ink": 21.81
+      }
+    },
+    {
+      "bbox": [
+        203,
+        358,
+        1511,
+        702
+      ],
+      "category": "Text",
+      "text": "§ 3. I hereby direct the Fire Department of the City of New York, the New York City Police Department, the Department of Buildings, the Sheriff, and other agencies as needed to immediately enforce the directives set forth in this Order in accordance with their lawful enforcement authorities, including but not limited to Administrative Code sections 15-227(a), 28-105.10.1, and 28-201.1, and section 107.6 of the New York City Fire Code. Violations of the directives set forth in this Order may be issued as if they were violations under the New York City Health Code, title 24 Rules of the City of New York sections 3.07 and 3.11, and may be enforced as such by the Department of Health and Mental Hygiene or any other agency named in this section.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2082,
+          "min": -1.3227
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 186,
+          "mean": -0.0,
+          "min": -0.0013
+        }
+      },
+      "ink": {
+        "ink_px": 33629,
+        "area_px": 443156,
+        "density": 0.07589,
+        "chars": 750,
+        "chars_per_1k_ink": 22.3
+      }
+    },
+    {
+      "bbox": [
+        203,
+        745,
+        1511,
+        823
+      ],
+      "category": "Text",
+      "text": "§ 4. This Emergency Executive Order shall take effect immediately, and shall remain in effect for five (5) days unless it is terminated or modified at an earlier date.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.1204,
+          "min": -0.9521
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 35,
+          "mean": -0.0001,
+          "min": -0.0018
+        }
+      },
+      "ink": {
+        "ink_px": 6995,
+        "area_px": 102068,
+        "density": 0.06853,
+        "chars": 167,
+        "chars_per_1k_ink": 23.87
+      }
+    },
+    {
+      "bbox": [
+        968,
+        836,
+        1276,
+        937
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3307,
+          "min": -1.4015
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0013,
+          "min": -0.0013
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 910,
+        "area_px": 31108,
+        "density": 0.02925,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        1005,
+        941,
+        1197,
+        1013
+      ],
+      "category": "Caption",
+      "text": "Bill de Blasio,\nMAYOR",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2167,
+          "min": -1.0788
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0789,
+          "min": -0.0789
+        },
+        "text": {
+          "n_tokens": 8,
+          "mean": -0.0013,
+          "min": -0.0057
+        }
+      },
+      "ink": {
+        "ink_px": 1162,
+        "area_px": 14016,
+        "density": 0.08291,
+        "chars": 21,
+        "chars_per_1k_ink": 18.07
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 462,
+    "content": {
+      "n_tokens": 287,
+      "mean": -0.0002,
+      "min": -0.0415,
+      "p05": -0.0001,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 35,
+          "token_id": 17851,
+          "logprob": -0.0415,
+          "text": "§"
+        },
+        {
+          "index": 454,
+          "token_id": 26266,
+          "logprob": -0.0057,
+          "text": ",\\"
+        },
+        {
+          "index": 455,
+          "token_id": 77,
+          "logprob": -0.0047,
+          "text": "n"
+        },
+        {
+          "index": 354,
+          "token_id": 31608,
+          "logprob": -0.0018,
+          "text": " Emergency"
+        },
+        {
+          "index": 303,
+          "token_id": 10112,
+          "logprob": -0.0013,
+          "text": " Hy"
+        },
+        {
+          "index": 349,
+          "token_id": 17851,
+          "logprob": -0.0012,
+          "text": "§"
+        },
+        {
+          "index": 128,
+          "token_id": 17851,
+          "logprob": -0.0007,
+          "text": "§"
+        },
+        {
+          "index": 41,
+          "token_id": 51824,
+          "logprob": -0.0004,
+          "text": " incorporates"
+        },
+        {
+          "index": 166,
+          "token_id": 7069,
+          "logprob": -0.0003,
+          "text": " immediately"
+        },
+        {
+          "index": 240,
+          "token_id": 29455,
+          "logprob": -0.0003,
+          "text": " Viol"
+        },
+        {
+          "index": 207,
+          "token_id": 13,
+          "logprob": -0.0003,
+          "text": "."
+        },
+        {
+          "index": 451,
+          "token_id": 27476,
+          "logprob": -0.0003,
+          "text": "Bill"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 102,
+      "mean": -0.2306,
+      "min": -1.4903,
+      "p05": -1.3173,
+      "p50": -0.0001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 12,
+          "token_id": 16,
+          "logprob": -1.4903,
+          "text": "1"
+        },
+        {
+          "index": 18,
+          "token_id": 16,
+          "logprob": -1.4557,
+          "text": "1"
+        },
+        {
+          "index": 407,
+          "token_id": 22,
+          "logprob": -1.4015,
+          "text": "7"
+        },
+        {
+          "index": 391,
+          "token_id": 23,
+          "logprob": -1.3898,
+          "text": "8"
+        },
+        {
+          "index": 402,
+          "token_id": 21,
+          "logprob": -1.3482,
+          "text": "6"
+        },
+        {
+          "index": 116,
+          "token_id": 17,
+          "logprob": -1.3227,
+          "text": "2"
+        },
+        {
+          "index": 105,
+          "token_id": 23,
+          "logprob": -1.2154,
+          "text": "8"
+        },
+        {
+          "index": 7,
+          "token_id": 18,
+          "logprob": -1.2134,
+          "text": "3"
+        },
+        {
+          "index": 23,
+          "token_id": 20,
+          "logprob": -1.171,
+          "text": "5"
+        },
+        {
+          "index": 396,
+          "token_id": 21,
+          "logprob": -1.0882,
+          "text": "6"
+        },
+        {
+          "index": 422,
+          "token_id": 20,
+          "logprob": -1.0788,
+          "text": "5"
+        },
+        {
+          "index": 427,
+          "token_id": 16,
+          "logprob": -1.0282,
+          "text": "1"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 462,
+      "mean": -0.0511,
+      "min": -1.4903,
+      "p05": -0.2258,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 247.88,
+    "std": 31.5,
+    "dark_fraction": 0.02193
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      611.76,
+      791.76
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 55660,
+    "rule_px": 0,
+    "covered_px": 55536,
+    "covered_fraction": 0.99777,
+    "uncovered_px": 124,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

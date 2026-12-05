@@ -1,0 +1,310 @@
+{
+  "page": 3,
+  "source_image": "page_0003.png",
+  "elements": [
+    {
+      "bbox": [
+        228,
+        210,
+        1490,
+        329
+      ],
+      "category": "Text",
+      "text": "§ 3. This Order shall take effect immediately. It shall remain in effect for five\n(5) days unless it is terminated or modified at an earlier date.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3894,
+          "min": -1.5764
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 34,
+          "mean": -0.0173,
+          "min": -0.5853
+        }
+      },
+      "ink": {
+        "ink_px": 11425,
+        "area_px": 151920,
+        "density": 0.0752,
+        "chars": 146,
+        "chars_per_1k_ink": 12.78
+      }
+    },
+    {
+      "bbox": [
+        868,
+        469,
+        1382,
+        554
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3722,
+          "min": -1.4946
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 5318,
+        "area_px": 44376,
+        "density": 0.11984,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        885,
+        555,
+        1197,
+        633
+      ],
+      "category": "Caption",
+      "text": "Michael R. Bloomberg\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2582,
+          "min": -1.3387
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0052,
+          "min": -0.0052
+        },
+        "text": {
+          "n_tokens": 6,
+          "mean": -0.0017,
+          "min": -0.0097
+        }
+      },
+      "ink": {
+        "ink_px": 2755,
+        "area_px": 24727,
+        "density": 0.11142,
+        "chars": 26,
+        "chars_per_1k_ink": 9.44
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 143,
+    "content": {
+      "n_tokens": 40,
+      "mean": -0.0149,
+      "min": -0.5853,
+      "p05": -0.0025,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 53,
+          "token_id": 1699,
+          "logprob": -0.5853,
+          "text": "\\n"
+        },
+        {
+          "index": 134,
+          "token_id": 25516,
+          "logprob": -0.0097,
+          "text": "Michael"
+        },
+        {
+          "index": 35,
+          "token_id": 17851,
+          "logprob": -0.0022,
+          "text": "§"
+        },
+        {
+          "index": 137,
+          "token_id": 36553,
+          "logprob": -0.0003,
+          "text": " Bloomberg"
+        },
+        {
+          "index": 139,
+          "token_id": 85574,
+          "logprob": -0.0002,
+          "text": "Mayor"
+        },
+        {
+          "index": 54,
+          "token_id": 7,
+          "logprob": -0.0001,
+          "text": "("
+        },
+        {
+          "index": 42,
+          "token_id": 1896,
+          "logprob": -0.0001,
+          "text": " take"
+        },
+        {
+          "index": 52,
+          "token_id": 4236,
+          "logprob": -0.0,
+          "text": " five"
+        },
+        {
+          "index": 138,
+          "token_id": 1699,
+          "logprob": -0.0,
+          "text": "\\n"
+        },
+        {
+          "index": 51,
+          "token_id": 369,
+          "logprob": -0.0,
+          "text": " for"
+        },
+        {
+          "index": 61,
+          "token_id": 31272,
+          "logprob": -0.0,
+          "text": " terminated"
+        },
+        {
+          "index": 63,
+          "token_id": 10807,
+          "logprob": -0.0,
+          "text": " modified"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 60,
+      "mean": -0.323,
+      "min": -1.5764,
+      "p05": -1.4299,
+      "p50": -0.0005,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 23,
+          "logprob": -1.5764,
+          "text": "8"
+        },
+        {
+          "index": 18,
+          "token_id": 15,
+          "logprob": -1.5082,
+          "text": "0"
+        },
+        {
+          "index": 92,
+          "token_id": 19,
+          "logprob": -1.4946,
+          "text": "4"
+        },
+        {
+          "index": 87,
+          "token_id": 17,
+          "logprob": -1.4265,
+          "text": "2"
+        },
+        {
+          "index": 12,
+          "token_id": 15,
+          "logprob": -1.3748,
+          "text": "0"
+        },
+        {
+          "index": 111,
+          "token_id": 20,
+          "logprob": -1.3387,
+          "text": "5"
+        },
+        {
+          "index": 76,
+          "token_id": 23,
+          "logprob": -1.2764,
+          "text": "8"
+        },
+        {
+          "index": 23,
+          "token_id": 24,
+          "logprob": -1.2714,
+          "text": "9"
+        },
+        {
+          "index": 106,
+          "token_id": 20,
+          "logprob": -1.2579,
+          "text": "5"
+        },
+        {
+          "index": 122,
+          "token_id": 18,
+          "logprob": -1.2052,
+          "text": "3"
+        },
+        {
+          "index": 81,
+          "token_id": 24,
+          "logprob": -1.1843,
+          "text": "9"
+        },
+        {
+          "index": 117,
+          "token_id": 22,
+          "logprob": -1.0304,
+          "text": "7"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 143,
+      "mean": -0.1398,
+      "min": -1.5764,
+      "p05": -1.27,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 253.24,
+    "std": 18.53,
+    "dark_fraction": 0.00595
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      616.32,
+      795.36
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      205,
+      0,
+      1506,
+      2210
+    ],
+    "ink_px": 19498,
+    "rule_px": 0,
+    "covered_px": 19498,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

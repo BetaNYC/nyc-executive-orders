@@ -1,0 +1,349 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        776,
+        228,
+        959,
+        257
+      ],
+      "category": "Section-header",
+      "text": "# APPENDIX",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.2967,
+          "min": -1.2632
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0055,
+          "min": -0.011
+        },
+        "text": {
+          "n_tokens": 4,
+          "mean": -0.1599,
+          "min": -0.6395
+        }
+      },
+      "ink": {
+        "ink_px": 872,
+        "area_px": 5490,
+        "density": 0.15883,
+        "chars": 10,
+        "chars_per_1k_ink": 11.47
+      }
+    },
+    {
+      "bbox": [
+        212,
+        369,
+        1520,
+        473
+      ],
+      "category": "Text",
+      "text": "List of laws and regulations for which suspension continues for any facility subject to this order, including any operated by or on behalf of DSS or DHS, and any other facility existing on the effective date of this order:",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2466,
+          "min": -1.2539
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0707,
+          "min": -0.0707
+        },
+        "text": {
+          "n_tokens": 43,
+          "mean": -0.0021,
+          "min": -0.0876
+        }
+      },
+      "ink": {
+        "ink_px": 13872,
+        "area_px": 134925,
+        "density": 0.10281,
+        "chars": 222,
+        "chars_per_1k_ink": 16.0
+      }
+    },
+    {
+      "bbox": [
+        263,
+        517,
+        1512,
+        586
+      ],
+      "category": "List-item",
+      "text": "1. Sections 21-309 and 21-312 of the Administrative Code. (EEO No. 886, dated November 19, 2025, § 3, para. (d) and (g))",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2497,
+          "min": -1.26
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0009,
+          "min": -0.0018
+        },
+        "text": {
+          "n_tokens": 58,
+          "mean": -0.0001,
+          "min": -0.0008
+        }
+      },
+      "ink": {
+        "ink_px": 3039,
+        "area_px": 85215,
+        "density": 0.03566,
+        "chars": 120,
+        "chars_per_1k_ink": 39.49
+      }
+    },
+    {
+      "bbox": [
+        260,
+        627,
+        1335,
+        660
+      ],
+      "category": "List-item",
+      "text": "2. Sections 21-124. (EEO No. 886, dated November 19, 2025, § 3, para. (h)(i))",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2301,
+          "min": -1.3026
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0005,
+          "min": -0.001
+        },
+        "text": {
+          "n_tokens": 44,
+          "mean": -0.0003,
+          "min": -0.0037
+        }
+      },
+      "ink": {
+        "ink_px": 1893,
+        "area_px": 36414,
+        "density": 0.05199,
+        "chars": 77,
+        "chars_per_1k_ink": 40.68
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 293,
+    "content": {
+      "n_tokens": 149,
+      "mean": -0.005,
+      "min": -0.6395,
+      "p05": -0.0007,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 34,
+          "token_id": 5869,
+          "logprob": -0.6395,
+          "text": " \"#"
+        },
+        {
+          "index": 73,
+          "token_id": 852,
+          "logprob": -0.0876,
+          "text": "List"
+        },
+        {
+          "index": 256,
+          "token_id": 13,
+          "logprob": -0.0037,
+          "text": "."
+        },
+        {
+          "index": 289,
+          "token_id": 593,
+          "logprob": -0.0021,
+          "text": "))"
+        },
+        {
+          "index": 287,
+          "token_id": 2376,
+          "logprob": -0.0018,
+          "text": ")("
+        },
+        {
+          "index": 288,
+          "token_id": 72,
+          "logprob": -0.0015,
+          "text": "i"
+        },
+        {
+          "index": 286,
+          "token_id": 71,
+          "logprob": -0.0013,
+          "text": "h"
+        },
+        {
+          "index": 174,
+          "token_id": 13,
+          "logprob": -0.0008,
+          "text": "."
+        },
+        {
+          "index": 115,
+          "token_id": 2974,
+          "logprob": -0.0007,
+          "text": ":\""
+        },
+        {
+          "index": 205,
+          "token_id": 8,
+          "logprob": -0.0004,
+          "text": ")"
+        },
+        {
+          "index": 197,
+          "token_id": 16625,
+          "logprob": -0.0004,
+          "text": " §"
+        },
+        {
+          "index": 198,
+          "token_id": 220,
+          "logprob": -0.0003,
+          "text": " "
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 82,
+      "mean": -0.2345,
+      "min": -1.3026,
+      "p05": -1.2497,
+      "p50": -0.0005,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 228,
+          "token_id": 20,
+          "logprob": -1.3026,
+          "text": "5"
+        },
+        {
+          "index": 22,
+          "token_id": 22,
+          "logprob": -1.2632,
+          "text": "7"
+        },
+        {
+          "index": 128,
+          "token_id": 22,
+          "logprob": -1.26,
+          "text": "7"
+        },
+        {
+          "index": 139,
+          "token_id": 21,
+          "logprob": -1.2557,
+          "text": "6"
+        },
+        {
+          "index": 61,
+          "token_id": 18,
+          "logprob": -1.2539,
+          "text": "3"
+        },
+        {
+          "index": 56,
+          "token_id": 15,
+          "logprob": -1.1698,
+          "text": "0"
+        },
+        {
+          "index": 134,
+          "token_id": 17,
+          "logprob": -1.1662,
+          "text": "2"
+        },
+        {
+          "index": 12,
+          "token_id": 23,
+          "logprob": -1.1397,
+          "text": "8"
+        },
+        {
+          "index": 222,
+          "token_id": 22,
+          "logprob": -1.1198,
+          "text": "7"
+        },
+        {
+          "index": 17,
+          "token_id": 24,
+          "logprob": -0.9763,
+          "text": "9"
+        },
+        {
+          "index": 7,
+          "token_id": 21,
+          "logprob": -0.9451,
+          "text": "6"
+        },
+        {
+          "index": 123,
+          "token_id": 18,
+          "logprob": -0.9422,
+          "text": "3"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 293,
+      "mean": -0.0683,
+      "min": -1.3026,
+      "p05": -0.68,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 249.76,
+    "std": 22.17,
+    "dark_fraction": 0.0087
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 19676,
+    "rule_px": 0,
+    "covered_px": 19676,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

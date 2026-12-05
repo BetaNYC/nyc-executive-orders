@@ -1,0 +1,349 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        243,
+        207,
+        1485,
+        396
+      ],
+      "category": "Text",
+      "text": "WHEREAS, the reconstruction and reoccupancy of such buildings is\ncritical to disaster recovery and it is essential that reconstruction proceed in a manner that\nincorporates enhanced flood risk prevention standards reflective of best practices; and",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3758,
+          "min": -1.8292
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 45,
+          "mean": -0.0067,
+          "min": -0.287
+        }
+      },
+      "ink": {
+        "ink_px": 23072,
+        "area_px": 233982,
+        "density": 0.09861,
+        "chars": 247,
+        "chars_per_1k_ink": 10.71
+      }
+    },
+    {
+      "bbox": [
+        243,
+        437,
+        1485,
+        777
+      ],
+      "category": "Text",
+      "text": "WHEREAS, on January 28, 2013, the Federal Emergency Management\nAgency (\"FEMA\") published Advisory Base Flood Elevation Maps for portions of New\nYork City, and FEMA will shortly publish Advisory Base Flood Elevation Maps for the\nremainder of New York City, providing more up to date information on safe elevations for\nflood resistant construction; and",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2885,
+          "min": -1.4325
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 79,
+          "mean": -0.0079,
+          "min": -0.4328
+        }
+      },
+      "ink": {
+        "ink_px": 34067,
+        "area_px": 419682,
+        "density": 0.08117,
+        "chars": 350,
+        "chars_per_1k_ink": 10.27
+      }
+    },
+    {
+      "bbox": [
+        239,
+        821,
+        1481,
+        1392
+      ],
+      "category": "Text",
+      "text": "WHEREAS, pursuant to the emergency rulemaking procedures of the City\nAdministrative Procedure Act, New York City Charter Section 1043(i)(1), the Department\nof Buildings promulgated an emergency rule, 1 RCNY 3606-04, to amend reference\nstandard American Society of Civil Engineers (\"ASCE\") 24 as incorporated into Appendix\nG (\"Flood Resistant Construction\") of the New York City Building Code (hereinafter\n\"Appendix G\") and relating to the level above the base flood elevation to which new,\nsubstantially damaged or substantially improved buildings must be designed and\nconstructed; and",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2823,
+          "min": -1.4282
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 138,
+          "mean": -0.0033,
+          "min": -0.2524
+        }
+      },
+      "ink": {
+        "ink_px": 55483,
+        "area_px": 704422,
+        "density": 0.07876,
+        "chars": 585,
+        "chars_per_1k_ink": 10.54
+      }
+    },
+    {
+      "bbox": [
+        236,
+        1436,
+        1476,
+        1854
+      ],
+      "category": "Text",
+      "text": "WHEREAS, current zoning height restrictions and other limitations pose\nsignificant practical difficulties for the reconstruction of affected buildings consistent\nwith elevations shown on the Advisory Base Flood Elevation Maps and the timeframe\nrequired for adoption of amendments to the New York City Zoning Resolution (\"Zoning\nResolution\") would substantially impede rapid reconstruction in accordance with such\nMaps; and",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.253,
+          "min": -1.3439
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0001,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 73,
+          "mean": -0.0003,
+          "min": -0.0088
+        }
+      },
+      "ink": {
+        "ink_px": 40820,
+        "area_px": 514176,
+        "density": 0.07939,
+        "chars": 422,
+        "chars_per_1k_ink": 10.34
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 481,
+    "content": {
+      "n_tokens": 335,
+      "mean": -0.0042,
+      "min": -0.4328,
+      "p05": -0.001,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 134,
+          "token_id": 1699,
+          "logprob": -0.4328,
+          "text": "\\n"
+        },
+        {
+          "index": 48,
+          "token_id": 59,
+          "logprob": -0.287,
+          "text": "\\"
+        },
+        {
+          "index": 313,
+          "token_id": 2105,
+          "logprob": -0.2524,
+          "text": "\\\""
+        },
+        {
+          "index": 136,
+          "token_id": 320,
+          "logprob": -0.1798,
+          "text": " ("
+        },
+        {
+          "index": 298,
+          "token_id": 320,
+          "logprob": -0.089,
+          "text": " ("
+        },
+        {
+          "index": 275,
+          "token_id": 220,
+          "logprob": -0.0406,
+          "text": " "
+        },
+        {
+          "index": 366,
+          "token_id": 26,
+          "logprob": -0.0391,
+          "text": ";"
+        },
+        {
+          "index": 243,
+          "token_id": 1699,
+          "logprob": -0.0256,
+          "text": "\\n"
+        },
+        {
+          "index": 65,
+          "token_id": 1699,
+          "logprob": -0.0088,
+          "text": "\\n"
+        },
+        {
+          "index": 476,
+          "token_id": 26,
+          "logprob": -0.0088,
+          "text": ";"
+        },
+        {
+          "index": 457,
+          "token_id": 320,
+          "logprob": -0.0048,
+          "text": " ("
+        },
+        {
+          "index": 42,
+          "token_id": 23785,
+          "logprob": -0.0045,
+          "text": "occup"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 83,
+      "mean": -0.2841,
+      "min": -1.8292,
+      "p05": -1.4321,
+      "p50": -0.0001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 18,
+          "logprob": -1.8292,
+          "text": "3"
+        },
+        {
+          "index": 12,
+          "token_id": 22,
+          "logprob": -1.6695,
+          "text": "7"
+        },
+        {
+          "index": 18,
+          "token_id": 20,
+          "logprob": -1.5578,
+          "text": "5"
+        },
+        {
+          "index": 23,
+          "token_id": 21,
+          "logprob": -1.5456,
+          "text": "6"
+        },
+        {
+          "index": 92,
+          "token_id": 22,
+          "logprob": -1.4325,
+          "text": "7"
+        },
+        {
+          "index": 218,
+          "token_id": 17,
+          "logprob": -1.4282,
+          "text": "2"
+        },
+        {
+          "index": 375,
+          "token_id": 21,
+          "logprob": -1.3439,
+          "text": "6"
+        },
+        {
+          "index": 387,
+          "token_id": 21,
+          "logprob": -1.3416,
+          "text": "6"
+        },
+        {
+          "index": 98,
+          "token_id": 20,
+          "logprob": -1.3372,
+          "text": "5"
+        },
+        {
+          "index": 212,
+          "token_id": 16,
+          "logprob": -1.2991,
+          "text": "1"
+        },
+        {
+          "index": 393,
+          "token_id": 19,
+          "logprob": -1.2942,
+          "text": "4"
+        },
+        {
+          "index": 381,
+          "token_id": 21,
+          "logprob": -1.2481,
+          "text": "6"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 481,
+      "mean": -0.052,
+      "min": -1.8292,
+      "p05": -0.1608,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 236.18,
+    "std": 61.62,
+    "dark_fraction": 0.06797
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 153542,
+    "rule_px": 0,
+    "covered_px": 153442,
+    "covered_fraction": 0.99935,
+    "uncovered_px": 100,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

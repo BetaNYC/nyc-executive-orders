@@ -1,0 +1,393 @@
+{
+  "page": 4,
+  "source_image": "page_0004.png",
+  "elements": [
+    {
+      "bbox": [
+        657,
+        0,
+        722,
+        17
+      ],
+      "category": "Page-header",
+      "text": "-4-",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 15,
+          "mean": -0.3515,
+          "min": -1.8319
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.001,
+          "min": -0.002
+        },
+        "text": {
+          "n_tokens": 3,
+          "mean": -0.0026,
+          "min": -0.0038
+        }
+      },
+      "ink": {
+        "ink_px": 174,
+        "area_px": 1122,
+        "density": 0.15508,
+        "chars": 3,
+        "chars_per_1k_ink": 17.24
+      }
+    },
+    {
+      "bbox": [
+        283,
+        126,
+        846,
+        168
+      ],
+      "category": "Section-header",
+      "text": "§ 5. Committee Membership.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.3737,
+          "min": -1.7244
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0,
+          "min": -0.0001
+        },
+        "text": {
+          "n_tokens": 7,
+          "mean": -0.156,
+          "min": -0.8911
+        }
+      },
+      "ink": {
+        "ink_px": 2797,
+        "area_px": 24252,
+        "density": 0.11533,
+        "chars": 26,
+        "chars_per_1k_ink": 9.3
+      }
+    },
+    {
+      "bbox": [
+        75,
+        193,
+        1314,
+        1182
+      ],
+      "category": "Text",
+      "text": "(a) The Committee shall consist of twenty-seven members, each residing in the City of New York, appointed by the Mayor. The Mayor shall choose thirteen members including the chairman, and the Presiding Justices of the Appellate Division for the First and Second Judicial Departments shall each choose six members. The members chosen by the Mayor and Presiding Justices shall serve for a term concurrent with the Mayor's term of office. In each year two deans of law schools within the City of New York shall each choose one member who shall serve for a term of one year, with those deans performing this function rotating annually among such deans. Vacancies in the Committee shall be filled in the same manner as initial appointments. A member of the Committee may be removed by the Mayor for cause.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2933,
+          "min": -1.5588
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0263,
+          "min": -0.0263
+        },
+        "text": {
+          "n_tokens": 160,
+          "mean": -0.0002,
+          "min": -0.0309
+        }
+      },
+      "ink": {
+        "ink_px": 39710,
+        "area_px": 1096801,
+        "density": 0.03621,
+        "chars": 800,
+        "chars_per_1k_ink": 20.15
+      }
+    },
+    {
+      "bbox": [
+        83,
+        1212,
+        1295,
+        1587
+      ],
+      "category": "Text",
+      "text": "(b) Members of the Committee shall be selected with due consideration for broad community representation. The membership shall include men and women, lawyers and non-lawyers, and members of minority and other groups, who are qualified to perform the functions of the Committee.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2588,
+          "min": -1.4846
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 51,
+          "mean": -0.0005,
+          "min": -0.0208
+        }
+      },
+      "ink": {
+        "ink_px": 11893,
+        "area_px": 408750,
+        "density": 0.0291,
+        "chars": 277,
+        "chars_per_1k_ink": 23.29
+      }
+    },
+    {
+      "bbox": [
+        83,
+        1621,
+        1254,
+        1797
+      ],
+      "category": "Text",
+      "text": "(c) No person shall be considered by the Committee for judicial office while serving as a member of the Committee or within one year thereafter.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2387,
+          "min": -1.3845
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 28,
+          "mean": -0.0,
+          "min": -0.0007
+        }
+      },
+      "ink": {
+        "ink_px": 5622,
+        "area_px": 185673,
+        "density": 0.03028,
+        "chars": 144,
+        "chars_per_1k_ink": 25.61
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 421,
+    "content": {
+      "n_tokens": 249,
+      "mean": -0.0047,
+      "min": -0.8911,
+      "p05": -0.0002,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 69,
+          "token_id": 17851,
+          "logprob": -0.8911,
+          "text": "§"
+        },
+        {
+          "index": 73,
+          "token_id": 10341,
+          "logprob": -0.2006,
+          "text": " Committee"
+        },
+        {
+          "index": 254,
+          "token_id": 36156,
+          "logprob": -0.0309,
+          "text": " appointments"
+        },
+        {
+          "index": 334,
+          "token_id": 30312,
+          "logprob": -0.0208,
+          "text": "-law"
+        },
+        {
+          "index": 31,
+          "token_id": 6523,
+          "logprob": -0.0038,
+          "text": " \"-"
+        },
+        {
+          "index": 32,
+          "token_id": 19,
+          "logprob": -0.0029,
+          "text": "4"
+        },
+        {
+          "index": 314,
+          "token_id": 4091,
+          "logprob": -0.0029,
+          "text": " selected"
+        },
+        {
+          "index": 33,
+          "token_id": 12,
+          "logprob": -0.0012,
+          "text": "-"
+        },
+        {
+          "index": 401,
+          "token_id": 10341,
+          "logprob": -0.0007,
+          "text": " Committee"
+        },
+        {
+          "index": 119,
+          "token_id": 78025,
+          "logprob": -0.0006,
+          "text": "-seven"
+        },
+        {
+          "index": 131,
+          "token_id": 20822,
+          "logprob": -0.0003,
+          "text": " appointed"
+        },
+        {
+          "index": 233,
+          "token_id": 41396,
+          "logprob": -0.0003,
+          "text": " rotating"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 99,
+      "mean": -0.2783,
+      "min": -1.8319,
+      "p05": -1.492,
+      "p50": -0.0001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 15,
+          "token_id": 17,
+          "logprob": -1.8319,
+          "text": "2"
+        },
+        {
+          "index": 51,
+          "token_id": 21,
+          "logprob": -1.7244,
+          "text": "6"
+        },
+        {
+          "index": 7,
+          "token_id": 22,
+          "logprob": -1.706,
+          "text": "7"
+        },
+        {
+          "index": 46,
+          "token_id": 21,
+          "logprob": -1.6051,
+          "text": "6"
+        },
+        {
+          "index": 93,
+          "token_id": 19,
+          "logprob": -1.5588,
+          "text": "4"
+        },
+        {
+          "index": 288,
+          "token_id": 20,
+          "logprob": -1.4846,
+          "text": "5"
+        },
+        {
+          "index": 87,
+          "token_id": 18,
+          "logprob": -1.3906,
+          "text": "3"
+        },
+        {
+          "index": 374,
+          "token_id": 19,
+          "logprob": -1.3845,
+          "text": "4"
+        },
+        {
+          "index": 82,
+          "token_id": 20,
+          "logprob": -1.3696,
+          "text": "5"
+        },
+        {
+          "index": 41,
+          "token_id": 18,
+          "logprob": -1.3261,
+          "text": "3"
+        },
+        {
+          "index": 19,
+          "token_id": 22,
+          "logprob": -1.2648,
+          "text": "7"
+        },
+        {
+          "index": 56,
+          "token_id": 23,
+          "logprob": -1.243,
+          "text": "8"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 421,
+      "mean": -0.0685,
+      "min": -1.8319,
+      "p05": -0.2303,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 244.53,
+    "std": 34.77,
+    "dark_fraction": 0.02542
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      614.0,
+      785.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1501,
+      2181
+    ],
+    "ink_px": 74993,
+    "rule_px": 9365,
+    "covered_px": 60196,
+    "covered_fraction": 0.91723,
+    "uncovered_px": 5432,
+    "uncovered_regions": [
+      {
+        "bbox": [
+          204,
+          2107,
+          876,
+          2127
+        ],
+        "ink_px": 5419
+      }
+    ],
+    "cell_px": 24
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        211,
+        205,
+        1540,
+        774
+      ],
+      "category": "Text",
+      "text": "Labor Relations, School Construction Authority, Department of Education, Department of\nInformation Technology and Telecommunications, Department for the Aging, Department of\nSmall Business Services, Department of Consumer Affairs, Office of Media and Entertainment\nand Department of Cultural Affairs, Taxi and Limousine Commission, and other relevant\ndepartments and agencies, are directed, by and through themselves and others as needed, to\nundertake whatever activities and measures are needed, including revocation of street activity\nand other related event permits, to protect life and property or bring the emergency situation\nunder control.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3712,
+          "min": -1.6592
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 118,
+          "mean": -0.006,
+          "min": -0.6965
+        }
+      },
+      "ink": {
+        "ink_px": 62542,
+        "area_px": 729162,
+        "density": 0.08577,
+        "chars": 646,
+        "chars_per_1k_ink": 10.33
+      }
+    },
+    {
+      "bbox": [
+        206,
+        818,
+        1533,
+        1625
+      ],
+      "category": "List-item",
+      "text": "§ 2. Re-occupation of commercial and residential buildings in Zone A, as defined by the Office of Emergency Management, shall take place in the following manner. The Commissioner of the Department of Buildings shall issue guidelines and directions for re-occupation of buildings in the various portions of Zone A. Such guidelines shall include what information, if any, owners of buildings must provide to the Department of Buildings prior to re-occupation. Owners, residents, employees of businesses, and other members of the public (other than authorized government personnel and essential emergency personnel) may re-occupy buildings in Zone A only upon determination by the Department of Buildings that re-occupation is permitted. The Commissioner of Buildings may also issue guidelines and directions for the re-occupancy of residential and commercial buildings damaged by the storm that are located outside of Zone A, as appropriate.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.3126,
+          "min": -1.6086
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.3165,
+          "min": -0.633
+        },
+        "text": {
+          "n_tokens": 170,
+          "mean": -0.0041,
+          "min": -0.576
+        }
+      },
+      "ink": {
+        "ink_px": 90237,
+        "area_px": 1037964,
+        "density": 0.08694,
+        "chars": 939,
+        "chars_per_1k_ink": 10.41
+      }
+    },
+    {
+      "bbox": [
+        206,
+        1665,
+        1526,
+        1778
+      ],
+      "category": "List-item",
+      "text": "§ 3. This Order shall take effect immediately. It shall remain in effect for five (5) days unless it is terminated or modified at an earlier date.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2551,
+          "min": -1.4238
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0023,
+          "min": -0.0046
+        },
+        "text": {
+          "n_tokens": 33,
+          "mean": -0.0002,
+          "min": -0.0052
+        }
+      },
+      "ink": {
+        "ink_px": 13133,
+        "area_px": 147174,
+        "density": 0.08923,
+        "chars": 146,
+        "chars_per_1k_ink": 11.12
+      }
+    },
+    {
+      "bbox": [
+        867,
+        1849,
+        1456,
+        2007
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.313,
+          "min": -1.4804
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0022,
+          "min": -0.0022
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 10359,
+        "area_px": 93492,
+        "density": 0.1108,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        875,
+        1934,
+        1188,
+        2007
+      ],
+      "category": "Caption",
+      "text": "Michael R. Bloomberg\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2516,
+          "min": -1.2818
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.07,
+          "min": -0.07
+        },
+        "text": {
+          "n_tokens": 6,
+          "mean": -0.0007,
+          "min": -0.0034
+        }
+      },
+      "ink": {
+        "ink_px": 3197,
+        "area_px": 23162,
+        "density": 0.13803,
+        "chars": 26,
+        "chars_per_1k_ink": 8.13
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 509,
+    "content": {
+      "n_tokens": 327,
+      "mean": -0.0043,
+      "min": -0.6965,
+      "p05": -0.0006,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 48,
+          "token_id": 1699,
+          "logprob": -0.6965,
+          "text": "\\n"
+        },
+        {
+          "index": 208,
+          "token_id": 553,
+          "logprob": -0.576,
+          "text": " by"
+        },
+        {
+          "index": 338,
+          "token_id": 23785,
+          "logprob": -0.0678,
+          "text": "occup"
+        },
+        {
+          "index": 190,
+          "token_id": 17851,
+          "logprob": -0.024,
+          "text": "§"
+        },
+        {
+          "index": 238,
+          "token_id": 58262,
+          "logprob": -0.0128,
+          "text": "occupation"
+        },
+        {
+          "index": 418,
+          "token_id": 8,
+          "logprob": -0.0052,
+          "text": ")"
+        },
+        {
+          "index": 97,
+          "token_id": 471,
+          "logprob": -0.0046,
+          "text": "art"
+        },
+        {
+          "index": 152,
+          "token_id": 1189,
+          "logprob": -0.0041,
+          "text": ".\""
+        },
+        {
+          "index": 500,
+          "token_id": 25516,
+          "logprob": -0.0034,
+          "text": "Michael"
+        },
+        {
+          "index": 272,
+          "token_id": 12,
+          "logprob": -0.0033,
+          "text": "-"
+        },
+        {
+          "index": 196,
+          "token_id": 58262,
+          "logprob": -0.0018,
+          "text": "occupation"
+        },
+        {
+          "index": 303,
+          "token_id": 23785,
+          "logprob": -0.0016,
+          "text": "occup"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 109,
+      "mean": -0.2865,
+      "min": -1.6592,
+      "p05": -1.4716,
+      "p50": -0.0005,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 12,
+          "token_id": 20,
+          "logprob": -1.6592,
+          "text": "5"
+        },
+        {
+          "index": 160,
+          "token_id": 21,
+          "logprob": -1.6086,
+          "text": "6"
+        },
+        {
+          "index": 23,
+          "token_id": 19,
+          "logprob": -1.6028,
+          "text": "4"
+        },
+        {
+          "index": 177,
+          "token_id": 20,
+          "logprob": -1.5074,
+          "text": "5"
+        },
+        {
+          "index": 171,
+          "token_id": 18,
+          "logprob": -1.5063,
+          "text": "3"
+        },
+        {
+          "index": 450,
+          "token_id": 21,
+          "logprob": -1.4804,
+          "text": "6"
+        },
+        {
+          "index": 438,
+          "token_id": 22,
+          "logprob": -1.4586,
+          "text": "7"
+        },
+        {
+          "index": 7,
+          "token_id": 16,
+          "logprob": -1.453,
+          "text": "1"
+        },
+        {
+          "index": 456,
+          "token_id": 22,
+          "logprob": -1.4336,
+          "text": "7"
+        },
+        {
+          "index": 373,
+          "token_id": 20,
+          "logprob": -1.4238,
+          "text": "5"
+        },
+        {
+          "index": 379,
+          "token_id": 21,
+          "logprob": -1.3553,
+          "text": "6"
+        },
+        {
+          "index": 476,
+          "token_id": 19,
+          "logprob": -1.2818,
+          "text": "4"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 509,
+      "mean": -0.0644,
+      "min": -1.6592,
+      "p05": -0.3633,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 233.94,
+    "std": 64.82,
+    "dark_fraction": 0.07621
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 176271,
+    "rule_px": 0,
+    "covered_px": 176271,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

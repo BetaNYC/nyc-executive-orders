@@ -1,0 +1,344 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        202,
+        200,
+        1501,
+        277
+      ],
+      "category": "Text",
+      "text": "§ 2. I hereby direct that section 1 of Emergency Executive Order No. 847, dated August 16, 2025 is extended for five (5) days.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3508,
+          "min": -1.5422
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0143,
+          "min": -0.0143
+        },
+        "text": {
+          "n_tokens": 42,
+          "mean": -0.0001,
+          "min": -0.0011
+        }
+      },
+      "ink": {
+        "ink_px": 8444,
+        "area_px": 99528,
+        "density": 0.08484,
+        "chars": 126,
+        "chars_per_1k_ink": 14.92
+      }
+    },
+    {
+      "bbox": [
+        198,
+        311,
+        1503,
+        465
+      ],
+      "category": "Text",
+      "text": "§ 3. This Emergency Executive Order shall take effect immediately. The State of Emergency shall remain in effect for a period not to exceed thirty (30) days or until rescinded, whichever occurs first. Additional declarations to extend the State of Emergency for additional periods not to exceed thirty (30) days shall be issued if needed.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2656,
+          "min": -1.2463
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 68,
+          "mean": -0.0003,
+          "min": -0.0182
+        }
+      },
+      "ink": {
+        "ink_px": 22899,
+        "area_px": 197935,
+        "density": 0.11569,
+        "chars": 338,
+        "chars_per_1k_ink": 14.76
+      }
+    },
+    {
+      "bbox": [
+        988,
+        509,
+        1414,
+        609
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3571,
+          "min": -1.6347
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0087,
+          "min": -0.0087
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 2713,
+        "area_px": 43452,
+        "density": 0.06244,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        994,
+        611,
+        1155,
+        686
+      ],
+      "category": "Caption",
+      "text": "Eric Adams\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2411,
+          "min": -1.306
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0337,
+          "min": -0.0337
+        },
+        "text": {
+          "n_tokens": 4,
+          "mean": -0.0002,
+          "min": -0.0004
+        }
+      },
+      "ink": {
+        "ink_px": 1338,
+        "area_px": 12236,
+        "density": 0.10935,
+        "chars": 16,
+        "chars_per_1k_ink": 11.96
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 252,
+    "content": {
+      "n_tokens": 114,
+      "mean": -0.0002,
+      "min": -0.0182,
+      "p05": -0.0003,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 128,
+          "token_id": 31608,
+          "logprob": -0.0182,
+          "text": " Emergency"
+        },
+        {
+          "index": 35,
+          "token_id": 17851,
+          "logprob": -0.0011,
+          "text": "§"
+        },
+        {
+          "index": 59,
+          "token_id": 220,
+          "logprob": -0.0008,
+          "text": " "
+        },
+        {
+          "index": 68,
+          "token_id": 374,
+          "logprob": -0.0004,
+          "text": " is"
+        },
+        {
+          "index": 245,
+          "token_id": 49454,
+          "logprob": -0.0004,
+          "text": "Eric"
+        },
+        {
+          "index": 47,
+          "token_id": 31608,
+          "logprob": -0.0003,
+          "text": " Emergency"
+        },
+        {
+          "index": 248,
+          "token_id": 85574,
+          "logprob": -0.0003,
+          "text": "Mayor"
+        },
+        {
+          "index": 112,
+          "token_id": 17851,
+          "logprob": -0.0001,
+          "text": "§"
+        },
+        {
+          "index": 117,
+          "token_id": 31608,
+          "logprob": -0.0001,
+          "text": " Emergency"
+        },
+        {
+          "index": 154,
+          "token_id": 23208,
+          "logprob": -0.0001,
+          "text": " Additional"
+        },
+        {
+          "index": 167,
+          "token_id": 12488,
+          "logprob": -0.0,
+          "text": " exceed"
+        },
+        {
+          "index": 121,
+          "token_id": 1896,
+          "logprob": -0.0,
+          "text": " take"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 80,
+      "mean": -0.2892,
+      "min": -1.6347,
+      "p05": -1.291,
+      "p50": -0.0006,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 198,
+          "token_id": 19,
+          "logprob": -1.6347,
+          "text": "4"
+        },
+        {
+          "index": 18,
+          "token_id": 16,
+          "logprob": -1.5422,
+          "text": "1"
+        },
+        {
+          "index": 187,
+          "token_id": 23,
+          "logprob": -1.4322,
+          "text": "8"
+        },
+        {
+          "index": 228,
+          "token_id": 20,
+          "logprob": -1.306,
+          "text": "5"
+        },
+        {
+          "index": 23,
+          "token_id": 22,
+          "logprob": -1.2902,
+          "text": "7"
+        },
+        {
+          "index": 7,
+          "token_id": 17,
+          "logprob": -1.2788,
+          "text": "2"
+        },
+        {
+          "index": 95,
+          "token_id": 18,
+          "logprob": -1.2463,
+          "text": "3"
+        },
+        {
+          "index": 100,
+          "token_id": 20,
+          "logprob": -1.2071,
+          "text": "5"
+        },
+        {
+          "index": 203,
+          "token_id": 24,
+          "logprob": -1.1827,
+          "text": "9"
+        },
+        {
+          "index": 217,
+          "token_id": 19,
+          "logprob": -1.1816,
+          "text": "4"
+        },
+        {
+          "index": 84,
+          "token_id": 23,
+          "logprob": -1.1386,
+          "text": "8"
+        },
+        {
+          "index": 12,
+          "token_id": 15,
+          "logprob": -1.1202,
+          "text": "0"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 252,
+      "mean": -0.0919,
+      "min": -1.6347,
+      "p05": -1.0767,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 251.13,
+    "std": 26.88,
+    "dark_fraction": 0.0135
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      604.8,
+      777.6
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      201,
+      0,
+      1478,
+      2160
+    ],
+    "ink_px": 35394,
+    "rule_px": 0,
+    "covered_px": 35394,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        289,
+        196,
+        901,
+        234
+      ],
+      "category": "Text",
+      "text": "§ 5. This Order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.4285,
+          "min": -1.8422
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0659,
+          "min": -0.0659
+        },
+        "text": {
+          "n_tokens": 11,
+          "mean": -0.0015,
+          "min": -0.0159
+        }
+      },
+      "ink": {
+        "ink_px": 0,
+        "area_px": 23790,
+        "density": 0.0,
+        "chars": 46,
+        "chars_per_1k_ink": null
+      }
+    },
+    {
+      "bbox": [
+        919,
+        248,
+        1427,
+        374
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.4331,
+          "min": -1.7621
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0009,
+          "min": -0.0009
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 0,
+        "area_px": 63882,
+        "density": 0.0,
+        "chars": 0,
+        "chars_per_1k_ink": null
+      }
+    },
+    {
+      "bbox": [
+        891,
+        390,
+        1053,
+        466
+      ],
+      "category": "Caption",
+      "text": "Eric Adams\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2998,
+          "min": -1.6565
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0431,
+          "min": -0.0431
+        },
+        "text": {
+          "n_tokens": 4,
+          "mean": -0.0004,
+          "min": -0.0009
+        }
+      },
+      "ink": {
+        "ink_px": 0,
+        "area_px": 12551,
+        "density": 0.0,
+        "chars": 16,
+        "chars_per_1k_ink": null
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 117,
+    "content": {
+      "n_tokens": 15,
+      "mean": -0.0012,
+      "min": -0.0159,
+      "p05": -0.0054,
+      "p50": -0.0001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 34,
+          "token_id": 17851,
+          "logprob": -0.0159,
+          "text": "§"
+        },
+        {
+          "index": 110,
+          "token_id": 49454,
+          "logprob": -0.0009,
+          "text": "Eric"
+        },
+        {
+          "index": 113,
+          "token_id": 85574,
+          "logprob": -0.0004,
+          "text": "Mayor"
+        },
+        {
+          "index": 44,
+          "token_id": 1189,
+          "logprob": -0.0003,
+          "text": ".\""
+        },
+        {
+          "index": 112,
+          "token_id": 1699,
+          "logprob": -0.0002,
+          "text": "\\n"
+        },
+        {
+          "index": 38,
+          "token_id": 1096,
+          "logprob": -0.0001,
+          "text": " This"
+        },
+        {
+          "index": 40,
+          "token_id": 4880,
+          "logprob": -0.0001,
+          "text": " shall"
+        },
+        {
+          "index": 41,
+          "token_id": 1896,
+          "logprob": -0.0001,
+          "text": " take"
+        },
+        {
+          "index": 37,
+          "token_id": 13,
+          "logprob": -0.0001,
+          "text": "."
+        },
+        {
+          "index": 35,
+          "token_id": 220,
+          "logprob": -0.0,
+          "text": " "
+        },
+        {
+          "index": 39,
+          "token_id": 7217,
+          "logprob": -0.0,
+          "text": " Order"
+        },
+        {
+          "index": 36,
+          "token_id": 20,
+          "logprob": -0.0,
+          "text": "5"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 59,
+      "mean": -0.3686,
+      "min": -1.8422,
+      "p05": -1.6671,
+      "p50": -0.0175,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 12,
+          "token_id": 21,
+          "logprob": -1.8422,
+          "text": "6"
+        },
+        {
+          "index": 17,
+          "token_id": 16,
+          "logprob": -1.7691,
+          "text": "1"
+        },
+        {
+          "index": 68,
+          "token_id": 19,
+          "logprob": -1.7621,
+          "text": "4"
+        },
+        {
+          "index": 93,
+          "token_id": 18,
+          "logprob": -1.6565,
+          "text": "3"
+        },
+        {
+          "index": 63,
+          "token_id": 22,
+          "logprob": -1.6126,
+          "text": "7"
+        },
+        {
+          "index": 22,
+          "token_id": 19,
+          "logprob": -1.608,
+          "text": "4"
+        },
+        {
+          "index": 57,
+          "token_id": 23,
+          "logprob": -1.4702,
+          "text": "8"
+        },
+        {
+          "index": 52,
+          "token_id": 24,
+          "logprob": -1.4672,
+          "text": "9"
+        },
+        {
+          "index": 7,
+          "token_id": 24,
+          "logprob": -1.3229,
+          "text": "9"
+        },
+        {
+          "index": 98,
+          "token_id": 21,
+          "logprob": -1.2822,
+          "text": "6"
+        },
+        {
+          "index": 82,
+          "token_id": 16,
+          "logprob": -0.9698,
+          "text": "1"
+        },
+        {
+          "index": 87,
+          "token_id": 15,
+          "logprob": -0.9018,
+          "text": "0"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 117,
+      "mean": -0.1861,
+      "min": -1.8422,
+      "p05": -1.4978,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 253.75,
+    "std": 4.62,
+    "dark_fraction": 0.0
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 0,
+    "rule_px": 0,
+    "covered_px": 0,
+    "covered_fraction": null,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

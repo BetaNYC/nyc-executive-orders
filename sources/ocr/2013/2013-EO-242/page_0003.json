@@ -1,0 +1,344 @@
+{
+  "page": 3,
+  "source_image": "page_0003.png",
+  "elements": [
+    {
+      "bbox": [
+        355,
+        240,
+        1506,
+        508
+      ],
+      "category": "List-item",
+      "text": "(b) Noncompliance. Whenever the Director, the CCPO, or the SBS Commissioner finds that an agency has failed to comply with its duties under the City's M/WBE program, he or she shall attempt to resolve such noncompliance informally with the agency head. In the event that the agency fails to remedy its noncompliance after such informal efforts, the director and the CCPO shall submit such findings in writing to the Mayor and the Speaker of the Council, and the Mayor shall take appropriate measures to ensure compliance.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3113,
+          "min": -1.5795
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0445,
+          "min": -0.089
+        },
+        "text": {
+          "n_tokens": 109,
+          "mean": -0.0002,
+          "min": -0.0112
+        }
+      },
+      "ink": {
+        "ink_px": 50187,
+        "area_px": 306324,
+        "density": 0.16384,
+        "chars": 521,
+        "chars_per_1k_ink": 10.38
+      }
+    },
+    {
+      "bbox": [
+        203,
+        546,
+        1410,
+        624
+      ],
+      "category": "List-item",
+      "text": "§4. Agency cooperation. All agency heads are directed to cooperate fully with the Director in implementing and complying with this Executive Order.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2848,
+          "min": -1.3747
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.1786,
+          "min": -0.3573
+        },
+        "text": {
+          "n_tokens": 26,
+          "mean": -0.0017,
+          "min": -0.0302
+        }
+      },
+      "ink": {
+        "ink_px": 14513,
+        "area_px": 93600,
+        "density": 0.15505,
+        "chars": 147,
+        "chars_per_1k_ink": 10.13
+      }
+    },
+    {
+      "bbox": [
+        305,
+        664,
+        918,
+        700
+      ],
+      "category": "List-item",
+      "text": "§ 5. This Order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.2829,
+          "min": -1.288
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0011,
+          "min": -0.0021
+        },
+        "text": {
+          "n_tokens": 11,
+          "mean": -0.0002,
+          "min": -0.0011
+        }
+      },
+      "ink": {
+        "ink_px": 4313,
+        "area_px": 22607,
+        "density": 0.19078,
+        "chars": 46,
+        "chars_per_1k_ink": 10.67
+      }
+    },
+    {
+      "bbox": [
+        902,
+        768,
+        1437,
+        927
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3211,
+          "min": -1.5729
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0051,
+          "min": -0.0051
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 10467,
+        "area_px": 84906,
+        "density": 0.12328,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 285,
+    "content": {
+      "n_tokens": 146,
+      "mean": -0.0005,
+      "min": -0.0302,
+      "p05": -0.0009,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 196,
+          "token_id": 10560,
+          "logprob": -0.0302,
+          "text": " Director"
+        },
+        {
+          "index": 35,
+          "token_id": 11993,
+          "logprob": -0.0112,
+          "text": " \"("
+        },
+        {
+          "index": 181,
+          "token_id": 19,
+          "logprob": -0.0086,
+          "text": "4"
+        },
+        {
+          "index": 55,
+          "token_id": 13719,
+          "logprob": -0.0041,
+          "text": " finds"
+        },
+        {
+          "index": 180,
+          "token_id": 17851,
+          "logprob": -0.0038,
+          "text": "§"
+        },
+        {
+          "index": 112,
+          "token_id": 7538,
+          "logprob": -0.0025,
+          "text": " director"
+        },
+        {
+          "index": 38,
+          "token_id": 11581,
+          "logprob": -0.0013,
+          "text": " Non"
+        },
+        {
+          "index": 241,
+          "token_id": 17851,
+          "logprob": -0.0011,
+          "text": "§"
+        },
+        {
+          "index": 69,
+          "token_id": 594,
+          "logprob": -0.0004,
+          "text": "'s"
+        },
+        {
+          "index": 183,
+          "token_id": 16379,
+          "logprob": -0.0003,
+          "text": " Agency"
+        },
+        {
+          "index": 251,
+          "token_id": 1189,
+          "logprob": -0.0003,
+          "text": ".\""
+        },
+        {
+          "index": 68,
+          "token_id": 4311,
+          "logprob": -0.0002,
+          "text": " City"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 82,
+      "mean": -0.2801,
+      "min": -1.5795,
+      "p05": -1.3727,
+      "p50": -0.001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 20,
+          "logprob": -1.5795,
+          "text": "5"
+        },
+        {
+          "index": 259,
+          "token_id": 17,
+          "logprob": -1.5729,
+          "text": "2"
+        },
+        {
+          "index": 18,
+          "token_id": 21,
+          "logprob": -1.4053,
+          "text": "6"
+        },
+        {
+          "index": 270,
+          "token_id": 22,
+          "logprob": -1.3783,
+          "text": "7"
+        },
+        {
+          "index": 156,
+          "token_id": 21,
+          "logprob": -1.3747,
+          "text": "6"
+        },
+        {
+          "index": 167,
+          "token_id": 19,
+          "logprob": -1.335,
+          "text": "4"
+        },
+        {
+          "index": 213,
+          "token_id": 20,
+          "logprob": -1.288,
+          "text": "5"
+        },
+        {
+          "index": 151,
+          "token_id": 18,
+          "logprob": -1.2778,
+          "text": "3"
+        },
+        {
+          "index": 218,
+          "token_id": 19,
+          "logprob": -1.2065,
+          "text": "4"
+        },
+        {
+          "index": 23,
+          "token_id": 23,
+          "logprob": -1.1845,
+          "text": "8"
+        },
+        {
+          "index": 275,
+          "token_id": 22,
+          "logprob": -1.1816,
+          "text": "7"
+        },
+        {
+          "index": 264,
+          "token_id": 23,
+          "logprob": -1.1577,
+          "text": "8"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 285,
+      "mean": -0.0809,
+      "min": -1.5795,
+      "p05": -0.9074,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 245.81,
+    "std": 43.55,
+    "dark_fraction": 0.03388
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 79480,
+    "rule_px": 0,
+    "covered_px": 79480,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

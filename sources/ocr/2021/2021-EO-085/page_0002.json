@@ -1,0 +1,310 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        208,
+        231,
+        826,
+        270
+      ],
+      "category": "Text",
+      "text": "§ 6. This Order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.3904,
+          "min": -1.6643
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0298,
+          "min": -0.0298
+        },
+        "text": {
+          "n_tokens": 11,
+          "mean": -0.0012,
+          "min": -0.0135
+        }
+      },
+      "ink": {
+        "ink_px": 2366,
+        "area_px": 24640,
+        "density": 0.09602,
+        "chars": 46,
+        "chars_per_1k_ink": 19.44
+      }
+    },
+    {
+      "bbox": [
+        956,
+        267,
+        1280,
+        374
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.335,
+          "min": -1.5411
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 1381,
+        "area_px": 34668,
+        "density": 0.03984,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        957,
+        382,
+        1150,
+        452
+      ],
+      "category": "Caption",
+      "text": "Bill de Blasio,\nMAYOR",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2433,
+          "min": -1.1385
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.1129,
+          "min": -0.1129
+        },
+        "text": {
+          "n_tokens": 8,
+          "mean": -0.0606,
+          "min": -0.478
+        }
+      },
+      "ink": {
+        "ink_px": 1281,
+        "area_px": 13703,
+        "density": 0.09348,
+        "chars": 21,
+        "chars_per_1k_ink": 16.39
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 121,
+    "content": {
+      "n_tokens": 19,
+      "mean": -0.0262,
+      "min": -0.478,
+      "p05": -0.06,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 113,
+          "token_id": 26266,
+          "logprob": -0.478,
+          "text": ",\\"
+        },
+        {
+          "index": 34,
+          "token_id": 17851,
+          "logprob": -0.0135,
+          "text": "§"
+        },
+        {
+          "index": 114,
+          "token_id": 77,
+          "logprob": -0.0046,
+          "text": "n"
+        },
+        {
+          "index": 112,
+          "token_id": 92393,
+          "logprob": -0.0013,
+          "text": " Blasio"
+        },
+        {
+          "index": 110,
+          "token_id": 27476,
+          "logprob": -0.0003,
+          "text": "Bill"
+        },
+        {
+          "index": 41,
+          "token_id": 1896,
+          "logprob": -0.0001,
+          "text": " take"
+        },
+        {
+          "index": 116,
+          "token_id": 3022,
+          "logprob": -0.0001,
+          "text": "AY"
+        },
+        {
+          "index": 38,
+          "token_id": 1096,
+          "logprob": -0.0,
+          "text": " This"
+        },
+        {
+          "index": 115,
+          "token_id": 44,
+          "logprob": -0.0,
+          "text": "M"
+        },
+        {
+          "index": 37,
+          "token_id": 13,
+          "logprob": -0.0,
+          "text": "."
+        },
+        {
+          "index": 39,
+          "token_id": 7217,
+          "logprob": -0.0,
+          "text": " Order"
+        },
+        {
+          "index": 44,
+          "token_id": 1189,
+          "logprob": -0.0,
+          "text": ".\""
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 59,
+      "mean": -0.3078,
+      "min": -1.6643,
+      "p05": -1.4566,
+      "p50": -0.0179,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 17,
+          "token_id": 21,
+          "logprob": -1.6643,
+          "text": "6"
+        },
+        {
+          "index": 52,
+          "token_id": 21,
+          "logprob": -1.5411,
+          "text": "6"
+        },
+        {
+          "index": 7,
+          "token_id": 23,
+          "logprob": -1.5174,
+          "text": "8"
+        },
+        {
+          "index": 68,
+          "token_id": 19,
+          "logprob": -1.4498,
+          "text": "4"
+        },
+        {
+          "index": 22,
+          "token_id": 15,
+          "logprob": -1.401,
+          "text": "0"
+        },
+        {
+          "index": 57,
+          "token_id": 22,
+          "logprob": -1.3666,
+          "text": "7"
+        },
+        {
+          "index": 12,
+          "token_id": 16,
+          "logprob": -1.2547,
+          "text": "1"
+        },
+        {
+          "index": 63,
+          "token_id": 15,
+          "logprob": -1.1866,
+          "text": "0"
+        },
+        {
+          "index": 87,
+          "token_id": 17,
+          "logprob": -1.1385,
+          "text": "2"
+        },
+        {
+          "index": 82,
+          "token_id": 22,
+          "logprob": -1.0562,
+          "text": "7"
+        },
+        {
+          "index": 98,
+          "token_id": 17,
+          "logprob": -1.0426,
+          "text": "2"
+        },
+        {
+          "index": 93,
+          "token_id": 15,
+          "logprob": -0.9725,
+          "text": "0"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 121,
+      "mean": -0.1542,
+      "min": -1.6643,
+      "p05": -1.2547,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 253.48,
+    "std": 8.4,
+    "dark_fraction": 0.00124
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      611.76,
+      791.76
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 5028,
+    "rule_px": 0,
+    "covered_px": 5028,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

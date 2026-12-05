@@ -1,0 +1,383 @@
+{
+  "page": 6,
+  "source_image": "page_0006.png",
+  "elements": [
+    {
+      "bbox": [
+        653,
+        204,
+        1489,
+        394
+      ],
+      "category": "Text",
+      "text": "and the Base Flood Elevation for the applicable structural\noccupancy category as shown in Tables 2-1 (A-Zones) or 4-1\n(V-Zones) of ASCE 24, as amended by 1 RCNY 3606-04.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3637,
+          "min": -1.7813
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.001,
+          "min": -0.001
+        },
+        "text": {
+          "n_tokens": 60,
+          "mean": -0.0041,
+          "min": -0.239
+        }
+      },
+      "ink": {
+        "ink_px": 16691,
+        "area_px": 158460,
+        "density": 0.10533,
+        "chars": 169,
+        "chars_per_1k_ink": 10.13
+      }
+    },
+    {
+      "bbox": [
+        243,
+        430,
+        1489,
+        776
+      ],
+      "category": "Text",
+      "text": "Notwithstanding the foregoing, the Zoning Design Flood Elevation may be an elevation that is less than the 1% Advisory Base Flood Elevation for the building location shown on the FEMA Advisory Base Flood Elevation Maps, where the Department of Buildings has determined that a reduction is warranted based on more recent, detailed information provided to the City by FEMA.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3215,
+          "min": -1.5535
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 70,
+          "mean": -0.0056,
+          "min": -0.3881
+        }
+      },
+      "ink": {
+        "ink_px": 36858,
+        "area_px": 428490,
+        "density": 0.08602,
+        "chars": 371,
+        "chars_per_1k_ink": 10.07
+      }
+    },
+    {
+      "bbox": [
+        236,
+        815,
+        1484,
+        1308
+      ],
+      "category": "Text",
+      "text": "§3. Pursuant to the powers vested in me by Paragraph g of Subdivision 1 of Section 24 of the New York Executive Law to suspend any local laws, ordinances, or regulations, or parts thereof, which may prevent, hinder, or delay necessary action in coping with a disaster or recovery therefrom whenever the Governor has declared a State Disaster Emergency, I hereby suspend, subject to the provisions of sections one and two of this order, provisions of the Zoning Resolution as described in this Section and set forth in the attached list:",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.315,
+          "min": -1.6188
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.18,
+          "min": -0.18
+        },
+        "text": {
+          "n_tokens": 110,
+          "mean": -0.0005,
+          "min": -0.0505
+        }
+      },
+      "ink": {
+        "ink_px": 50191,
+        "area_px": 610804,
+        "density": 0.08217,
+        "chars": 536,
+        "chars_per_1k_ink": 10.68
+      }
+    },
+    {
+      "bbox": [
+        437,
+        1355,
+        1476,
+        1469
+      ],
+      "category": "List-item",
+      "text": "a. The following shall apply to single-family and two-family residences existing on October 28, 2012:",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2824,
+          "min": -1.4864
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0169,
+          "min": -0.0338
+        },
+        "text": {
+          "n_tokens": 26,
+          "mean": -0.0049,
+          "min": -0.127
+        }
+      },
+      "ink": {
+        "ink_px": 9745,
+        "area_px": 119140,
+        "density": 0.08179,
+        "chars": 101,
+        "chars_per_1k_ink": 10.36
+      }
+    },
+    {
+      "bbox": [
+        519,
+        1508,
+        1474,
+        1932
+      ],
+      "category": "List-item",
+      "text": "i. All provisions of the Zoning Resolution establishing building height limitations, minimum distance requirements between legally required windows and walls or lot lines, yard requirements, and, for buildings that were non-complying buildings as of October 28, 2012, the provisions prohibiting new non-compliances, or prohibiting an increase in the",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 21,
+          "mean": -0.2652,
+          "min": -1.3977
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0002,
+          "min": -0.0004
+        },
+        "text": {
+          "n_tokens": 69,
+          "mean": -0.0004,
+          "min": -0.0122
+        }
+      },
+      "ink": {
+        "ink_px": 33710,
+        "area_px": 402696,
+        "density": 0.08371,
+        "chars": 349,
+        "chars_per_1k_ink": 10.35
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 520,
+    "content": {
+      "n_tokens": 335,
+      "mean": -0.0025,
+      "min": -0.3881,
+      "p05": -0.0004,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 146,
+          "token_id": 429,
+          "logprob": -0.3881,
+          "text": " that"
+        },
+        {
+          "index": 45,
+          "token_id": 1699,
+          "logprob": -0.239,
+          "text": "\\n"
+        },
+        {
+          "index": 396,
+          "token_id": 84771,
+          "logprob": -0.127,
+          "text": " residences"
+        },
+        {
+          "index": 236,
+          "token_id": 17851,
+          "logprob": -0.0505,
+          "text": "§"
+        },
+        {
+          "index": 488,
+          "token_id": 13702,
+          "logprob": -0.0122,
+          "text": " buildings"
+        },
+        {
+          "index": 448,
+          "token_id": 72,
+          "logprob": -0.0039,
+          "text": "i"
+        },
+        {
+          "index": 508,
+          "token_id": 500,
+          "logprob": -0.0035,
+          "text": "pl"
+        },
+        {
+          "index": 459,
+          "token_id": 2608,
+          "logprob": -0.0025,
+          "text": " height"
+        },
+        {
+          "index": 46,
+          "token_id": 23785,
+          "logprob": -0.0017,
+          "text": "occup"
+        },
+        {
+          "index": 292,
+          "token_id": 61982,
+          "logprob": -0.0017,
+          "text": " coping"
+        },
+        {
+          "index": 449,
+          "token_id": 13,
+          "logprob": -0.0009,
+          "text": "."
+        },
+        {
+          "index": 475,
+          "token_id": 19515,
+          "logprob": -0.0009,
+          "text": " yard"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 107,
+      "mean": -0.29,
+      "min": -1.7813,
+      "p05": -1.5265,
+      "p50": -0.0003,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 7,
+          "token_id": 18,
+          "logprob": -1.7813,
+          "text": "3"
+        },
+        {
+          "index": 12,
+          "token_id": 19,
+          "logprob": -1.7024,
+          "text": "4"
+        },
+        {
+          "index": 23,
+          "token_id": 19,
+          "logprob": -1.6413,
+          "text": "4"
+        },
+        {
+          "index": 218,
+          "token_id": 19,
+          "logprob": -1.6188,
+          "text": "4"
+        },
+        {
+          "index": 102,
+          "token_id": 18,
+          "logprob": -1.5535,
+          "text": "3"
+        },
+        {
+          "index": 212,
+          "token_id": 20,
+          "logprob": -1.5302,
+          "text": "5"
+        },
+        {
+          "index": 207,
+          "token_id": 21,
+          "logprob": -1.518,
+          "text": "6"
+        },
+        {
+          "index": 353,
+          "token_id": 22,
+          "logprob": -1.4864,
+          "text": "7"
+        },
+        {
+          "index": 118,
+          "token_id": 21,
+          "logprob": -1.4821,
+          "text": "6"
+        },
+        {
+          "index": 435,
+          "token_id": 17,
+          "logprob": -1.3977,
+          "text": "2"
+        },
+        {
+          "index": 359,
+          "token_id": 20,
+          "logprob": -1.3858,
+          "text": "5"
+        },
+        {
+          "index": 365,
+          "token_id": 21,
+          "logprob": -1.3769,
+          "text": "6"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 520,
+      "mean": -0.0614,
+      "min": -1.7813,
+      "p05": -0.2427,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 237.34,
+    "std": 59.09,
+    "dark_fraction": 0.06546
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 147314,
+    "rule_px": 0,
+    "covered_px": 147195,
+    "covered_fraction": 0.99919,
+    "uncovered_px": 119,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

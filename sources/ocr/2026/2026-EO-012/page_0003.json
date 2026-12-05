@@ -1,0 +1,378 @@
+{
+  "page": 3,
+  "source_image": "page_0003.png",
+  "elements": [
+    {
+      "bbox": [
+        209,
+        218,
+        1517,
+        364
+      ],
+      "category": "Text",
+      "text": "§ 4. All mayoral agencies are directed to cooperate fully with the First Deputy Mayor and OMB as required by this Order. The First Deputy Mayor and OMB shall take all steps necessary, consistent with applicable law, to facilitate and encourage participation by non-mayoral City agencies and other entities affiliated with the City in the initiatives set forth in this Order.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2618,
+          "min": -1.3482
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0022,
+          "min": -0.0022
+        },
+        "text": {
+          "n_tokens": 73,
+          "mean": -0.0005,
+          "min": -0.0227
+        }
+      },
+      "ink": {
+        "ink_px": 9307,
+        "area_px": 189336,
+        "density": 0.04916,
+        "chars": 374,
+        "chars_per_1k_ink": 40.18
+      }
+    },
+    {
+      "bbox": [
+        310,
+        411,
+        930,
+        442
+      ],
+      "category": "Text",
+      "text": "§ 5. This Order shall take effect immediately.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 18,
+          "mean": -0.2484,
+          "min": -1.1186
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0917,
+          "min": -0.0917
+        },
+        "text": {
+          "n_tokens": 11,
+          "mean": -0.0003,
+          "min": -0.0016
+        }
+      },
+      "ink": {
+        "ink_px": 1096,
+        "area_px": 19776,
+        "density": 0.05542,
+        "chars": 46,
+        "chars_per_1k_ink": 41.97
+      }
+    },
+    {
+      "bbox": [
+        989,
+        502,
+        1422,
+        640
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.5224,
+          "min": -1.9689
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.001,
+          "min": -0.001
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 264,
+        "area_px": 59616,
+        "density": 0.00443,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    },
+    {
+      "bbox": [
+        1004,
+        636,
+        1355,
+        706
+      ],
+      "category": "Caption",
+      "text": "Zohran Kwame Mamdani\nMayor",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2523,
+          "min": -1.3929
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0207,
+          "min": -0.0207
+        },
+        "text": {
+          "n_tokens": 10,
+          "mean": -0.0023,
+          "min": -0.0136
+        }
+      },
+      "ink": {
+        "ink_px": 1113,
+        "area_px": 24850,
+        "density": 0.04479,
+        "chars": 26,
+        "chars_per_1k_ink": 23.36
+      }
+    },
+    {
+      "bbox": [
+        843,
+        2090,
+        864,
+        2119
+      ],
+      "category": "Page-footer",
+      "text": "3",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.2715,
+          "min": -1.5388
+        },
+        "category": {
+          "n_tokens": 2,
+          "mean": -0.0002,
+          "min": -0.0002
+        },
+        "text": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        }
+      },
+      "ink": {
+        "ink_px": 14,
+        "area_px": 630,
+        "density": 0.02222,
+        "chars": 1,
+        "chars_per_1k_ink": 71.43
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 270,
+    "content": {
+      "n_tokens": 95,
+      "mean": -0.0007,
+      "min": -0.0227,
+      "p05": -0.003,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 35,
+          "token_id": 17851,
+          "logprob": -0.0227,
+          "text": "§"
+        },
+        {
+          "index": 227,
+          "token_id": 1699,
+          "logprob": -0.0136,
+          "text": "\\n"
+        },
+        {
+          "index": 107,
+          "token_id": 1189,
+          "logprob": -0.0044,
+          "text": ".\""
+        },
+        {
+          "index": 219,
+          "token_id": 57,
+          "logprob": -0.0043,
+          "text": "Z"
+        },
+        {
+          "index": 90,
+          "token_id": 4311,
+          "logprob": -0.0041,
+          "text": " City"
+        },
+        {
+          "index": 224,
+          "token_id": 47769,
+          "logprob": -0.0026,
+          "text": " Mam"
+        },
+        {
+          "index": 142,
+          "token_id": 17851,
+          "logprob": -0.0016,
+          "text": "§"
+        },
+        {
+          "index": 74,
+          "token_id": 11,
+          "logprob": -0.0016,
+          "text": ","
+        },
+        {
+          "index": 55,
+          "token_id": 8412,
+          "logprob": -0.0009,
+          "text": "MB"
+        },
+        {
+          "index": 152,
+          "token_id": 1189,
+          "logprob": -0.0009,
+          "text": ".\""
+        },
+        {
+          "index": 36,
+          "token_id": 220,
+          "logprob": -0.0008,
+          "text": " "
+        },
+        {
+          "index": 221,
+          "token_id": 6576,
+          "logprob": -0.0006,
+          "text": "ran"
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 102,
+      "mean": -0.2937,
+      "min": -1.9689,
+      "p05": -1.3916,
+      "p50": -0.0012,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 171,
+          "token_id": 17,
+          "logprob": -1.9689,
+          "text": "2"
+        },
+        {
+          "index": 176,
+          "token_id": 15,
+          "logprob": -1.7921,
+          "text": "0"
+        },
+        {
+          "index": 165,
+          "token_id": 17,
+          "logprob": -1.7296,
+          "text": "2"
+        },
+        {
+          "index": 160,
+          "token_id": 24,
+          "logprob": -1.6841,
+          "text": "9"
+        },
+        {
+          "index": 247,
+          "token_id": 19,
+          "logprob": -1.5388,
+          "text": "4"
+        },
+        {
+          "index": 202,
+          "token_id": 20,
+          "logprob": -1.3929,
+          "text": "5"
+        },
+        {
+          "index": 196,
+          "token_id": 21,
+          "logprob": -1.3667,
+          "text": "6"
+        },
+        {
+          "index": 18,
+          "token_id": 22,
+          "logprob": -1.3482,
+          "text": "7"
+        },
+        {
+          "index": 12,
+          "token_id": 23,
+          "logprob": -1.1707,
+          "text": "8"
+        },
+        {
+          "index": 120,
+          "token_id": 16,
+          "logprob": -1.1186,
+          "text": "1"
+        },
+        {
+          "index": 207,
+          "token_id": 21,
+          "logprob": -1.109,
+          "text": "6"
+        },
+        {
+          "index": 130,
+          "token_id": 17,
+          "logprob": -1.0974,
+          "text": "2"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 270,
+      "mean": -0.1124,
+      "min": -1.9689,
+      "p05": -1.0366,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 247.79,
+    "std": 18.51,
+    "dark_fraction": 0.00421
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 11722,
+    "rule_px": 0,
+    "covered_px": 11722,
+    "covered_fraction": 1.0,
+    "uncovered_px": 0,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}

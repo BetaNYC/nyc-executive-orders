@@ -1,0 +1,344 @@
+{
+  "page": 2,
+  "source_image": "page_0002.png",
+  "elements": [
+    {
+      "bbox": [
+        203,
+        203,
+        1518,
+        387
+      ],
+      "category": "Text",
+      "text": "Charter and Administrative Code of the City of New York, and the common law authority to\nprotect the public in the event of an emergency, I hereby extend the State of Emergency first\ndeclared in Executive Order 163 and extended in Executive Orders 186, 205, 225, 251 and 282.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.3263,
+          "min": -1.4794
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 77,
+          "mean": -0.0088,
+          "min": -0.5783
+        }
+      },
+      "ink": {
+        "ink_px": 25168,
+        "area_px": 237728,
+        "density": 0.10587,
+        "chars": 275,
+        "chars_per_1k_ink": 10.93
+      }
+    },
+    {
+      "bbox": [
+        201,
+        433,
+        1518,
+        698
+      ],
+      "category": "Text",
+      "text": "§ 2. This State of Emergency has been extended because the damage from the\nstorm, including widespread structural damage and debris, and the continued disruption of public\ntransportation and other vital services such as heat, hot water and electricity in some areas,\ncreates conditions that imperil the public safety.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2742,
+          "min": -1.2667
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.049,
+          "min": -0.049
+        },
+        "text": {
+          "n_tokens": 61,
+          "mean": -0.0104,
+          "min": -0.577
+        }
+      },
+      "ink": {
+        "ink_px": 29035,
+        "area_px": 342380,
+        "density": 0.0848,
+        "chars": 317,
+        "chars_per_1k_ink": 10.92
+      }
+    },
+    {
+      "bbox": [
+        199,
+        740,
+        1516,
+        852
+      ],
+      "category": "Text",
+      "text": "§ 3. This Proclamation shall be effective immediately. It shall remain in effect for\nthirty (30) days unless it is terminated or modified at an earlier date.",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 19,
+          "mean": -0.2679,
+          "min": -1.1844
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0,
+          "min": -0.0
+        },
+        "text": {
+          "n_tokens": 37,
+          "mean": -0.0024,
+          "min": -0.0771
+        }
+      },
+      "ink": {
+        "ink_px": 13687,
+        "area_px": 145996,
+        "density": 0.09375,
+        "chars": 157,
+        "chars_per_1k_ink": 11.47
+      }
+    },
+    {
+      "bbox": [
+        907,
+        956,
+        1447,
+        1119
+      ],
+      "category": "Picture",
+      "logprob_stats": {
+        "bbox": {
+          "n_tokens": 20,
+          "mean": -0.3388,
+          "min": -1.5102
+        },
+        "category": {
+          "n_tokens": 1,
+          "mean": -0.0253,
+          "min": -0.0253
+        },
+        "text": null
+      },
+      "ink": {
+        "ink_px": 9672,
+        "area_px": 87857,
+        "density": 0.11009,
+        "chars": 0,
+        "chars_per_1k_ink": 0.0
+      }
+    }
+  ],
+  "debug_decode_matches_stream": true,
+  "finish_reason": "stop",
+  "logprobs": {
+    "threshold": -2.0,
+    "n_generated_tokens": 314,
+    "content": {
+      "n_tokens": 175,
+      "mean": -0.008,
+      "min": -0.5783,
+      "p05": -0.0026,
+      "p50": -0.0,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 53,
+          "token_id": 1699,
+          "logprob": -0.5783,
+          "text": "\\n"
+        },
+        {
+          "index": 163,
+          "token_id": 1699,
+          "logprob": -0.577,
+          "text": "\\n"
+        },
+        {
+          "index": 261,
+          "token_id": 1699,
+          "logprob": -0.0771,
+          "text": "\\n"
+        },
+        {
+          "index": 72,
+          "token_id": 59,
+          "logprob": -0.0703,
+          "text": "\\"
+        },
+        {
+          "index": 147,
+          "token_id": 17851,
+          "logprob": -0.0323,
+          "text": "§"
+        },
+        {
+          "index": 73,
+          "token_id": 42341,
+          "logprob": -0.0206,
+          "text": "nde"
+        },
+        {
+          "index": 202,
+          "token_id": 16772,
+          "logprob": -0.0143,
+          "text": " imper"
+        },
+        {
+          "index": 243,
+          "token_id": 17851,
+          "logprob": -0.0106,
+          "text": "§"
+        },
+        {
+          "index": 180,
+          "token_id": 26445,
+          "logprob": -0.0034,
+          "text": "transport"
+        },
+        {
+          "index": 54,
+          "token_id": 45979,
+          "logprob": -0.0022,
+          "text": "protect"
+        },
+        {
+          "index": 35,
+          "token_id": 4768,
+          "logprob": -0.0022,
+          "text": "Char"
+        },
+        {
+          "index": 111,
+          "token_id": 1189,
+          "logprob": -0.002,
+          "text": ".\""
+        }
+      ]
+    },
+    "layout": {
+      "n_tokens": 81,
+      "mean": -0.2883,
+      "min": -1.5102,
+      "p05": -1.3132,
+      "p50": -0.0001,
+      "n_below_threshold": 0,
+      "worst_tokens": [
+        {
+          "index": 292,
+          "token_id": 21,
+          "logprob": -1.5102,
+          "text": "6"
+        },
+        {
+          "index": 298,
+          "token_id": 22,
+          "logprob": -1.5002,
+          "text": "7"
+        },
+        {
+          "index": 7,
+          "token_id": 18,
+          "logprob": -1.4794,
+          "text": "3"
+        },
+        {
+          "index": 12,
+          "token_id": 18,
+          "logprob": -1.4124,
+          "text": "3"
+        },
+        {
+          "index": 287,
+          "token_id": 22,
+          "logprob": -1.3132,
+          "text": "7"
+        },
+        {
+          "index": 124,
+          "token_id": 18,
+          "logprob": -1.2667,
+          "text": "3"
+        },
+        {
+          "index": 23,
+          "token_id": 22,
+          "logprob": -1.2369,
+          "text": "7"
+        },
+        {
+          "index": 231,
+          "token_id": 17,
+          "logprob": -1.1844,
+          "text": "2"
+        },
+        {
+          "index": 119,
+          "token_id": 16,
+          "logprob": -1.1806,
+          "text": "1"
+        },
+        {
+          "index": 226,
+          "token_id": 21,
+          "logprob": -1.1801,
+          "text": "6"
+        },
+        {
+          "index": 18,
+          "token_id": 23,
+          "logprob": -1.0872,
+          "text": "8"
+        },
+        {
+          "index": 130,
+          "token_id": 23,
+          "logprob": -1.0814,
+          "text": "8"
+        }
+      ]
+    },
+    "all": {
+      "n_tokens": 314,
+      "mean": -0.079,
+      "min": -1.5102,
+      "p05": -0.7085,
+      "p50": -0.0,
+      "n_below_threshold": 0
+    },
+    "attribution": "exact"
+  },
+  "page_stats": {
+    "mean": 246.32,
+    "std": 42.24,
+    "dark_fraction": 0.03207
+  },
+  "rotation": {
+    "applied_cw": 0,
+    "source": "auto-aspect",
+    "pdf_page_size": [
+      612.0,
+      792.0
+    ]
+  },
+  "ink_coverage": {
+    "roi": [
+      204,
+      0,
+      1496,
+      2200
+    ],
+    "ink_px": 77856,
+    "rule_px": 0,
+    "covered_px": 77562,
+    "covered_fraction": 0.99622,
+    "uncovered_px": 294,
+    "uncovered_regions": [],
+    "cell_px": 24
+  }
+}
