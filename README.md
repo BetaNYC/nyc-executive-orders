@@ -6,7 +6,7 @@
 
 An open, complete, machine-readable archive of **New York City mayoral executive orders** — the public compilation the City is _legally required_ to maintain.
 
-> **Status: the archive is live.** The full 1974–present corpus — **2,291 orders** as per-EO Markdown + bulk JSON, backed by 2,291 source PDFs plus 2,435 second-source scans from DORIS's Government Publications Portal — is published in [`corpus/`](corpus/). The 2014–2021 (de Blasio) cohort, previously an eight-year hole, was backfilled from the Internet Archive in July 2026 ([Phase B.4](#phase-b4--de-blasio-era-backfill-20142021)) and is now complete (91/91). The GPP integration ([Phase D](#phase-d--doris-gpp-integration)) closed all but 2 known-missing numbered orders. The supersession graph is populated deterministically from the corpus text ([Phase C](#phase-c--supersession-graph)). **All 14 pre-1974 bound volumes are now OCR'd** — 2,936 pages of image scan, 1946–1973 — and split into **978 additional per-order records** published separately as `corpus/eo_pre1974.json` ([Phase E](#phase-e--pre-1974-volume-split)). **The post-1974 scans have now been re-read by that same local vision-language model** — all **1,086 image-only PDFs, 1,799 pages**, migrated off Tesseract ([Phase F](#phase-f--vlm-ocr-migration-post-1974)): no document lost text, and the invented letterhead garbage is gone (see [`sample_vlm_diff/`](sample_vlm_diff/)). **The born-digital gate has now been repaired** — an [audit](docs/born-digital-audit.md) found **665 of the 1,205 "born-digital" records were actually scans carrying somebody else's OCR layer**, and 59 pages missing from published bodies. The gate now reads the PDF text render mode as well as the character count, so those records carry an honest `ocr-layer` provenance and are queued for the same VLM machinery ([runbook](docs/ocr-layer-cutover-instructions.md)); the lost pages are flagged rather than silent. Coverage and text are still being refined (the born-digital audit, metadata backfill, pre-1974 segmentation review), and known gaps and limits are documented, not hidden. See [Status](#status).
+> **Status: the archive is live.** The full 1974–present corpus — **2,291 orders** as per-EO Markdown + bulk JSON, backed by 2,291 source PDFs plus 2,435 second-source scans from DORIS's Government Publications Portal — is published in [`corpus/`](corpus/). The 2014–2021 (de Blasio) cohort, previously an eight-year hole, was backfilled from the Internet Archive in July 2026 ([Phase B.4](#phase-b4--de-blasio-era-backfill-20142021)) and is now complete (91/91). The GPP integration ([Phase D](#phase-d--doris-gpp-integration)) closed all but 2 known-missing numbered orders. The supersession graph is populated deterministically from the corpus text ([Phase C](#phase-c--supersession-graph)). **All 14 pre-1974 bound volumes are now OCR'd** — 2,936 pages of image scan, 1946–1973 — and split into **978 additional per-order records** published separately as `corpus/eo_pre1974.json` ([Phase E](#phase-e--pre-1974-volume-split)). **Every post-1974 scan has now been read by that same local vision-language model** — **1,766 documents, 2,848 pages**, in two runs ([Phase F](#phase-f--vlm-ocr-migration-post-1974)). The first replaced Tesseract on the 1,086 image-only PDFs; the second replaced the second-hand OCR layer that an [audit](docs/born-digital-audit.md) found hiding in 666 "born-digital" records, and recovered all **59 pages** that had been missing from published bodies. No document lost its text in either run (see [`sample_vlm_diff/`](sample_vlm_diff/)). The other **525** orders are genuinely born-digital and publish their own text layer. **No Tesseract or second-hand OCR text is left in the corpus.** Coverage and text are still being refined (quality-flag tuning, metadata backfill, pre-1974 segmentation review), and known gaps and limits are documented, not hidden. See [Status](#status).
 
 Vibe coded with [Claude](https://claude.ai) by [BetaNYC](https://beta.nyc).
 
@@ -63,11 +63,11 @@ Out of scope: state (gubernatorial) executive orders; agency rules and the Admin
 | [`src/nyc_executive_orders/`](src/nyc_executive_orders/)                     | The Python package: harvesters (`fetch.py`, `enumerate.py`, `download.py`), the parse pipeline (`textlayer.py`, `extract.py`, `ocr.py`, `enrich.py`, `clean.py`, `build_corpus.py`), the supersession engine (`supersede.py`), the GPP integration (`gpp.py`), and the pre-1974 volume split (`vlm_ocr.py`, `volume_split.py`, `build_pre1974.py`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | [`lineage/`](lineage/)                                                       | **The agency-lineage scan** ([Phase G](#phase-g--agency-lineage)) — a standalone package that reads `corpus/*.json` as data, never imports `nyc_executive_orders`, and writes `corpus/mentions.json`. Four passes: known agency names (`scan.py`), proposed unknown ones (`discover.py`), what an order does to an agency (`reorg.py`), and what an order does to another order (`citations.py`). `run_scan.py` is the command; `data/` holds the 2 hand-edited files (`name_rules.json`, `extra_agencies.json`); `lineage/out/` is gitignored scratch. It carries its own offline tests (`lineage/tests/`) and its own [README](lineage/README.md). |
 | [`scripts/`](scripts/)                                                       | Supervised entry points for each live harvest phase, plus the offline `run_parse.py`, `run_supersede.py`, and the Phase E pair (`run_volume_ocr.py`, `run_pre1974_build.py`) plus its `run_picture_clips.py` / `build_web_crops.py` side-cars. `run_full_vlm_pre_1974.sh` (repo root) drives the Phase E stages end-to-end, one volume at a time. All live-network scripts are gated — see each Phase section below before running one. Phase E is not: it is local compute, not a harvest.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [`sources/ocr/`](sources/ocr/)                                               | **The post-1974 VLM OCR output** — one directory per scanned order (`sources/ocr/YYYY/<eo_id>/page_XXXX.json`), **1,086 documents, 1,799 pages**, committed as plain JSON rather than LFS. These page records are the switch for [Phase F](#phase-f--vlm-ocr-migration-post-1974): a document that has them publishes the VLM text, and deleting them rolls that document back to Tesseract. |
-| [`sample_vlm_diff/`](sample_vlm_diff/)                                       | **Before-and-after evidence for [Phase F](#phase-f--vlm-ocr-migration-post-1974)** — Tesseract text, VLM text and a unified diff for the 20 largest changes, written by `scripts/report_post1974_ocr.py --stage diff`. Read [`1974-EO-001.md`](sample_vlm_diff/1974-EO-001.md) first. |
+| [`sources/ocr/`](sources/ocr/)                                               | **The post-1974 VLM OCR output** — one directory per scanned order (`sources/ocr/YYYY/<eo_id>/page_XXXX.json`), **1,766 documents, 2,848 pages**, committed as plain JSON rather than LFS. These page records are the switch for [Phase F](#phase-f--vlm-ocr-migration-post-1974): a document that has them publishes the VLM text, and deleting them takes that document back to its earlier text source. |
+| [`sample_vlm_diff/`](sample_vlm_diff/)                                       | **Before-and-after evidence for [Phase F](#phase-f--vlm-ocr-migration-post-1974)** — old text, VLM text and a unified diff for the 20 largest changes in each of the two runs (40 files), written by `scripts/report_post1974_ocr.py --stage diff`. Read [`1974-EO-001.md`](sample_vlm_diff/1974-EO-001.md) first. |
 | [`tests/`](tests/)                                                           | 496 offline tests (no live network calls); a real-data cross-check runs against the committed corpus + GPP inventory as a regression guard.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | [`qa-ui/`](qa-ui/)                                                           | A local React+Vite app for reviewing [Phase E](#phase-e--pre-1974-volume-split) VLM OCR output — page image with bboxes, rendered Markdown, and the QA signals (ink coverage, token confidence, finish reason) side by side. Reads the committed `sources/gpp/volumes/ocr/` directly, so it works from a fresh clone; see [its own README](qa-ui/README.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| [`docs/`](docs/)                                                              | **The hand-written notes on the machine-reading work** — [`vlm-overview.md`](docs/vlm-overview.md) (a plain-English tour of the VLM pipeline), [`born-digital-audit.md`](docs/born-digital-audit.md) (the measured audit of the born-digital path), [`metrics-walkthrough.md`](docs/metrics-walkthrough.md) (what each quality metric does), [`post-1974-vlm-execution-instructions.md`](docs/post-1974-vlm-execution-instructions.md) and [`post1974-run-summary.md`](docs/post1974-run-summary.md) (the operator runbook and the run's own failures), and [`ner_lineage_proposal.md`](docs/ner_lineage_proposal.md) (the design proposal behind [Phase G](#phase-g--agency-lineage)). |
+| [`docs/`](docs/)                                                              | **The hand-written notes on the machine-reading work** — [`vlm-overview.md`](docs/vlm-overview.md) (a plain-English tour of the VLM pipeline), [`born-digital-audit.md`](docs/born-digital-audit.md) (the measured audit of the born-digital path), [`metrics-walkthrough.md`](docs/metrics-walkthrough.md) (what each quality metric does), [`post-1974-vlm-execution-instructions.md`](docs/post-1974-vlm-execution-instructions.md) and [`post1974-run-summary.md`](docs/post1974-run-summary.md) (the operator runbook and the first run's own failures), [`ocr-layer-cutover-instructions.md`](docs/ocr-layer-cutover-instructions.md) (the runbook and result for the second run), and [`ner_lineage_proposal.md`](docs/ner_lineage_proposal.md) (the design proposal behind [Phase G](#phase-g--agency-lineage)). |
 | `gpp_integration_report.md`, `supersession_report.md`, `pre1974_report.md`, `post1974_ocr_report.md` | Generated summaries from the latest merge / supersede / OCR-migration runs, written to the repo root by their run — regenerated every run, not hand-edited. |
 | [`sample_clean_report/review_queue.md`](sample_clean_report/review_queue.md) | **A live worklist** — orders whose title the automated cleaner couldn't confidently extract and needs a human to set by hand from the source PDF. See [Want to help?](#want-to-help) below.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 
@@ -96,9 +96,10 @@ Everything before ~2002 is scanned images requiring OCR; later orders are a mix 
 - [x] **Annotate supersession** (`supersedes` / `superseded_by` / `in_effect` / `establishes_entity`) — deterministic, rule-based extraction from the corpus text ([Phase C](#phase-c--supersession-graph)); metadata backfill continues.
 - [x] **Cross-verify against the City's own deposits** — DORIS Government Publications Portal integration ([Phase D](#phase-d--doris-gpp-integration)): 79 net-new orders recovered, 73 of 74 previously-unrecoverable gaps closed, dual-provenance scans added for 2,129 orders.
 - [x] **Split the pre-1974 volumes** (14 bound compilations, 1946–1973) into per-order records — **all 14 volumes OCR'd** (2,936 pages) and split into **978 records** ([Phase E](#phase-e--pre-1974-volume-split)); segmentation review and index reconciliation continue.
-- [x] **Re-read the post-1974 scans with a vision-language model** — all **1,086** scanned post-1974 PDFs (**1,799 pages**) migrated from Tesseract to local `dots.ocr` ([Phase F](#phase-f--vlm-ocr-migration-post-1974)): **0** documents lost text, 22 recovered a `§` Tesseract never saw, 51 gained a real printed title.
+- [x] **Read every post-1974 scan with a vision-language model** — **1,766** documents (**2,848 pages**) now publish local `dots.ocr` text ([Phase F](#phase-f--vlm-ocr-migration-post-1974)): 1,086 migrated from Tesseract, 680 from a PDF text layer that was second-hand OCR or was missing pages. **0** documents lost their text.
 - [x] **Trace the agencies through the orders** — [Phase G](#phase-g--agency-lineage): **15,331** agency mentions located to the character, **367** reorganization events (established / renamed / abolished / transferred) and **294** order-to-order citation edges, published as `corpus/mentions.json`. The edges exist; the graph and the review lists are open work.
-- [x] **Repair the born-digital path** — the audit in [`docs/born-digital-audit.md`](docs/born-digital-audit.md) was the worklist. The gate now reads the PDF text render mode, so the **666** scans carrying a second-hand OCR layer are labelled `ocr-layer` instead of `born-digital`; the **59 pages** that never reached a published body are flagged `needs-review`; the tier tests every body against the dictionary instead of a shape heuristic. Re-OCR of those 666 is prepared but not run ([runbook](docs/ocr-layer-cutover-instructions.md)).
+- [x] **Repair the born-digital path** — the audit in [`docs/born-digital-audit.md`](docs/born-digital-audit.md) was the worklist. The gate now reads the PDF text render mode, which separated **666** scans carrying a second-hand OCR layer from the real born-digital files; the tier tests every body against the dictionary instead of a shape heuristic. Those 666, plus 14 born-digital files holding a scanned page, have since been re-read by the VLM, which recovered all **59 pages** that never reached a published body ([runbook and result](docs/ocr-layer-cutover-instructions.md)).
+- [ ] **Tune the quality flags** — `low-ink-coverage` is probably too strict, and 44 documents are still `needs-review` for a missing page the VLM has since recovered ([Phase F](#what-still-needs-work)).
 - [ ] **Maintain** it forward as new orders are signed.
 - [ ] _(Explore)_ an MCP server, and whether this folds into [`nyc-charter-laws-rules`](https://github.com/BetaNYC/nyc-charter-laws-rules).
 
@@ -387,22 +388,20 @@ run via `scripts/run_parse.py`) turns them into the published corpus in [`corpus
 one Markdown file per order (`corpus/YYYY/<eo_id>.md` — YAML frontmatter + full text), plus a
 bulk `corpus/eo.json`.
 
-1. **Text-layer probe** (`textlayer.py`) — classify each PDF as born-digital vs scanned (decides what needs OCR).
+1. **Text-layer probe** (`textlayer.py`) — classify each PDF as born-digital, scanned, or a scan carrying somebody else's OCR layer, and list any page with no text (decides what needs OCR).
 2. **Extract** (`extract.py`) — PyMuPDF full text for born-digital PDFs.
-3. **OCR** (`vlm_ocr.py`, `ocr.py`) — scanned PDFs are read by local `dots.ocr`, a vision-language model ([Phase F](#phase-f--vlm-ocr-migration-post-1974)). `ocr.py` (`ocrmypdf`/Tesseract) is the original engine and stays in the tree as the rollback path. **Hard cloud gate: local only, no network, no cloud fallback ever** — unreadable pages are flagged for review, never auto-escalated.
+3. **OCR** (`vlm_ocr.py`, `ocr.py`) — scanned PDFs, with or without an OCR layer, are read by local `dots.ocr`, a vision-language model ([Phase F](#phase-f--vlm-ocr-migration-post-1974)). `ocr.py` (`ocrmypdf`/Tesseract) is the original engine and stays in the tree as the rollback path. **Hard cloud gate: local only, no network, no cloud fallback ever** — unreadable pages are flagged for review, never auto-escalated.
 4. **Enrich** (`enrich.py`) — derive `mayor` / `administration` from the signing year.
 5. **Clean** (`clean.py`) — deterministic, non-destructive cleanup of OCR'd docs: relocate scan-stamp and letterhead noise out of the body (into `dropped_header` / `dropped_marks`, never deleted), and backfill `title` / `date_signed` from the body **only** when a frozen-dictionary gate confirms every word — otherwise the field is left empty and flagged for human review. **No stage ever rewrites the order text**; the verbatim OCR is preserved in `full_text_raw`.
 6. **Emit** (`build_corpus.py`) — write the per-EO Markdown, bulk JSON, and manifest.
 
 Every record carries a `text_source` (`born-digital` / `ocr-layer` / `ocr-vlm` / `ocr` / none) and a
 `text_quality` tier (`clean` / `minor-noise` / `needs-review`) so consumers know exactly what
-they are getting. Today 1,086 records read `ocr-vlm`, 666 read `ocr-layer` and 539 read
-`born-digital`. `ocr-layer` means the PDF has a text layer and that layer is somebody else's OCR
-stamped invisibly over a page image — real, readable, and not the document. Those records were
-tagged `born-digital` until the gate learned to read the PDF text render mode; see
-[`docs/born-digital-audit.md`](docs/born-digital-audit.md) and
-[`docs/ocr-layer-cutover-instructions.md`](docs/ocr-layer-cutover-instructions.md). `born-digital`
-now means what it says. Supersession annotations are populated by [Phase C](#phase-c--supersession-graph).
+they are getting. Today **1,766** records read `ocr-vlm` and **525** read `born-digital`; no record
+reads `ocr-layer` or `ocr`. `ocr-layer` marks a PDF whose text layer is somebody else's OCR stamped
+invisibly over a page image — the pipeline still assigns it to a newly harvested scan of that kind
+until the VLM has read it. See [`docs/born-digital-audit.md`](docs/born-digital-audit.md) for how
+those were found. Supersession annotations are populated by [Phase C](#phase-c--supersession-graph).
 
 ## Phase C — supersession graph
 
@@ -656,7 +655,7 @@ series taken from the catalogue over the printed labels) are listed per volume i
 - **113 pages produced no usable OCR** out of 2,936, and **94 of them are in one volume** —
   `1968-01-10_1969-12-29_Lindsay_Orders` (389 pages). Every record covering a failed page is
   forced to `needs-review`.
-- **Text quality across the 978 records: 653 clean, 40 minor-noise, 285 needs-review.**
+- **Text quality across the 978 records: 291 clean, 22 minor-noise, 665 needs-review.**
 - Records by mayor: Lindsay 492, Wagner 386, O'Dwyer 58, Impellitteri 42.
 - Index reconciliation on the volumes that have one is not clean either — the O'Dwyer volume
   reports index numbers the segmenter never produced, and every volume reports numbers the
@@ -671,7 +670,7 @@ schema does not move.
 
 **Status:** complete first pass. All **14 volumes are OCR'd** (2,936 pages) and split into
 **978 records** spanning 1946-01-07 → 1973-11-12, with the picture layer clipped and published
-for all of them. What remains is review, not capture: the 285 `needs-review` records, the 94
+for all of them. What remains is review, not capture: the 665 `needs-review` records, the 94
 unreadable pages in the 1968–1969 Lindsay Orders volume, and the 11 volumes whose subject index
 did not parse into a reconcilable list.
 
@@ -680,9 +679,16 @@ did not parse into a reconcilable list.
 ## Phase F — VLM OCR migration (post-1974)
 
 Phase E proved the vision-language model on the oldest, hardest paper. Phase F points the same
-model at the modern scans. **Every post-1974 PDF that is image-only — 1,086 documents, 1,799
-pages — has been re-read by local `dots.ocr`, and the corpus now publishes that text.** The
-records are stamped `text_source: ocr-vlm`. Born-digital PDFs were not touched by this run.
+model at the modern scans. **Every post-1974 page that needed OCR has been read by local
+`dots.ocr`, and the corpus publishes that text** under `text_source: ocr-vlm`. It took two runs:
+
+| Run | What it replaced | Documents | Pages |
+|---|---|---:|---:|
+| 1 (August 2026) | Tesseract text, on image-only PDFs | 1,086 | 1,799 |
+| 2 (December 2026) | the PDF's own text layer: 666 scans with second-hand OCR, 14 born-digital files with a scanned page | 680 | 1,049 |
+| **Total** | | **1,766** | **2,848** |
+
+The remaining 525 orders are born-digital and are never OCR'd.
 
 The driver is `scripts/run_post1974_ocr.py`, wrapped by `run_full_vlm_post_1974.sh`
 (repo root), which rents the GPU box and drives the run; the operator runbook is
@@ -690,11 +696,13 @@ The driver is `scripts/run_post1974_ocr.py`, wrapped by `run_full_vlm_post_1974.
 [`docs/vlm-overview.md`](docs/vlm-overview.md) explains the whole pipeline in plain English. As in Phase E,
 the model's job stops at pixels → text. Every downstream decision stays deterministic rule code.
 
-### What improved
+### Run 1: what improved over Tesseract
 
-`scripts/report_post1974_ocr.py --stage diff` measures the change against the last committed
-Tesseract corpus and writes [`post1974_ocr_report.md`](post1974_ocr_report.md) plus 20
-side-by-side diffs into [`sample_vlm_diff/`](sample_vlm_diff/). Nothing below is estimated.
+`scripts/report_post1974_ocr.py --stage diff` measures each run against the last committed corpus
+that held the old text, and writes 20 side-by-side diffs into
+[`sample_vlm_diff/`](sample_vlm_diff/). Each run overwrites
+[`post1974_ocr_report.md`](post1974_ocr_report.md), so the committed copy now describes run 2; read
+run 1's with `git show 851045c6:post1974_ocr_report.md`. Nothing below is estimated.
 
 The clearest way to see it is [`sample_vlm_diff/1974-EO-001.md`](sample_vlm_diff/1974-EO-001.md).
 Tesseract read the archival scan stamps, the staple shadow and the letterhead as words:
@@ -734,7 +742,7 @@ Four kinds of win repeat across the set:
   the clause it introduces. Titles improved with it: **912 of 1,019** documents now carry a
   printed title, against 861 before.
 
-Aggregate, from the report:
+Aggregate, from the run 1 report:
 
 | Measure | Result |
 |---|---:|
@@ -745,7 +753,7 @@ Aggregate, from the report:
 | Documents gaining a `§` | 22 |
 | Documents gaining a printed title | 51 |
 
-### What got worse, honestly
+### Run 1: what got worse, honestly
 
 The `clean` tier count fell: 923 of 1,019 before, 802 after. **140 documents moved
 `clean` → `needs-review`, and 129 of those 140 carry a `low-ink-coverage` page flag.** That flag
@@ -759,6 +767,37 @@ pessimistic, and the diffs are the better evidence.
 Two other results are also on the record: 11 documents raised `no-measurable-ink` and 9 raised
 `low-confidence`. `docs/post1974-run-summary.md` lists the run's own failures — 3 documents that hit
 CUDA OOM and were re-run afterwards.
+
+### Run 2: the scans that looked born-digital
+
+[`docs/born-digital-audit.md`](docs/born-digital-audit.md) found that 665 of the 1,205 records
+tagged `born-digital` were scans whose text layer was somebody else's OCR, stamped invisibly over a
+page image (666 once the repaired gate re-counted), and that 59 pages had never reached a published
+body. Run 2 re-read all of them, plus 14 born-digital files that contain a scanned page. Measured
+against the corpus as it stood before the run:
+
+| Measure | Before | After |
+|---|---:|---:|
+| Documents reading `$ 2.` where `§ 2.` is printed | 228 | **0** |
+| Documents containing a `§` | 431 | **676** |
+| Missing pages with no published text | 59 | **0** |
+| Records tiered `clean`, of 680 | 575 | **617** |
+| Documents that lost their text (hard failure) | — | **0** |
+
+Five documents more than doubled in length, and every one is a recovered page: `2026-EO-013` went
+from 1,949 characters to 13,661. `2025-EO-057`, which used to open mid-order at `$ 2.`, now opens at
+its letterhead and `EXECUTIVE ORDER NO. 57`.
+
+### What still needs work
+
+Nothing is left to OCR. What is left is the review flags:
+
+- **44 documents are `needs-review` only because of a missing page they now have.** `build_corpus.py`
+  forces review on any PDF with a text-empty page, and it does not clear that verdict when the VLM
+  supplies the page. [`post1974_ocr_report.md`](post1974_ocr_report.md) does not apply that rule, so
+  its tier table looks better than the published tiers.
+- **`low-ink-coverage` is probably too strict.** 196 of the 277 `ocr-vlm` records in `needs-review`
+  carry it.
 
 ### Running it
 
@@ -778,35 +817,10 @@ no authorization gate — this is local compute over files already on disk, and 
 call is the one-time weight download.
 
 **Rollback is the page records.** Delete `sources/ocr/<year>/<eo_id>/` and rebuild with
-`--ocr-engine auto` to put one document back on Tesseract; `git revert` the build commit to undo
-the whole migration byte-exact. This is why `ocr.py`, the `ocr` extra and `tests/test_ocr.py`
+`--ocr-engine auto` to put one document back on its earlier source (Tesseract for run 1, the PDF's
+own text layer for run 2); `git revert` the build commit to undo
+a whole run byte-exact. This is why `ocr.py`, the `ocr` extra and `tests/test_ocr.py`
 stay in the tree.
-
-### Next: the born-digital half
-
-[`docs/born-digital-audit.md`](docs/born-digital-audit.md) measured this path in September 2026 —
-every number in it probed from the committed PDFs — and found three faults. The code is fixed;
-the re-OCR the fix makes possible has not been run.
-
-- **665 of the 1,205** records tagged `born-digital` were scans whose text layer is somebody
-  else's OCR, stamped invisible over a page image. 228 of them read `§` as `$`. The gate
-  (`textlayer.py`) decided from one number — mean characters per page — which cannot tell a word
-  processor from a scan that was already OCR'd. It now also reads the PDF text render mode:
-  mode 3 is invisible, the share is bimodal at 0 and 1, and the whole corpus probes in 8 seconds.
-  Those 666 records now carry `text_source: ocr-layer`.
-- **59 pages** never reached a published body, because the gate averaged over pages. The probe
-  now keeps the per-page counts, and a document holding a page with no extractable text is
-  flagged `needs-review` instead of published as complete. `2025-EO-057` still opens mid-order at
-  `$ 2.` — only OCR can restore its first page — but it no longer claims to be `clean`.
-- The quality metrics **could not see either fault**: word-ratio returns 0.987 / 0.989 / 0.988 for
-  clean text, second-hand OCR and Tesseract output alike, because its english-likeness test is
-  dict-free by design. The tier now also measures the share of tokens that are real words against
-  the frozen lexicon, which separates the same populations 0.0129 / 0.0262 / 0.0115 and catches
-  the two broken-font-map records that word-ratio rates 0.848.
-
-**What is left is the OCR run itself** — 680 documents, 1,049 pages, through the same Phase F
-machinery. It is prepared, pre-flighted and not executed:
-[`docs/ocr-layer-cutover-instructions.md`](docs/ocr-layer-cutover-instructions.md).
 
 ## Phase G — agency lineage
 
@@ -868,7 +882,10 @@ uv run --no-project --with pytest python -m pytest lineage/tests -q
 
 `corpus/mentions.json` is a **derived artifact, exactly like `corpus/supersession.json`**:
 regenerate and commit it whenever the corpus or the registry moves, or the explorer shows last
-month's answer. `lineage/out/` stays gitignored scratch. The file also carries the registry's own
+month's answer. **The committed file is due for that**: it was generated on 2026-09-10, before run 2
+of [Phase F](#phase-f--vlm-ocr-migration-post-1974) changed the text of 680 orders, so 3,048 of its
+16,906 known-name offsets, across 626 orders, no longer point at the name they recorded.
+`lineage/out/` stays gitignored scratch. The file also carries the registry's own
 record for each of the 179 agencies a run matched, because a reader handed
 `"office-of-the-mayor"` and nothing else cannot label it. 121 of those rows include the agency's
 own description of itself, which is **CC BY-SA 4.0** — the file states that credit in
@@ -896,21 +913,22 @@ corpus, and the result — **2,291 orders** — is published in [`corpus/`](corp
 local compute, not a harvest — adding **978 more records** for a repository total of **3,269
 documents**.
 
-**The OCR engine has changed.** [Phase F](#phase-f--vlm-ocr-migration-post-1974) has re-read
-every scanned post-1974 order with the same local vision-language model Phase E uses — **1,086
-documents, 1,799 pages, complete** — and the corpus publishes that text under
-`text_source: ocr-vlm`. The measured result is in
-[`post1974_ocr_report.md`](post1974_ocr_report.md): **0 documents lost their text**, 22 recovered
-a `§`, 51 gained a printed title, and `1995-EO-021` recovered both of its operative sections from
-a body that Tesseract had cut off after the caption. Read
-[`sample_vlm_diff/`](sample_vlm_diff/) for the before-and-after. One caution belongs with it: 140
-documents moved `clean` → `needs-review` in the same pass, and 129 of them carry a
-`low-ink-coverage` flag that we believe is mis-tuned rather than right — those documents improved
-on every text metric at the same time. That threshold is open work.
+**The OCR is finished.** [Phase F](#phase-f--vlm-ocr-migration-post-1974) has read every post-1974
+scan with the same local vision-language model Phase E uses — **1,766 documents, 2,848 pages** —
+and the corpus publishes that text under `text_source: ocr-vlm`. The other **525** orders are
+genuinely born-digital. No Tesseract text and no second-hand OCR is left in `eo.json`. **0 documents
+lost their text** in either run, all **59 pages** that were missing from published bodies are
+recovered, and the 228 documents that read `$` for `§` now read `§`. See
+[`sample_vlm_diff/`](sample_vlm_diff/) for the before-and-after.
+
+One caution belongs with it: the tiers are pessimistic. Of the 2,291 records, 1,957 are `clean`, 12
+are `minor-noise` and 322 are `needs-review`, and many of the last group are held there by a
+mis-tuned ink threshold or by a page that has since been recovered
+([details](#what-still-needs-work)). That is open work.
 
 It is the most complete open compilation of NYC mayoral executive orders we know of, but it is
 **not yet authoritative**: OCR text of the oldest scans is imperfect (faithful to the source,
-not perfected), the born-digital path has a measured and unfixed fault (below), and while the
+not perfected), and while the
 supersession graph is populated (Phase C: 244 edges, 140 regular
 orders computed out of force), metadata backfill continues. The Phase D merge closed all but
 **2 known-missing numbered orders** — Bloomberg EO 59 and Adams EEO 471 — confirmed absent from
@@ -919,30 +937,13 @@ every source we've checked, including GPP's own deposits; both are now accountab
 regular series is complete (91 of 91 signed orders recovered, including EO 31/2018 and EO
 56/2020, which later orders cite as revoked).
 
-**666 records hold second-hand OCR, and now say so.** An audit of all 1,205 born-digital records
-([`docs/born-digital-audit.md`](docs/born-digital-audit.md), every number probed from the committed PDFs)
-found that **665 of them were not born-digital at all** — they are scans carrying an invisible
-OCR layer that somebody else produced, of unknown vintage and unknown quality, and 228 of them
-read `§` as `$`. The gate now reads the PDF text render mode and labels them `ocr-layer`, so
-`text_source: born-digital` means what it says again. **The text of those 666 records has not
-changed** — it is the same second-hand OCR, correctly labelled — and re-reading them with the
-[Phase F](#phase-f--vlm-ocr-migration-post-1974) model is prepared but not run
-([runbook](docs/ocr-layer-cutover-instructions.md)). Until it is, treat `ocr-layer` text as
-machine-read, not authoritative.
-
-**59 pages are still missing from published bodies**, because the born-digital gate averaged
-characters over pages and a text-empty page emitted nothing. 55 of them carry ink. The pages are
-not recovered — only OCR can do that — but they are no longer silent: the 47 affected documents
-are tiered `needs-review`, and `2025-EO-057`, which publishes a body beginning in the middle of
-the order, is one of them.
-
 **The pre-1974 record now exists too.** All 14 bound volumes (1946–1973) are harvested, and
 [Phase E](#phase-e--pre-1974-volume-split) has now OCR'd **every one of them** — 2,936 pages of
 image scan, on local GPUs, no cloud — and split them into **978 per-order records**
 (1946-01-07 → 1973-11-12; Lindsay 492, Wagner 386, O'Dwyer 58, Impellitteri 42). They are
 published as `corpus/eo_pre1974.json`, deliberately separate from the statutory 1974-onward
-`eo.json`. This is a **first pass, not a finished set**: 653 of the 978 records are `clean`,
-285 are `needs-review`, 113 pages produced no usable OCR (94 of them in a single Lindsay
+`eo.json`. This is a **first pass, not a finished set**: 291 of the 978 records are `clean`,
+665 are `needs-review`, 113 pages produced no usable OCR (94 of them in a single Lindsay
 volume), and only 3 of 14 volumes' subject indexes parsed well enough to reconcile the split
 against. All of that is enumerated per volume in `pre1974_report.md`. Gaps are listed, not
 hidden. See [Want to help?](#want-to-help) below.
@@ -963,19 +964,17 @@ This is early-stage, openly built infrastructure — there's concrete work ready
 
 - **[`sample_clean_report/review_queue.md`](sample_clean_report/review_queue.md)** — 69 orders whose title the automated cleaner couldn't confidently extract from a scanned PDF. The fix is reading the source PDF and hand-setting the title; no code changes needed. Bodies are already correct and untouched (`full_text_raw` preserves the verbatim OCR) — this is purely a title-review pass.
 - **Open issues:** [#1](https://github.com/BetaNYC/nyc-executive-orders/issues/1) (a scanned order misclassified as born-digital) and [#6](https://github.com/BetaNYC/nyc-executive-orders/issues/6) (28 orders with a bad title pulled from a caps-line header) — both root-cause bugs in `src/nyc_executive_orders/`, not one-off data fixes.
-- **The born-digital audit ([`docs/born-digital-audit.md`](docs/born-digital-audit.md))** — six named
-  fixes in `src/nyc_executive_orders/`, worst first, each with the measurement that justifies it:
-  split the `textlayer.py` gate so a scan with an OCR layer is labelled as one, make the gate
-  per-page so the 55 lost pages come back, remove the `born_digital` exemption at
-  `clean.py:759`, strip U+00AD, and restore paragraph breaks. The audit also names the three
-  failure modes the 11 existing tests do not cover.
+- **The quality flags ([Phase F](#what-still-needs-work))** — two fixes in
+  `src/nyc_executive_orders/`, no GPU needed: clear the text-empty-page verdict in `build_corpus.py`
+  once the VLM has supplied the page, and re-tune `MIN_COVERED_FRACTION` in `vlm_pages.py` against
+  the 2,848 committed page records.
 - **The lineage review lists ([Phase G](#phase-g--agency-lineage))** — **616** proposed agency
   names seen 3 or more times, and **496** reorganization sentences that named a body the scan
   could not attach. The `one-side-only` half of the second list is the part that pays: each row
   names a body that belongs in `lineage/data/extra_agencies.json`, and every name moved across
   turns unresolved sentences into edges on the next run. No GPU, no registry needed for the
   proposed-name pass — see [`lineage/README.md`](lineage/README.md).
-- **Pre-1974 review ([Phase E](#phase-e--pre-1974-volume-split))** — the 14 bound volumes are all OCR'd, and the 978 records they produced now need eyes: 285 are flagged `needs-review`, and 11 of 14 volumes' subject indexes never parsed into a list the split could be reconciled against. `pre1974_report.md` is the worklist; [`qa-ui/`](qa-ui/) shows the page image next to what the model read off it, straight from the committed OCR — no GPU, no re-run.
+- **Pre-1974 review ([Phase E](#phase-e--pre-1974-volume-split))** — the 14 bound volumes are all OCR'd, and the 978 records they produced now need eyes: 665 are flagged `needs-review`, and 11 of 14 volumes' subject indexes never parsed into a list the split could be reconciled against. `pre1974_report.md` is the worklist; [`qa-ui/`](qa-ui/) shows the page image next to what the model read off it, straight from the committed OCR — no GPU, no re-run.
 
 **The one hard rule:** never invent or guess at content. Every title, date, and body must trace to the source PDF or an official record — an empty or flagged field is correct; a guess is a bug. This corpus is only as trustworthy as its provenance discipline (see [AI use in this project](#ai-use-in-this-project) below).
 

@@ -2,8 +2,12 @@
 
 > **RESOLVED 2026-09-09.** Every finding below is fixed in code; the numbers are
 > left as measured on 2026-09-01 so the before/after is legible. Two corrections
-> found while fixing them are marked inline. What remains is the OCR run itself
-> — 680 documents, prepared and not executed:
+> found while fixing them are marked inline.
+>
+> **OCR RUN COMPLETE 2026-12-05.** The 666 OCR-layer scans and 14 born-digital
+> files with a scanned page have been re-read by the VLM. All 59 text-empty pages
+> now have text, and no document reads `$ 2.` for `§ 2.` any more. 525 records
+> are still tagged `born-digital`, and they are. Result:
 > [`ocr-layer-cutover-instructions.md`](ocr-layer-cutover-instructions.md).
 
 Date: 2026-09-01. Scope: `textlayer.py` (the gate) → `extract.py` (the

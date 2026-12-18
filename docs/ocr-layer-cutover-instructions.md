@@ -3,19 +3,50 @@
 How to replace the second-hand OCR text for the executive orders that reached the
 corpus tagged `born-digital` while being scans.
 
-**This job has NOT been run.** Everything below is prepared and measured; the
-last step provisions billed hardware and is the operator's call.
+**This job is DONE** (committed 2026-12-05 as `faacb72d`). The result is directly
+below. The rest of this file is the runbook as written before the run, kept as the
+record of how it was done; its "today" is September 2026.
 
-**Scope:** 680 documents, 1,049 pages. 666 of them carry `text_source:
+**Scope:** 680 documents, 1,049 pages. 666 of them carried `text_source:
 ocr-layer` — a page image with somebody else's OCR stamped over it invisibly —
 and 14 are genuinely born-digital documents that nevertheless hold a scanned
 page. That is 63% of the first run's document count and 58% of its pages.
 
-Check what is left at any time:
+Check what is left at any time (today: nothing, 1,766 of 1,766 done):
 
 ```bash
 uv run python scripts/run_post1974_ocr.py --status
 ```
+
+---
+
+## Result
+
+| Measure | Before | After |
+|---|---:|---:|
+| Records tagged `ocr-layer` | 666 | **0** |
+| Documents reading `$ 2.` for `§ 2.` | 228 | **0** |
+| Documents containing a `§` | 431 | **676** |
+| Text-empty pages with no published text | 59 | **0** |
+| `clean` / `minor-noise` / `needs-review`, of 680 | 575 / 26 / 79 | **617 / 0 / 63** |
+
+- All 1,049 pages were OCR'd, and none was skipped as blank.
+- The cutover gate passed: 666 documents compared, 0 lost their text. The 14
+  born-digital files are outside that comparison, because it selects on
+  `ocr-layer`.
+- `2025-EO-057` now opens at its letterhead and `EXECUTIVE ORDER NO. 57`.
+- 7 documents fell from `clean` to `needs-review`, all on `low-ink-coverage`.
+
+**Two predictions below did not hold.** The large `needs-review -> clean` move did
+not reach the published corpus: all 48 documents with a text-empty page are still
+`needs-review`, 44 of them for no other reason, because `build_corpus.parse_record`
+forces review on such a PDF and does not clear it when the VLM supplies the page.
+`post1974_ocr_report.md` does not apply that rule, so it counts 57 such moves where
+the corpus has 23. And run-on paragraphs did not get worse: `vlm_pages` gained
+paragraph breaks on 2026-09-10, before the run, and every `ocr-vlm` body now has them.
+
+**Still to do:** regenerate `corpus/mentions.json`. Its character offsets predate
+this run.
 
 ---
 

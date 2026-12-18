@@ -3,7 +3,7 @@
 A local web UI for reviewing VLM OCR output. The page on the left, its text and
 QA signals on the right.
 
-Both OCR runs are finished, so this is not a progress monitor — it is the
+All the OCR is finished, so this is not a progress monitor — it is the
 review surface for the pages the runs flagged.
 
 ```bash
@@ -14,14 +14,14 @@ npm run dev     # opens http://localhost:5274
 
 ## Two collections
 
-The project OCR'd its scans in two runs, with two directory layouts. The `Set`
+The project's scans sit in two sets, with two directory layouts. The `Set`
 dropdown picks between them. Everything below one volume or one document — the
 page rail, the page image, the text tabs — is identical for both, except that
 only post-1974 has a Corpus tab.
 
 | Set | Units | Page records | Source PDF |
 |---|---|---|---|
-| **Post-1974 documents** | 1,086 EOs | `sources/ocr/<year>/<eo-id>/page_XXXX.json` | `pdf_path` from `corpus/eo.json` |
+| **Post-1974 documents** | 1,766 EOs | `sources/ocr/<year>/<eo-id>/page_XXXX.json` | `pdf_path` from `corpus/eo.json` |
 | **Pre-1974 volumes** | 14 bound volumes | `sources/gpp/volumes/ocr/<stem>/page_XXXX.json` | `local_paths[0]` from `sources/gpp/volumes.json` |
 
 Both are committed and durable, so the UI works from a fresh clone with no
@@ -34,10 +34,9 @@ Where the unit lists come from:
 
 - Post-1974: `corpus/eo.json`, the same worklist `run_post1974_ocr.py` selects
   its candidates from. A scanned document with no page record is therefore
-  still listed, as `not started` — that is how the 3 CUDA-OOM failures from the
-  2026-08-31 run (`2026-EEO-1`, `2026-EEO-1.4`, `2026-EEO-2`) stay visible
-  instead of being absent, and you can still read their scans. Born-digital
-  documents have a PDF text layer, were never OCR'd, and are not listed. Any
+  still listed, as `not started`, and you can still read its scan. There are none
+  today: every scanned document has its page records. Born-digital
+  documents have a real PDF text layer, were never OCR'd, and are not listed. Any
   directory on disk with no matching record is listed too: a directory is never
   invisible.
 - Pre-1974: `sources/gpp/volumes.json`, so an unstarted volume is visible
@@ -86,11 +85,11 @@ pieces it needs and a bound volume is 63 MB.
 - **Set / Year / Document (or Volume) dropdowns** — each unit shows its status
   (`not started` / `classified only` / `incomplete` / `OCR'd`), its page count
   and how many of its pages carry QA flags. Post-1974 adds a **Year** filter,
-  because 1,086 documents in one list is not a list.
+  because 1,766 documents in one list is not a list.
 - **needs review (N)** — the checkbox filters the dropdown to the units that
   still want a human: any page flagged, or the document never finished. The
-  count beside it is the whole collection's total (313 for post-1974: 310
-  documents with flagged pages, plus the 3 that failed).
+  count beside it is the whole collection's total (241 for post-1974, all
+  documents with flagged pages).
 - **Left** — the page, with **Boxes**/**Plain** (draw the model's boxes or
   not), zoom (`−`/`Fit`/`+`, pinch, ctrl+wheel) and pan.
 - **Right** — Markdown / QA / JSON for the page on screen, and Corpus for the
@@ -105,8 +104,8 @@ pieces it needs and a bound volume is 63 MB.
     that verdict here and on the Markdown tab instead.
   - **JSON** is the page's raw record.
   - **Corpus** (post-1974 only) is the text the published corpus carries for
-    this document *today* — Tesseract's, for everything the VLM run has not
-    replaced — so you can read the new output against what it would replace.
+    this document *today*. That is now the VLM text for every document listed, so
+    the tab shows what the page records became after assembly and cleanup.
     `corpus/eo.json` stores one string per order with no page boundaries in it,
     so this tab is the whole document while every other tab is the page on
     screen, and it says so. **Clean**/**Raw** switch between `full_text` and
@@ -117,8 +116,8 @@ pieces it needs and a bound volume is 63 MB.
   (`#collection=post1974&unit=1977-EO-091&page=3`) is a shareable deep link.
   The old `#volume=STEM&page=N` links still resolve, to the pre-1974 set.
 
-Where to start reading: [`post1974-run-summary.md`](../post1974-run-summary.md)
-for the post-1974 run (worst coverage: `1974-EO-020` p6, `1976-EO-060` p5;
+Where to start reading: [`post1974-run-summary.md`](../docs/post1974-run-summary.md)
+for the first post-1974 run (worst coverage: `1974-EO-020` p6, `1976-EO-060` p5;
 most flagged pages in one document: `1977-EO-091`), and
 [`pre1974_report.md`](../pre1974_report.md) for the volumes.
 
@@ -135,7 +134,7 @@ most flagged pages in one document: `1977-EO-091`), and
   `corpus/eo.json` parse), and `/files/:c/:u/pdf`. It derives
   each page's QA flags and status live, so the rail and the page view can't
   disagree about what is wrong with a page. The unit list reads every page
-  record it has (~1,800 for post-1974, ~0.3 s) rather than caching, so a run
+  record it has (~2,850 for post-1974) rather than caching, so a run
   writing records right now stays visible on reload.
 - `src/App.jsx` — the shell, pickers, rail, and image pane; `src/pdfPage.jsx` —
   the PDF renderer and bbox overlay; `src/qa.jsx` — the QA tab;

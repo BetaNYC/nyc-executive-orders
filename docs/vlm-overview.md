@@ -16,7 +16,9 @@ The orders arrive as PDF files. There are two very different kinds of PDF:
   it as a PDF. The letters are stored as letters. A computer can copy the text
   out with no guesswork. This text is perfect, so the pipeline never touches it.
 - **Scanned PDFs.** Someone put paper on a scanner. The file holds a
-  *photograph* of the page and nothing else. A computer sees pixels, not words.
+  *photograph* of the page. A computer sees pixels, not words. Some scans also
+  carry an invisible layer of text that another OCR program guessed at earlier.
+  Those look born-digital to a careless check, and they are not.
 
 To publish a scanned order, the pipeline must read the picture and write down
 the words. That job is called OCR, which is short for optical character
@@ -28,7 +30,7 @@ The repository has **two** OCR engines.
 
 | Engine | Tool | Used for |
 |---|---|---|
-| The old one | Tesseract, through `ocrmypdf` (`src/nyc_executive_orders/ocr.py`) | The original pass over the post-1974 scans |
+| The old one | Tesseract, through `ocrmypdf` (`src/nyc_executive_orders/ocr.py`) | The original pass over the post-1974 scans. None of its text is still published; it stays as the rollback path. |
 | The new one | `dots.ocr`, a vision-language model (`src/nyc_executive_orders/vlm_ocr.py`) | Both jobs described in this document |
 
 A **vision-language model**, or VLM, is an AI model that takes a picture and a
@@ -61,8 +63,8 @@ The pipeline runs over two populations that look nothing alike.
 | What the PDF is | 14 **bound books**, each a compilation of many orders | One PDF **per order** |
 | Where it came from | The city archives (DORIS), under `sources/gpp/volumes/` | The primary nyc.gov lineage, under `pdfs/YYYY/` |
 | Years | 1946 to 1973 | 1974 to today |
-| Size | 2,936 pages | 1,799 pages across 1,086 documents |
-| Was there text before? | No. These were never in the corpus at all. | Yes. Tesseract already read them, badly. |
+| Size | 2,936 pages | 2,848 pages across 1,766 documents |
+| Was there text before? | No. These were never in the corpus at all. | Yes. 1,086 of them went through Tesseract, and 680 published the PDF's own text layer, most of it second-hand OCR. |
 | Which corpus file | `corpus/eo_pre1974.json` | `corpus/eo.json` |
 
 The 1974 line matters because a New York City law, Admin Code § 3-113.1, defines
@@ -157,7 +159,7 @@ blank test skips.
 
 **Why a separate driver exists.** The pre-1974 driver starts a fresh process,
 and therefore loads the 3-billion-parameter model, once per book. Fourteen model
-loads cost nothing. One thousand and eighty-six of them would burn 9 to 18 hours
+loads cost nothing. The 1,086 of the first run would have burned 9 to 18 hours
 before reading a single page. So this driver loads the model **once per worker**
 and then loops over documents.
 
@@ -165,8 +167,8 @@ and then loops over documents.
 the same GPU card, then runs. Page records land in
 `sources/ocr/<year>/<eo_id>/page_XXXX.json`, committed to git. Rendered page
 images go to `vlm-ocr-runs/post1974/` and are deleted as the run proceeds unless
-the document raised a flag, because 1,799 pages of renders is several gigabytes
-of scratch. Logs go to `vlm-logs/post1974/worker-N.log`.
+the document raised a flag, because thousands of page renders are several
+gigabytes of scratch. Logs go to `vlm-logs/post1974/worker-N.log`.
 
 **Step 2 — rebuild the corpus.** `scripts/run_parse.py --ocr-engine vlm` reads
 the committed page records and rewrites `corpus/eo.json`. It loads no model and
@@ -178,13 +180,15 @@ takes seconds. The `--ocr-engine` flag has three settings:
 | `vlm` | Use the VLM text | Mark the record `ocr-skipped` |
 | `tesseract` | Ignore them | Re-run Tesseract (the rollback path) |
 
-`auto` is what you use while the OCR is still grinding, so the published corpus
-stays complete the whole time.
+`auto` is what you use while an OCR run is still grinding, so the published
+corpus stays complete the whole time. The table describes image-only PDFs. A scan
+with an OCR layer keeps that layer's text, tagged `ocr-layer`, until it has page
+records.
 
 **Step 3 — check it.** `scripts/report_post1974_ocr.py --stage diff`, described
 in section 9. Step 2 overwrote the Tesseract text, but `corpus/eo.json` is
-committed, so git still holds it. The report reads the newest revision in which
-no record yet says `ocr-vlm` and compares against that. Nothing has to be frozen
+committed, so git still holds it. The report finds the newest revision that still
+holds the old text and compares against that. Nothing has to be frozen
 in advance, and there is no ordering hazard.
 
 **Renting a GPU.** `run_full_vlm_post_1974.sh` rents a DigitalOcean GPU box for
@@ -207,17 +211,26 @@ For each record it does the following:
 1. **Find the PDF.** If the record has no `pdf_path`, or the file is not on
    disk, mark it `no-pdf` and move on.
 2. **Open and probe the PDF** with `textlayer.classify_pdf`. This reads the
-   file and asks: does this PDF contain a real text layer?
+   file and asks three things: is there a text layer, is that layer *visible*,
+   and does any single page have no text? Invisible text is the signature of an
+   OCR layer stamped over a scan.
 3. **Decide:**
-   - a real text layer → `born-digital` → **never OCR it**;
+   - a visible text layer on every page → `born-digital` → **never OCR it**;
    - image only → `scanned` → **this is the work**;
+   - an invisible text layer, or any page with no text → also **the work**;
    - the file cannot be opened at all → `unreadable` → report it as a harvest
      bug.
 
-That yields the **1,086 scanned documents, 1,799 pages** the run targets. The
-other roughly 1,205 documents are born-digital and are left alone, because their
-text is already byte-perfect and re-reading a picture of it could only introduce
-errors.
+That yields **1,766 documents, 2,848 pages**. The other 525 documents are
+born-digital and are left alone, because their text is already the document and
+re-reading a picture of it could only introduce errors.
+
+The work was done in two runs, because the probe used to ask only the first
+question. Run 1 took the 1,086 image-only PDFs. An audit
+([`born-digital-audit.md`](born-digital-audit.md)) then showed that 666 of the
+"born-digital" files were scans with an OCR layer and that some files were
+missing pages. Run 2 took those 666, plus 14 born-digital files that hold a
+scanned page.
 
 **The important detail: it re-probes the file rather than trusting the corpus.**
 Each record already carries a `text_source` field saying how its text was made.
@@ -287,15 +300,15 @@ and those hyphens are closed, and no record changed quality tier.
 | Tables in the body | Left as the model's raw HTML | Flattened to plain lines |
 | Printed rule lines (`---`) | Kept | Removed, because they corrupt YAML front matter |
 | `no-measurable-ink` flag | Off | On |
-| Human review app | `qa-ui/`, a local React app | None yet |
+| Human review app | `qa-ui/`, a local React app | The same app, with a `Corpus` tab added |
 
 Three of those divergences are worth understanding, because they look arbitrary
 and are not.
 
 **Why the body-text options differ.** The pre-1974 records are already committed.
 Turning table flattening on for them would change published files. So the new
-behaviour is switched on only for the post-1974 path, where nothing is committed
-yet, and the old path keeps its exact output.
+behaviour is switched on only for the post-1974 path, where nothing had been
+committed when the choice was made, and the old path keeps its exact output.
 
 **Why post-1974 turns on `no-measurable-ink`.** The ink-coverage check needs
 dark pixels to measure. A grey, low-contrast scan can produce zero of them, and
@@ -370,7 +383,7 @@ Reported in `pre1974_report.md` and reviewed in the `qa-ui/` app:
 - **A census of unreadable pages.** 113 of 2,936 pages produced no usable text,
   and 94 of them are in one book. Every record that covers a failed page is
   forced to `needs-review`.
-- **A published quality count.** 653 clean, 40 minor-noise, 285 needs-review,
+- **A published quality count.** 291 clean, 22 minor-noise, 665 needs-review,
   out of 978 records.
 - **`qa-ui/`** shows the page image with the model's boxes drawn on it, next to
   the text and the QA signals, so a human can check any page.
@@ -378,18 +391,21 @@ Reported in `pre1974_report.md` and reviewed in the `qa-ui/` app:
 ### Checks specific to post-1974
 
 All in `scripts/report_post1974_ocr.py`. This set has something the older set
-does not: **an existing Tesseract transcription to compare against.** Every check
+does not: **an earlier transcription to compare against** — Tesseract's for run 1, the
+PDF's own text layer for run 2. Every check
 below exploits that.
 
 - **The baseline is a git revision, not a file.** `corpus/eo.json` is committed,
   so the Tesseract text survives its own overwrite. The report reads the newest
-  revision in which no record says `ocr-vlm`; `--baseline-rev` names one instead.
+  revision that still holds text tagged with `--baseline-sources` (`ocr` for
+  run 1, `ocr-layer` for run 2); `--baseline-rev` names one instead.
   This is also why the report runs at home and not on the rented box.
 - **`--stage classify` — the calibration oracle.** A page called blank inside a
   document that Tesseract already got text out of is a **proven** false blank,
   because a blank page cannot produce text. The gate is zero of those, and it is
-  a hard failure. The last sweep found **no page classified blank at all**, with
-  the fifth-percentile darkness 15 times above the threshold.
+  a hard failure. The run 1 sweep found **no page classified blank at all**, with
+  the fifth-percentile darkness 15 times above the threshold. Run 2 held sparse
+  signature pages that did fall under it, so that run set the floor to 0.
 - **`--stage ocr`** reports coverage per year and counts every flag raised. A
   document with page records but no usable text is a hard failure.
 - **`--stage diff` — the cutover gate.** For each document it compares old
@@ -400,7 +416,7 @@ below exploits that.
   - **A quality-tier migration table**, marking every document that fell from
     `clean` to `needs-review`. The bar to beat is Tesseract's 923 of 1,019, or
     90.6% clean.
-  - **An upside-down-render detector.** 924 of the 1,799 pages carry a stored
+  - **An upside-down-render detector.** 924 of run 1's 1,799 pages carry a stored
     rotation angle. PyMuPDF obeys that angle, so a page whose stored angle is
     *wrong* renders 180 degrees out, and no shape test can see it. A word ratio
     that collapses from above 0.8 to below 0.5 is the tell.
@@ -420,7 +436,8 @@ below exploits that.
 ### Rollback, which is a quality control too
 
 The presence of page records is the switch. Delete one document's directory and
-rebuild with `--ocr-engine auto`, and its Tesseract text returns. Delete a
+rebuild with `--ocr-engine auto`, and its earlier text returns: Tesseract's for an
+image-only PDF, the PDF's own text layer for the rest. Delete a
 year's directory for the same effect at that scale. For the whole migration,
 revert the build commit: `corpus/` is committed as plain Markdown, so the old
 text comes back byte for byte. That is why the cutover is meant to be one
@@ -433,12 +450,18 @@ reviewable commit.
 **Pre-1974: complete first pass.** All 14 books are OCR'd — 2,936 pages — and
 split into **978 records** covering 1946-01-07 to 1973-11-12. The picture layer
 (seals and signatures) is clipped and published. What remains is review, not
-capture: the 285 `needs-review` records, the 94 unreadable pages in one Lindsay
+capture: the 665 `needs-review` records, the 94 unreadable pages in one Lindsay
 book, and the 11 books whose index could not be parsed.
 
-**Post-1974: the pipeline is built and the run is the remaining work.** The
-selector, the driver, the corpus wiring, the report and the rented-GPU script
-all exist and are tested. In this checkout **1 document of the 1,086 has page
-records**, so `post1974_ocr_report.md` currently shows one recorded document and
-two QA flags on it. The full run is estimated at 2.5 to 4 hours on an RTX 6000
-Ada with 4 workers.
+**Post-1974: complete.** Both runs are done: **1,766 documents, 2,848 pages**, every
+one with committed page records. `corpus/eo.json` now holds 1,766 `ocr-vlm` records
+and 525 `born-digital` ones, and no Tesseract or second-hand OCR text. No document
+lost its text in either run, and the 59 pages that used to be missing are back.
+
+What remains is review here too. 277 of the 1,766 are `needs-review`. 196 of those
+carry a `low-ink-coverage` flag whose threshold is probably too strict, and 44 more
+are held only because `build_corpus.py` still forces review on a PDF with a
+text-empty page after the VLM has supplied that page.
+
+A newly harvested order that is a scan goes through the same driver:
+`run_post1974_ocr.py --status` shows whether any work is outstanding.

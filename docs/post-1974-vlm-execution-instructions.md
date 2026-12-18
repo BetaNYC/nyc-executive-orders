@@ -3,9 +3,15 @@
 How to replace the Tesseract text for the post-1974 scanned executive orders with
 the local `dots.ocr` VLM.
 
-**Scope:** 1,086 documents, 1,799 pages — every post-1974 PDF that is image-only.
-Born-digital orders are never touched: they have a real text layer, which is
-already byte-faithful, and re-OCR could only add error.
+**This run is DONE**, and so is the second run that followed it over the 680
+documents with a second-hand OCR layer or a scanned page
+([`ocr-layer-cutover-instructions.md`](ocr-layer-cutover-instructions.md)).
+Together they cover 1,766 documents and 2,848 pages, and nothing is outstanding.
+Use this file for newly harvested scans or to redo a document.
+
+**Scope of the first run:** 1,086 documents, 1,799 pages — every post-1974 PDF that
+is image-only. Genuinely born-digital orders are never touched: they have a real
+text layer, which is already byte-faithful, and re-OCR could only add error.
 
 Check what is left at any time:
 

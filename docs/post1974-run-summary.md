@@ -1,5 +1,11 @@
 # Post-1974 OCR run — 2026-08-31
 
+> **Closed.** The 3 failed documents below were re-run and have page records. A
+> second run then covered 680 more documents, finishing the post-1974 set at 1,766
+> documents and 2,848 pages:
+> [`ocr-layer-cutover-instructions.md`](ocr-layer-cutover-instructions.md). The
+> rest of this file describes the first run only, as it stood that day.
+
 Source log: `post-1974-full-run.log`. Run directory: `.post1974-run/`.
 
 ## What happened

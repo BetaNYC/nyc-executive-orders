@@ -22,7 +22,7 @@ scripts/run_pre1974_build.py  segment + clean + emit -> corpus/YYYY/ + corpus/eo
 **978 records** in `corpus/eo_pre1974.json`. Per-volume record counts are in the table below;
 the found-vs-index ledger, the pages OCR could not read, and every volume-level flag are in
 [`../../../pre1974_report.md`](../../../pre1974_report.md). Note what that report says plainly:
-285 of the 978 records are `needs-review`, 113 pages produced no usable OCR (94 of them in
+665 of the 978 records are `needs-review`, 113 pages produced no usable OCR (94 of them in
 `1968-01-10_1969-12-29_Lindsay_Orders`), and only 3 of the 14 volumes' subject indexes parsed
 into a list the split could be reconciled against. The capture is complete; the review is not.
 
