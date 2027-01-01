@@ -26,7 +26,7 @@ from datetime import datetime
 from urllib.parse import urlencode
 
 from . import config
-from .fetch import Fetcher, fetch_json
+from .fetch import Fetcher, FetchError, fetch_json
 
 logger = logging.getLogger("nyc_executive_orders.enumerate")
 
@@ -173,6 +173,15 @@ def enumerate_year(
         if on_fetch:
             on_fetch()
         excluded += _collect_page(payload, year, entries)
+
+    # A short list would read as "nothing new". Refuse it instead.
+    expected = payload.get("totalResults")
+    received = len(entries) + excluded
+    if expected is None or received < int(expected):
+        raise FetchError(
+            f"partial list for {year}: the site reports {expected} results "
+            f"and sent {received}"
+        )
 
     logger.info(
         "enumerate.year.done year=%d pages=%d entries=%d excluded_non_eo=%d",

@@ -1,0 +1,108 @@
+name: daily
+
+# Looks for newly posted mayoral orders once a day and opens a pull request with
+# them (issue #23). The ONE workflow that contacts nyc.gov: one request at a
+# time, 5 seconds apart, under our own name, and it stops if refused.
+#
+# It opens a pull request and never pushes to main. The suite runs here, before
+# anything is pushed, because GitHub does not start tests.yml for a pull request
+# made with the built-in token.
+on:
+  schedule:
+    - cron: "17 14 * * *"   # 10:17 am New York in summer, 9:17 am in winter
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: daily
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+defaults:
+  run:
+    working-directory: nyc-executive-orders
+
+jobs:
+  new-orders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # No `lfs: true`: the run reads only the PDFs it downloads itself, so a day
+      # costs no git-LFS bandwidth beyond uploading that day's orders.
+      - uses: actions/checkout@v4
+        with:
+          path: nyc-executive-orders
+          fetch-depth: 0
+      # Siblings: the Wayback engine is a path dependency (see pyproject.toml),
+      # and the agency registry feeds the supersession pass.
+      - uses: actions/checkout@v4
+        with:
+          repository: BetaNYC/ny-gov-web-archiver
+          path: ny-gov-web-archiver
+      - uses: actions/checkout@v4
+        with:
+          repository: BetaNYC/ny-gov-web-registry
+          path: ny-gov-web-registry
+      - uses: astral-sh/setup-uv@v5
+      - name: Install Tesseract (reads image-only PDFs)
+        run: sudo apt-get update -qq && sudo apt-get install -qq -y tesseract-ocr ghostscript
+
+      # While yesterday's pull request is still open, add to it instead of
+      # proposing the same orders twice.
+      - name: Choose the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git lfs install --local --skip-smudge
+          branch=$(gh pr list --state open --limit 200 --json headRefName,isCrossRepository \
+            --jq '[.[] | select((.isCrossRepository | not) and (.headRefName | startswith("new-orders/")))][0].headRefName // empty')
+          if [ -n "$branch" ]; then
+            git checkout "$branch"
+            git merge --no-edit origin/main
+          else
+            branch="new-orders/$(date -u +%F)-$GITHUB_RUN_ID"
+            git checkout -b "$branch"
+          fi
+          echo "BRANCH=$branch" >> "$GITHUB_ENV"
+
+      - name: Look for new orders
+        run: uv run --extra ocr python scripts/run_daily.py --report-dir "$RUNNER_TEMP/report"
+
+      - name: Run the tests
+        run: uv run --extra ocr --with pytest python -m pytest -q
+
+      - name: Open or update the pull request
+        run: |
+          git add corpus pdfs supersession_report.md
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "data: new orders found $(date -u +%F)"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          if [ -n "$(gh pr list --state open --head "$BRANCH" --json number --jq '.[].number')" ]; then
+            gh pr comment "$BRANCH" --body-file "$RUNNER_TEMP/report/report.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "New mayoral orders, $(date -u +%F)" \
+              --body-file "$RUNNER_TEMP/report/report.md"
+          fi
+
+      # Last, so one bad PDF does not hold back the good ones.
+      - name: Raise an alert
+        if: always()
+        run: |
+          alert="$RUNNER_TEMP/report/alert.md"
+          if [ "${{ job.status }}" = "success" ] && [ ! -s "$alert" ]; then exit 0; fi
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          { echo "The daily check for new orders needs a person. [See the run]($url)."
+            echo
+            if [ -s "$alert" ]; then cat "$alert"; else echo "The run stopped before it finished."; fi
+          } > "$RUNNER_TEMP/issue.md"
+          title="Daily order check needs a person"
+          number=$(gh issue list --state open --limit 200 --json number,title \
+            --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$number" ]; then gh issue comment "$number" --body-file "$RUNNER_TEMP/issue.md"
+          else gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md"; fi
+          exit 1

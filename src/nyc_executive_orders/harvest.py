@@ -18,11 +18,12 @@ import logging
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Collection
 
 from . import config
 from .download import download_pdf
 from .enumerate import EOEntry, enumerate_years
-from .fetch import Fetcher
+from .fetch import Fetcher, FetchError, WAFBlocked
 from .identity import mint_eo_id
 from .index import IndexRow, write_index
 from .manifest import ManifestRow, write_manifest, write_gaps
@@ -44,6 +45,7 @@ class HarvestResult:
     conflicts: list[tuple[str, str | None, str | None]] = field(default_factory=list)
     dry_run: bool = True
     output_paths: dict = field(default_factory=dict)
+    listed_ids: set[str] = field(default_factory=set)  # every order the site lists
 
 
 def dedupe_rows(
@@ -130,7 +132,13 @@ def _process_entry(
 ) -> None:
     eo_id = mint_eo_id(entry.year, entry.number, entry.is_emergency)
 
-    pdf_url = resolve_pdf_url(fetcher, entry.article_url)
+    try:
+        pdf_url = resolve_pdf_url(fetcher, entry.article_url)
+    except WAFBlocked:  # refused: stop the run
+        raise
+    except FetchError as exc:  # one broken page must not hide the rest
+        logger.warning("resolve.error eo_id=%s error=%s", eo_id, exc)
+        pdf_url = None
     on_fetch()
     pdf_resolved = pdf_url is not None
     if pdf_resolved:
@@ -201,11 +209,15 @@ def run_harvest(
     pdf_dir: str | Path = config.DEFAULT_PDF_DIR,
     index_dir: str | Path = config.DEFAULT_INDEX_DIR,
     write_outputs: bool = True,
+    skip_ids: Collection[str] = (),
 ) -> HarvestResult:
     """Run the Phase A pipeline over an inclusive year range.
 
     With `download=False` (default) no PDF is fetched — a dry run that still
     produces a full index/manifest of what *would* be downloaded.
+
+    Orders whose `eo_id` is in `skip_ids` are counted in `enumerated` and then
+    left alone: no article page, no PDF. The daily run passes what it has.
     """
     on_fetch = _delayer(delay)
     result = HarvestResult(dry_run=not download)
@@ -217,6 +229,10 @@ def run_harvest(
 
     pdf_dir_path = Path(pdf_dir)
     for entry in entries:
+        eo_id = mint_eo_id(entry.year, entry.number, entry.is_emergency)
+        result.listed_ids.add(eo_id)
+        if eo_id in skip_ids:
+            continue
         _process_entry(
             fetcher,
             entry,

@@ -18,8 +18,8 @@ and built against here, per engineering-standards §0 (never guess an interface)
     The filename is NOT derivable from the JSON, so the article page must be
     fetched and the PDF href extracted (see resolve_pdf.py).
 
-  * WAF: nyc.gov WAF-blocks plain non-browser HTTP (403s). The fetch layer
-    (fetch.py) sends browser-like headers and falls back to headless Playwright.
+  * Client name: a plainly named client is answered normally (checked live
+    2027-01-01), so fetch.py sends one. A 403/406/429 stops the run.
 """
 
 from __future__ import annotations
@@ -33,27 +33,24 @@ NYCGOV_ORIGIN = "https://www.nyc.gov"
 ARTICLESEARCH_PATH = "/bin/nyc/articlesearch.json"
 ARTICLESEARCH_TYPE = "executive-orders"
 
-# Page size for the paginated enumeration. A ceiling per request, not a target.
-DEFAULT_PAGE_SIZE = 100
+# Page size for the paginated enumeration. 10 is what the site itself uses. On
+# 2027-01-01 a request with pageSize=100 and an end date in the new year got HTTP
+# 400; the same request at 10, ending 12-31, worked. Which of the two it disliked
+# was not tested.
+DEFAULT_PAGE_SIZE = 10
 
 # Coverage floor for the live source. The `articlesearch.json` API reliably
 # reaches back to ~2022; older years return fewer/none (historical is Phase B).
 COVERAGE_FLOOR_YEAR = 2022
 
 # --- Fetch etiquette --------------------------------------------------------
-# Descriptive browser-like User-Agent. The WAF rejects obvious bot UAs, so we
-# present a realistic Chrome UA and identify the operator via the From: header
-# (RFC 7231 §5.5.2), matching the newsletter scanner's proven approach.
-USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/124.0.0.0 Safari/537.36"
-)
-FROM_HEADER = "free.stuff@beta.nyc"
+# We say who we are. If the site turns this name away, stop and ask a person;
+# do not dress it up as a browser.
+USER_AGENT = "BetaNYC-civic-data/1.0"
 
 # Go-slow delay (seconds) between LIVE network calls in the supervised harvest.
-# ~1 request / 2.5s. Tests inject a fake fetcher and pass delay=0.
-DEFAULT_DELAY_SECONDS = 2.5
+# At least 5s apart (issue #23). Tests inject a fake fetcher and pass delay=0.
+DEFAULT_DELAY_SECONDS = 5.0
 
 # Per-request timeout (seconds) for the requests-based fetch path.
 REQUEST_TIMEOUT = 30

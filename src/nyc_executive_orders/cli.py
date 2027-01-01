@@ -9,7 +9,7 @@ requires the explicit `--download` flag.
 WARNING: with a real fetcher this makes LIVE calls to nyc.gov. For a large,
 supervised go-slow download, prefer scripts/run_harvest_live.py (which gates on
 an explicit human acknowledgement). This CLI builds the default fetcher
-(requests -> Playwright WAF fallback) only when actually invoked.
+(plain `requests`) only when actually invoked.
 """
 
 from __future__ import annotations
