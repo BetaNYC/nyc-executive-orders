@@ -130,9 +130,14 @@ def entry_from_result(result: dict, fallback_year: int) -> EOEntry:
     title = (result.get("title") or "").strip()
     date_signed = parse_article_date(result.get("articleDate") or "")
     year = int(date_signed[:4]) if date_signed else fallback_year
+    number, is_emergency = parse_number(title), parse_is_emergency(title)
+    if number and is_emergency:
+        # Emergency ids keep the label as written, so "08" and "8" would be two
+        # orders. Regular ids are zero-padded and cannot split.
+        number = re.sub(r"^0+(?=\d)", "", number)
     return EOEntry(
-        number=parse_number(title),
-        is_emergency=parse_is_emergency(title),
+        number=number,
+        is_emergency=is_emergency,
         year=year,
         date_signed=date_signed,
         title=title,
