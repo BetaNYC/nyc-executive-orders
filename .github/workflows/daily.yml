@@ -61,14 +61,9 @@ jobs:
           git lfs install --local --skip-smudge
           branch=$(gh pr list --state open --limit 200 --json headRefName,isCrossRepository \
             --jq '[.[] | select((.isCrossRepository | not) and (.headRefName | startswith("new-orders/")))][0].headRefName // empty')
-          if [ -n "$branch" ]; then
-            git checkout "$branch"
-            git merge --no-edit origin/main
-          else
-            branch="new-orders/$(date -u +%F)-$GITHUB_RUN_ID"
-            git checkout -b "$branch"
-          fi
-          echo "BRANCH=$branch" >> "$GITHUB_ENV"
+          new="new-orders/$(date -u +%F)-$GITHUB_RUN_ID"
+          scripts/daily_branch.sh "$branch" "$new" "$RUNNER_TEMP/restarted.md"
+          echo "BRANCH=${branch:-$new}" >> "$GITHUB_ENV"
 
       - name: Look for new orders
         run: uv run --extra ocr python scripts/run_daily.py --report-dir "$RUNNER_TEMP/report"
@@ -79,14 +74,19 @@ jobs:
       - name: Open or update the pull request
         run: |
           git add corpus pdfs supersession_report.md
-          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
-          git commit -m "data: new orders found $(date -u +%F)"
+          touch "$RUNNER_TEMP/restarted.md"  # has text only after a conflict
+          if ! git diff --cached --quiet; then
+            git commit -m "data: new orders found $(date -u +%F)"
+          elif [ ! -s "$RUNNER_TEMP/restarted.md" ]; then
+            echo "Nothing new."; exit 0
+          fi
+          cat "$RUNNER_TEMP/restarted.md" "$RUNNER_TEMP/report/report.md" > "$RUNNER_TEMP/body.md"
           git push origin "HEAD:refs/heads/$BRANCH"
           if [ -n "$(gh pr list --state open --head "$BRANCH" --json number --jq '.[].number')" ]; then
-            gh pr comment "$BRANCH" --body-file "$RUNNER_TEMP/report/report.md"
+            gh pr comment "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
           else
             gh pr create --base main --head "$BRANCH" --title "New mayoral orders, $(date -u +%F)" \
-              --body-file "$RUNNER_TEMP/report/report.md"
+              --body-file "$RUNNER_TEMP/body.md"
           fi
 
       # Last, so one bad PDF does not hold back the good ones.

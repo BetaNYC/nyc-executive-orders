@@ -35,6 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import run_supersede  # noqa: E402
 from nyc_executive_orders import config, textlayer  # noqa: E402
 from nyc_executive_orders.build_corpus import (  # noqa: E402
+    TEXT_QUALITY_NO_TEXT,
     VLM_PROVENANCE_FILENAME,
     parse_record,
     render_markdown,
@@ -95,6 +96,12 @@ def run_daily(
             error = "two different PDFs are listed for this one order"
         elif error is None and textlayer.classify_pdf(pdf).classification == textlayer.CLASS_ERROR:
             error = "the PDF cannot be opened"
+        parsed = None
+        if error is None:
+            record = {**row.as_dict(), "pdf_path": str(pdf.relative_to(repo_root))}
+            parsed = parse_record(record, repo_root=repo_root, do_ocr=True, ocr_config=None)
+            if parsed.frontmatter["text_quality"] == TEXT_QUALITY_NO_TEXT:
+                error = f"no text could be read from the PDF ({parsed.text_source})"
         if error:
             # Downloaded by this run and not usable. Left in place it would be
             # taken for a good copy tomorrow.
@@ -102,8 +109,6 @@ def run_daily(
                 pdf.unlink(missing_ok=True)
             problems.append(f"- `{row.eo_id}` [{row.title}]({ledger.article_url}): {error}")
             continue
-        record = {**row.as_dict(), "pdf_path": str(pdf.relative_to(repo_root))}
-        parsed = parse_record(record, repo_root=repo_root, do_ocr=True, ocr_config=None)
         md = corpus_dir / parsed.md_relpath
         md.parent.mkdir(parents=True, exist_ok=True)
         md.write_text(render_markdown(parsed), encoding="utf-8")

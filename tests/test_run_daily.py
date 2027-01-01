@@ -188,3 +188,19 @@ def test_refused_download_is_not_swallowed(tmp_path, fake_fetcher_cls):
         download_pdf(fake_fetcher_cls(raise_on_bytes=WAFBlocked("403")), "x", 2026, "u",
                      pdf_dir=tmp_path)
 
+
+
+def test_an_order_with_no_readable_text_waits_for_the_next_run(repo, run, monkeypatch, scanned_pdf):
+    from nyc_executive_orders import build_corpus
+    from nyc_executive_orders.extract import ExtractResult
+
+    answers = [ExtractResult("", 0, 0, "ocr-failed"), ExtractResult("Read.", 1, 5, "ocr")]
+    monkeypatch.setattr(build_corpus, "ocr_and_extract", lambda *a, **k: answers.pop(0))
+    before = _files(repo)
+    pdf = {_pdf_url("2"): scanned_pdf.read_bytes()}
+    added, out, _ = run([_item("2")], pdf=pdf)
+    assert added == [] and _files(repo) == before
+    assert "no text could be read" in (out / "alert.md").read_text()
+
+    added, _, _ = run([_item("2")], pdf=pdf, name="next")
+    assert added == ["2026-EO-002"]
