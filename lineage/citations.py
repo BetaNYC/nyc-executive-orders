@@ -142,6 +142,36 @@ _SECTION_SCOPE_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Three more ways an order keeps part of what it revokes, all found in the corpus:
+#   "EO 48, dated ..., subdivisions a, b, c, and g are hereby revoked"   (2023-EO-024)
+#   "EO 46, dated ..., is hereby REVOKED, except that sections 13 ..."   (2025-EO-049)
+#   "EO 96, dated ..., shall remain in effect until ..."                 (1996-EO-027)
+# A savings clause for past acts ("provided, however, that nothing ... shall affect
+# the validity of any act") is NOT one of them: the order itself is gone.
+_SCOPE_AFTER_CITE_RE = re.compile(
+    # No "of": in "EO 40, dated ..., sections 1 through 8 of EO 33 ... are hereby
+    # repealed" (1993-EO-053) the sections belong to the NEXT order in the list.
+    r"\s*,?\s*(?:sections?|paragraphs?|subdivisions?)\s(?:(?!\bof\b)[^.;]){0,60}",
+    re.IGNORECASE)
+_EXCEPT_RE = re.compile(r"\s*,?\s*except\b", re.IGNORECASE)
+_REMAINS_RE = re.compile(
+    r"\s*,?\s*(?:shall\s+)?remains?\s+in\s+(?:full\s+)?(?:force|effect)\b", re.IGNORECASE)
+
+
+def _is_partial(text: str, cite: re.Match, verb: re.Match, cites: list[re.Match]) -> bool:
+    """Does this clause leave part of the cited order standing?"""
+    def key(c):
+        return c.group("num"), c.group("yr") or c.group("ofyr")
+
+    return bool(
+        _SECTION_SCOPE_RE.search(text[max(0, cite.start() - 60):cite.start()])
+        or _SCOPE_AFTER_CITE_RE.fullmatch(text, cite.end(), verb.start())
+        or (_EXCEPT_RE.match(text, verb.end())
+            and not _VERB_RE.search(text, cite.end(), verb.start()))
+        or any(key(c) == key(cite) and _REMAINS_RE.match(text, c.end()) for c in cites)
+    )
+
+
 # The archival routing stamp, as OCR read it. The ")" between number and year is a
 # scanning artefact of the stamp itself; a space or a comma is accepted too.
 _XREF_RE = re.compile(
@@ -235,8 +265,7 @@ def extract_body_edges(
                     actor_id, target, verb, SOURCE_BODY_CITATION,
                     _why_not_found(target, corpus_ids, stems)))
                 continue
-            partial = bool(
-                _SECTION_SCOPE_RE.search(text[max(0, c.start() - 60):c.start()]))
+            partial = _is_partial(text, c, vm, cites)
             edges.append(OrderEdge(actor_id, target, verb, SOURCE_BODY_CITATION,
                                    partial))
     return edges, dangles, extensions

@@ -7,6 +7,8 @@ engineering-standards §0 — the tests encode documented shapes, not invented o
 
 from __future__ import annotations
 
+import pytest
+
 from nyc_executive_orders.supersede import (
     annotate_records,
     build_registry_index,
@@ -339,3 +341,28 @@ def test_compute_does_not_mutate_records():
     recs = [rec, _rec("2022-EO-021", 2022)]
     compute(recs, [])  # compute is read-only
     assert rec["supersedes"] == []  # untouched until annotate_records
+
+
+@pytest.mark.parametrize("text, partial", [
+    ("Executive Order No. 48, dated February 22, 2000, subdivisions a, b, c, and g "
+     "are hereby revoked. Subdivisions d, e, and f remain in full force and effect.", True),
+    ("Executive Order 48, dated January 13, 2000, is hereby REVOKED, except that "
+     "sections 13 and 15 of Executive Order 48 remain in effect.", True),
+    ("Executive Order No. 48, dated December 7, 2000, is hereby repealed. Section 4. This "
+     "Order shall take effect immediately, except that Executive Order No. 48, dated "
+     "December 7, 2000, shall remain in effect until the Fire Department acts.", True),
+    ("Executive Order No. 48, dated September 8, 2000, is hereby revoked, provided, "
+     "however, that nothing in this Order shall affect the validity of any act.", False),
+    ("Executive Order No. 48, dated July 20, 2000, sections 1 through 8 of Executive Order "
+     "No. 33, dated December 27, 1999, and Directive No. 92-4 are hereby repealed.", False),
+    ("Executive Order No. 48 of 2000 is hereby repealed. Further, Executive Order No. 178 of "
+     "1999 is hereby repealed, except that panels created under it continue.", False),
+])
+def test_an_order_that_keeps_a_part_is_not_out_of_force(text, partial):
+    """Wording from 2023-EO-024, 2025-EO-049, 1996-EO-027, 1976-EO-049,
+    1993-EO-053 and 2010-EO-136."""
+    records = [_rec("2000-EO-048", 2000), _rec("2023-EO-024", 2023, full_text=text)]
+    result = compute(records, [])
+    annotate_records(records, result)
+    assert {e.partial for e in result.edges if e.target == "2000-EO-048"} == {partial}
+    assert records[0]["in_effect"] is (None if partial else False)

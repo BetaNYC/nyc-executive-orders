@@ -15,7 +15,7 @@ Deterministic, rule-based extraction (no LLM, no network). Body citations resolv
 | superseded | 5 | 0 | 5 |
 | **all** | 294 | 0 | 294 |
 
-Of these, **67** are section/paragraph-scoped (partial) edits — recorded as edges but excluded from the `in_effect` computation (a partial repeal does not take an order out of force).
+Of these, **71** are section/paragraph-scoped (partial) edits — recorded as edges but excluded from the `in_effect` computation (a partial repeal does not take an order out of force).
 
 ## `in_effect` distribution
 
@@ -23,8 +23,8 @@ Regular EOs only carry a computed value; emergency EOs are `null` in v1 (expiry 
 
 | value | all | regular only |
 |---|---:|---:|
-| false | 168 | 168 |
-| null | 2123 | 806 |
+| false | 164 | 164 |
+| null | 2127 | 810 |
 | true | 0 | 0 |
 
 `false` regular EOs = wholly revoked/superseded by a resolvable in-corpus order. No EO is set `true` (we never assert a historical order is still in force without a principled basis).
