@@ -1,7 +1,8 @@
 name: probe
+# Used once on 2027-01-01 to check that a GitHub runner can read the City's list.
+# Runs only by hand. Safe to delete.
 on:
-  push:
-    branches: [feat/daily-updates]
+  workflow_dispatch:
 permissions: {}
 jobs:
   probe:
