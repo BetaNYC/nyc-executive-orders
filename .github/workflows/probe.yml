@@ -1,0 +1,13 @@
+name: probe
+on:
+  push:
+    branches: [feat/daily-updates]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS --compressed --max-time 40 -A 'BetaNYC-civic-data/1.0' -o r -w '%{http_code} %{content_type}\n' \
+            'https://www.nyc.gov/bin/nyc/articlesearch.json?types=executive-orders'
+          head -c 300 r
