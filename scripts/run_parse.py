@@ -180,6 +180,11 @@ def main(argv=None) -> int:
         print(f"  text_source={src}: {n}")
     for label, path in result.output_paths.items():
         print(f"  {label}: {path}")
+    # A rebuild starts every order with an empty graph and moves text under the
+    # stored agency positions. tests/test_corpus_consistency.py fails until both
+    # are rebuilt.
+    print("\nNOT FINISHED: now run scripts/run_supersede.py, then "
+          "lineage/run_scan.py --mentions-out corpus/mentions.json")
     return 0
 
 

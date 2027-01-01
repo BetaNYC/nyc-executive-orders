@@ -182,6 +182,10 @@ def classify_pdf(
                                    error="zero pages")
         page_chars: list[int] = []
         invisible = visible = traced = 0
+        # Third signature: Acrobat can redraw a scan's letters as visible made-up
+        # fonts ("*Times New Roman-14730"). Typed-looking, still OCR.
+        redrawn = "Paper Capture" in ((doc.metadata or {}).get("producer") or "") and any(
+            font[3].startswith("*") for page in doc for font in page.get_fonts())
         for page in doc:
             page_chars.append(len(page.get_text("text")))
             for span in page.get_texttrace():
@@ -205,7 +209,8 @@ def classify_pdf(
         image_only_pages: tuple[int, ...] = ()
     else:
         share = invisible / traced if traced else 0.0
-        classification = CLASS_OCR_LAYER if share > invisible_threshold else CLASS_TEXT
+        classification = (CLASS_OCR_LAYER if redrawn or share > invisible_threshold
+                          else CLASS_TEXT)
         # Only meaningful inside a document that passed the density gate: these
         # are the pages the caller would otherwise publish as nothing.
         image_only_pages = tuple(

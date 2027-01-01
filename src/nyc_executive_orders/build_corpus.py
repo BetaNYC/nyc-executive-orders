@@ -285,15 +285,26 @@ def parse_record(
                 vlm_provenance = _vlm_provenance(vlm, force_review, repo_root)
             else:
                 extracted = extract_pdf_text(pdf_path)
+                if (classification == textlayer.CLASS_OCR_LAYER and do_ocr
+                        and ocr_engine != OCR_ENGINE_VLM):
+                    # Until the VLM reads it, a local read beats the City's own
+                    # OCR, which skips whole pages and misreads numbers
+                    # (2026-EEO-2.56 prints § 21-309; its layer says 21-399).
+                    # If the read fails, the City's text stands.
+                    reread = ocr_and_extract(pdf_path, config=ocr_config)
+                    if reread.has_text:
+                        extracted = reread
+                        force_review = bool(reread.empty_pages)  # is a page still missing?
                 if extracted.has_text:
                     body = extracted.text
                     char_count = extracted.char_count
                     page_count = extracted.page_count
-                    text_source = (
-                        TEXT_SOURCE_BORN_DIGITAL
-                        if classification == textlayer.CLASS_TEXT
-                        else TEXT_SOURCE_OCR_LAYER
-                    )
+                    if extracted.text_source == TEXT_SOURCE_OCR:
+                        text_source = TEXT_SOURCE_OCR
+                    elif classification == textlayer.CLASS_TEXT:
+                        text_source = TEXT_SOURCE_BORN_DIGITAL
+                    else:
+                        text_source = TEXT_SOURCE_OCR_LAYER
                 else:
                     # Classified text but nothing extractable — flag, don't fabricate.
                     text_source = TEXT_SOURCE_UNREADABLE
@@ -323,6 +334,7 @@ def parse_record(
             elif do_ocr:
                 extracted = ocr_and_extract(pdf_path, config=ocr_config)
                 if extracted.text_source == TEXT_SOURCE_OCR and extracted.has_text:
+                    force_review = bool(extracted.empty_pages)
                     body = extracted.text
                     char_count = extracted.char_count
                     page_count = extracted.page_count or page_count

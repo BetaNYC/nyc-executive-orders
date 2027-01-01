@@ -26,7 +26,7 @@ from datetime import datetime
 from urllib.parse import urlencode
 
 from . import config
-from .fetch import Fetcher, fetch_json
+from .fetch import Fetcher, FetchError, fetch_json
 
 logger = logging.getLogger("nyc_executive_orders.enumerate")
 
@@ -130,14 +130,40 @@ def entry_from_result(result: dict, fallback_year: int) -> EOEntry:
     title = (result.get("title") or "").strip()
     date_signed = parse_article_date(result.get("articleDate") or "")
     year = int(date_signed[:4]) if date_signed else fallback_year
+    number, is_emergency = parse_number(title), parse_is_emergency(title)
+    if number and is_emergency:
+        # Emergency ids keep the label as written, so "08" and "8" would be two
+        # orders. Regular ids are zero-padded and cannot split.
+        number = re.sub(r"^0+(?=\d)", "", number)
     return EOEntry(
-        number=parse_number(title),
-        is_emergency=parse_is_emergency(title),
+        number=number,
+        is_emergency=is_emergency,
         year=year,
         date_signed=date_signed,
         title=title,
         article_url=_article_url(result.get("link") or ""),
     )
+
+
+def list_latest(fetcher: Fetcher, fallback_year: int) -> list[EOEntry]:
+    """The newest page of the City's list (10 entries), in ONE request.
+
+    The cheap first look of the daily run. Uses the site's own defaults. A page that
+    sends fewer results than it says it has is refused, like a partial year.
+    """
+    url = (f"{config.NYCGOV_ORIGIN}{config.ARTICLESEARCH_PATH}"
+           f"?types={config.ARTICLESEARCH_TYPE}")
+    payload = fetch_json(fetcher, url)
+    received = len(payload.get("results") or [])
+    total, size = payload.get("totalResults"), payload.get("pageSize")
+    if total is None or size is None or received < min(int(total), int(size)):
+        raise FetchError(f"partial list: the newest page should hold {size} of {total} "
+                         f"results and sent {received}")
+    entries: list[EOEntry] = []
+    _collect_page(payload, fallback_year, entries)
+    if not entries:
+        raise FetchError("the City's list came back empty")
+    return entries
 
 
 def enumerate_year(
@@ -173,6 +199,15 @@ def enumerate_year(
         if on_fetch:
             on_fetch()
         excluded += _collect_page(payload, year, entries)
+
+    # A short list would read as "nothing new". Refuse it instead.
+    expected = payload.get("totalResults")
+    received = len(entries) + excluded
+    if expected is None or received < int(expected):
+        raise FetchError(
+            f"partial list for {year}: the site reports {expected} results "
+            f"and sent {received}"
+        )
 
     logger.info(
         "enumerate.year.done year=%d pages=%d entries=%d excluded_non_eo=%d",

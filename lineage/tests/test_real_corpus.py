@@ -150,8 +150,8 @@ def _both_passes(corpus, name_list):
 @needs_corpus
 def test_order_and_placeholder_counts(corpus):
     orders, skipped = records_mod.with_text(corpus)
-    assert len(corpus) == EXPECT_ORDERS
-    assert len(orders) == EXPECT_WITH_TEXT
+    assert len(corpus) >= EXPECT_ORDERS  # the daily run adds orders
+    assert len(orders) >= EXPECT_WITH_TEXT
     assert skipped == EXPECT_WITHOUT_TEXT
 
 

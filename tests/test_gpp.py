@@ -365,9 +365,10 @@ def test_real_inventory_disposition_counts():
     minted = {o.eo_id for o in result.orders
               if o.disposition in (gpp.NET_NEW, gpp.GAP_CLOSER_MINT)}
     assert len(minted) == 99
-    # All 99 are already folded into the committed corpus (2,291 records).
+    # All 99 are already folded into the committed corpus: 2,291 records at the
+    # merge, and growing since by the daily run.
     assert minted <= {r["eo_id"] for r in corpus}
-    assert len(corpus) == 2291
+    assert len(corpus) >= 2291
     # Both Phase-C dangling supersession targets are now minted.
     assert {"2018-EO-031", "2020-EO-056"} <= minted
     # Koch EO 9 minted; the 3 rescues resolve to existing (dual) records.

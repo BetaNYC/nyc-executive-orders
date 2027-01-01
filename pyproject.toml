@@ -22,7 +22,7 @@ authors = [{ name = "BetaNYC" }]
 # 3.14 is what home actually runs; 3.11 is the team's floor.
 requires-python = ">=3.11,<3.15"
 dependencies = [
-  # HTTP client for the browser-like (non-Playwright) fetch path. Bounded below
+  # HTTP client for the default (non-Playwright) fetch path. Bounded below
   # the next major so a breaking release can't silently ride in.
   "requests>=2.31,<3",
   # HTML parsing to extract the dam PDF <a href> from an article page.
@@ -57,7 +57,7 @@ dependencies = [
 ny-gov-web-archiver = { path = "../ny-gov-web-archiver", editable = true }
 
 [project.optional-dependencies]
-# Playwright is ONLY needed for the WAF fallback fetch path (headless Chromium).
+# Playwright is ONLY needed for `--backend playwright` (headless Chromium).
 # It is lazily imported (see fetch.py) so the package installs and its offline
 # tests run without it. The supervised live harvest installs this extra.
 live = ["playwright>=1.44,<2"]

@@ -7,7 +7,7 @@
 
 This is the human-run entry point that actually downloads every current-era EO
 PDF, go-slow. It is NEVER run by CI, by an agent, by a test, or by any
-automation. The offline test suite exercises the pipeline with a mocked fetcher
+automation (the daily check for new orders is scripts/run_daily.py). The offline test suite exercises the pipeline with a mocked fetcher
 (no network); this script is the one place the project touches the live site.
 
 Conditions (same posture as ny-gov-web-archiver's smoke_test_live.py):
@@ -18,13 +18,12 @@ Conditions (same posture as ny-gov-web-archiver's smoke_test_live.py):
         from operator noel (logs a truthful agent-executed provenance line; does
         NOT claim a human is supervising).
   * Refuses to run (exit 2) if NEITHER gate flag is present.
-  * Downloads on a conservative delay (default 2.5s between live calls) and is
+  * Downloads on a conservative delay (default 5s between live calls) and is
     idempotent — already-downloaded PDFs are skipped, so it is safe to resume.
 
 Setup (once):
     pip install 'nyc-executive-orders[live]'
-    python -m playwright install chromium   # only needed if the WAF forces the
-                                            # Playwright fallback
+    python -m playwright install chromium   # only for --backend playwright
 
 Run (human, supervised) — download everything 2022 -> present:
     python scripts/run_harvest_live.py --from-year 2022 --to-year 2026 \

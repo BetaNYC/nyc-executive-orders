@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import config
-from .fetch import Fetcher
+from .fetch import FetchError, Fetcher, WAFBlocked
 
 logger = logging.getLogger("nyc_executive_orders.download")
 
@@ -62,14 +62,21 @@ def download_pdf(
 
     try:
         logger.info("download.start eo_id=%s url=%s", eo_id, pdf_url)
-        content = fetcher.get_bytes(pdf_url)
-        if on_fetch:
-            on_fetch()
+        try:
+            content = fetcher.get_bytes(pdf_url)
+        finally:
+            if on_fetch:
+                on_fetch()
+        # An error page saved as .pdf would be "cached" forever after.
+        if not content.startswith(b"%PDF"):
+            raise FetchError("the response is not a PDF")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(content)
         logger.info("download.done eo_id=%s path=%s bytes=%d", eo_id, dest, len(content))
         return DownloadResult(eo_id, pdf_url, _rel_to_repo(dest), "downloaded")
-    except Exception as exc:  # noqa: BLE001 - record every failure, never abort
+    except WAFBlocked:  # refused: stop the run
+        raise
+    except Exception as exc:  # noqa: BLE001 - record every other failure, never abort
         logger.warning("download.error eo_id=%s url=%s error=%s", eo_id, pdf_url, exc)
         return DownloadResult(
             eo_id, pdf_url, None, "error", error=f"{type(exc).__name__}: {exc}"

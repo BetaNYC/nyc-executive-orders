@@ -98,7 +98,12 @@ _VERB_RE = re.compile(
 # are hereby REVOKED") without reaching into an unrelated prior sentence; the
 # scan also stops at the nearest clause boundary (§ / "Section " / sentence end).
 _CLAUSE_LOOKBACK = 400
-_CLAUSE_BOUNDARY_RE = re.compile(r"§|(?<![A-Za-z])Section\s")
+# A clause starts at a section mark, a new sentence, or a quoted replacement text
+# (not any quote mark: orders are cited by their quoted titles). "Section 4 of
+# Executive Order No. 4" inside a list is an item, not a new clause (2026-EO-024).
+_CLAUSE_BOUNDARY_RE = re.compile(
+    r"§|(?<![A-Za-z])Section\s(?!\d+\s+of\b)|(?<!\bNo)(?<!\bNos)\.\s+(?=[A-Z])"
+    r"|as\s+follows:\s*(?=[\"“])")
 
 # Plausible signing-year window for a cited order. Citations below the 1974 corpus
 # floor (down to the 1950s) are real and worth recording as dangles; a "year" like
@@ -113,9 +118,47 @@ _MAX_CITED_YEAR = 2099
 # "sections 1 through 8 of ...". A partial revoke does NOT flip the target's
 # in_effect (only a whole revocation/supersession does); the edge is still recorded.
 _SECTION_SCOPE_RE = re.compile(
-    r"\b(?:section|sections|paragraph|subdivision|§)\b[^.;§\n]{0,60}\bof\s*$",
+    r"\b(?:section|sections|paragraph|subdivision|§)\b[^.;§\n]{0,60}\bof\s+(?:prior\s+)?$",
     re.IGNORECASE,
 )
+
+# More ways an order keeps part of what it revokes, all found in the corpus:
+#   "EO 48, dated ..., subdivisions a, b, c, and g are hereby revoked"   (2023-EO-024)
+#   "EO 46, dated ..., is hereby REVOKED, except that sections 13 ..."   (2025-EO-049)
+#   "EO 96, dated ..., shall remain in effect until ..."                 (1996-EO-027)
+#   "Section 1(b) of EO 16, ..., as amended by EO 78, ..., is hereby repealed"
+#   (1986-EO-105): part of EO 16 goes, so EO 78 does not go whole either.
+# A savings clause for past acts ("provided, however, that nothing ... shall affect
+# the validity of any act") is NOT one of them: the order itself is gone.
+_SCOPE_AFTER_CITE_RE = re.compile(
+    # No "of": in "EO 40, dated ..., sections 1 through 8 of EO 33 ... are hereby
+    # repealed" (1993-EO-053) the sections belong to the NEXT order in the list.
+    r"\s*,?\s*(?:sections?|paragraphs?|subdivisions?)\s(?:(?!\bof\b)[^.;]){0,60}",
+    re.IGNORECASE)
+_EXCEPT_RE = re.compile(r"\s*,?\s*except\b", re.IGNORECASE)
+_REMAINS_RE = re.compile(
+    r"\s*,?\s*(?:shall\s+)?remains?\s+in\s+(?:full\s+)?(?:force|effect)\b", re.IGNORECASE)
+
+_AS_AMENDED_BY_RE = re.compile(r"\bamended\s+by\s+$", re.IGNORECASE)
+
+
+def _is_partial(text: str, cite: re.Match, verb: re.Match, cites: list[re.Match]) -> bool:
+    """Does this clause leave part of the cited order standing?"""
+    def key(c):
+        return c.group("num"), c.group("yr") or c.group("ofyr")
+
+    if _AS_AMENDED_BY_RE.search(text[max(0, cite.start() - 20):cite.start()]):
+        before = [c for c in cites if c.start() < cite.start()]
+        if before and _is_partial(text, before[-1], verb, cites):
+            return True
+    return bool(
+        _SECTION_SCOPE_RE.search(text[max(0, cite.start() - 60):cite.start()])
+        or _SCOPE_AFTER_CITE_RE.fullmatch(text, cite.end(), verb.start())
+        or (_EXCEPT_RE.match(text, verb.end())
+            and not _VERB_RE.search(text, cite.end(), verb.start()))
+        or any(key(c) == key(cite) and _REMAINS_RE.match(text, c.end()) for c in cites)
+    )
+
 
 # Header XREF stamp. OCR-noisy: the verb token and the "EO NNN) YYYY" fragment are
 # matched tolerantly (the ')' between number and year is an OCR artifact of the
@@ -320,7 +363,7 @@ def extract_body_edges(
                 dangles.append(Dangle(actor_id, target, verb,
                                       "body-citation", "not-in-corpus"))
                 continue
-            partial = bool(_SECTION_SCOPE_RE.search(text[max(0, c.start() - 60):c.start()]))
+            partial = _is_partial(text, c, vm, cites)
             edges.append(Edge(actor_id, target, verb, "body-citation", partial))
     return edges, dangles, extensions
 

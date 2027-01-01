@@ -1,22 +1,14 @@
 """Fetch abstraction — one seam so the live run can pick a backend and tests
 can mock it entirely (no network).
 
-Why an abstraction: nyc.gov fronts its content with a WAF that 403s plain
-non-browser HTTP (verified 2026-07-11 — WebFetch got 403s; the JSON loaded fine
-in a real browser). So there are two live backends:
+Why an abstraction: tests inject a fake, and the live run uses `RequestsFetcher`,
+which names itself plainly (config.USER_AGENT). A 403, 406 or 429 raises
+`WAFBlocked`, which nothing catches: the run stops, and a person decides what to
+do next. There is deliberately no automatic second way in.
 
-  * `RequestsFetcher` — `requests` with browser-like headers. Fast; works for
-    the JSON API and most article pages. Raises `WAFBlocked` on a 403/406 so a
-    caller can fall back.
-  * `PlaywrightFetcher` — headless Chromium via Playwright's documented
-    `APIRequestContext` (`browser_context.request.get(url)` ->
-    `APIResponse.text()` / `.body()` / `.status` / `.ok`). Uses a real browser
-    network stack, which clears the WAF. Playwright is an OPTIONAL dependency
-    (`pip install 'nyc-executive-orders[live]'` + `playwright install chromium`)
-    and is imported lazily, so the package and its offline tests do not need it.
-
-  * `DefaultFetcher` — tries requests first, falls back to Playwright on
-    `WAFBlocked`. This is what the supervised live harvest uses.
+  * `PlaywrightFetcher` — headless Chromium. Never used unless a person passes
+    `--backend playwright`. An OPTIONAL dependency (`pip install
+    'nyc-executive-orders[live]'` + `playwright install chromium`), imported lazily.
 
 The `Fetcher` protocol is `get_text(url) -> str` and `get_bytes(url) -> bytes`.
 Tests inject a fake object with the same two methods; the real backends are
@@ -46,10 +38,10 @@ class FetchError(RuntimeError):
 
 
 class WAFBlocked(FetchError):
-    """The origin's WAF rejected the request (typically HTTP 403/406).
+    """The site refused us (HTTP 403/406) or asked us to slow down (429).
 
-    Signals a caller (e.g. DefaultFetcher) that a browser-backed retry may
-    succeed where a plain HTTP request did not.
+    Stop at once. Callers that record other failures and carry on must let this
+    one through.
     """
 
 
@@ -68,39 +60,19 @@ def fetch_json(fetcher: Fetcher, url: str) -> dict:
 
 
 # --------------------------------------------------------------------------- #
-# requests-based backend (browser-like headers)
+# requests-based backend (the default)
 # --------------------------------------------------------------------------- #
-def _browser_headers() -> dict[str, str]:
-    # Do NOT add custom X-* headers: the nyc.gov WAF rejects header names with
-    # crawler-ish keywords even when the UA looks like a browser. The Sec-Fetch-*
-    # set mimics a real top-level navigation and helps clear WAF fingerprinting.
-    return {
-        "User-Agent": config.USER_AGENT,
-        "From": config.FROM_HEADER,
-        "Accept-Language": "en-US,en;q=0.9",
-        "Accept": (
-            "text/html,application/xhtml+xml,application/xml;q=0.9,"
-            "image/avif,image/webp,*/*;q=0.8"
-        ),
-        "Accept-Encoding": "gzip, deflate",
-        "Sec-Fetch-Dest": "document",
-        "Sec-Fetch-Mode": "navigate",
-        "Sec-Fetch-Site": "none",
-        "Sec-Fetch-User": "?1",
-        "Upgrade-Insecure-Requests": "1",
-    }
-
-# Status codes we treat as "the WAF blocked us; a browser backend might work."
-_WAF_STATUS = frozenset({403, 406})
+# The site refused us, or asked us to slow down. Either way, stop.
+_WAF_STATUS = frozenset({403, 406, 429})
 
 
 class RequestsFetcher:
-    """`requests`-backed fetcher with browser-like headers."""
+    """`requests`-backed fetcher that sends our own plain name."""
 
     def __init__(self, timeout: int = config.REQUEST_TIMEOUT):
         self._timeout = timeout
         self._session = requests.Session()
-        self._session.headers.update(_browser_headers())
+        self._session.headers["User-Agent"] = config.USER_AGENT
 
     def _get(self, url: str) -> requests.Response:
         try:
@@ -121,7 +93,7 @@ class RequestsFetcher:
 
 
 # --------------------------------------------------------------------------- #
-# Playwright-based backend (WAF fallback) — lazily imported, optional dep.
+# Playwright-based backend (only on request) — lazily imported, optional dep.
 # --------------------------------------------------------------------------- #
 _PLAYWRIGHT_MISSING = (
     "Playwright is not installed. Install the optional live extra:\n"
@@ -131,7 +103,7 @@ _PLAYWRIGHT_MISSING = (
 
 
 class PlaywrightFetcher:
-    """Headless-Chromium fetcher for WAF-blocked pages.
+    """Headless-Chromium fetcher.
 
     Uses Playwright's documented sync `APIRequestContext`. The sync API MUST NOT
     be driven from inside a running asyncio event loop (Playwright raises in that
@@ -168,10 +140,7 @@ class PlaywrightFetcher:
 
         self._pw = sync_playwright().start()
         self._browser = self._pw.chromium.launch(headless=True)
-        self._context = self._browser.new_context(
-            user_agent=config.USER_AGENT,
-            extra_http_headers={"From": config.FROM_HEADER},
-        )
+        self._context = self._browser.new_context(user_agent=config.USER_AGENT)
 
     def _request(self, url: str):
         self._ensure()
@@ -200,48 +169,10 @@ class PlaywrightFetcher:
             self._pw = self._browser = self._context = None
 
 
-# --------------------------------------------------------------------------- #
-# Default backend: requests, falling back to Playwright on a WAF block.
-# --------------------------------------------------------------------------- #
-class DefaultFetcher:
-    """Try `requests`; on a WAF block, retry once with Playwright.
-
-    The Playwright backend is constructed lazily on first fallback, so a run
-    that never hits the WAF never launches a browser.
-    """
-
-    def __init__(self):
-        self._requests = RequestsFetcher()
-        self._browser: PlaywrightFetcher | None = None
-
-    def _browser_backend(self) -> PlaywrightFetcher:
-        if self._browser is None:
-            self._browser = PlaywrightFetcher()
-        return self._browser
-
-    def get_text(self, url: str) -> str:
-        try:
-            return self._requests.get_text(url)
-        except WAFBlocked:
-            return self._browser_backend().get_text(url)
-
-    def get_bytes(self, url: str) -> bytes:
-        try:
-            return self._requests.get_bytes(url)
-        except WAFBlocked:
-            return self._browser_backend().get_bytes(url)
-
-    def close(self) -> None:  # pragma: no cover - env-dependent
-        if self._browser is not None:
-            self._browser.close()
-
-
 def build_fetcher(backend: str = "default") -> Fetcher:
     """Construct a live fetcher. Only ever called by the supervised live run."""
-    if backend == "requests":
+    if backend in ("default", "requests"):
         return RequestsFetcher()
     if backend == "playwright":
         return PlaywrightFetcher()
-    if backend == "default":
-        return DefaultFetcher()
     raise ValueError(f"unknown fetch backend: {backend!r}")

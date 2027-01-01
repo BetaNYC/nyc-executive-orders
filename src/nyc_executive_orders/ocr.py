@@ -116,4 +116,5 @@ def ocr_and_extract(
             page_count=result.page_count,
             char_count=result.char_count,
             text_source=TEXT_SOURCE_OCR,
+            empty_pages=result.empty_pages,
         )
