@@ -215,6 +215,7 @@ def run_harvest(
     write_outputs: bool = True,
     skip_ids: Collection[str] = (),
     max_new: int | None = None,
+    must_list: Collection[str] = (),
 ) -> HarvestResult:
     """Run the Phase A pipeline over an inclusive year range.
 
@@ -224,6 +225,8 @@ def run_harvest(
     Orders whose `eo_id` is in `skip_ids` are counted in `enumerated` and then
     left alone: no article page, no PDF. The daily run passes what it has, and
     `max_new` stops it before any download if the list looks far too new.
+    `must_list` are orders seen on the newest page: if the yearly lists lack one,
+    they are incomplete, and the run stops before any download.
     """
     on_fetch = _delayer(delay)
     result = HarvestResult(dry_run=not download)
@@ -234,6 +237,9 @@ def run_harvest(
     result.enumerated = len(entries)
 
     result.listed_ids = {mint_eo_id(e.year, e.number, e.is_emergency) for e in entries}
+    lost = sorted(set(must_list) - result.listed_ids)
+    if lost:
+        raise FetchError(f"partial list: on the newest page but not in the yearly list: {', '.join(lost)}")
     fresh = result.listed_ids.difference(skip_ids)
     if max_new is not None and len(fresh) > max_new:
         raise TooManyNew(f"{len(fresh)} new orders listed, more than the {max_new} allowed")

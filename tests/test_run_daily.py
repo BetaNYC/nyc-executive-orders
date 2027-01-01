@@ -25,12 +25,15 @@ def _pdf_url(number: str) -> str:
     return f"{ORIGIN}/content/dam/executive-orders/2026/eo-{number}.pdf"
 
 
-def _pdf(number: str, day: str = "July 18, 2026", heading: str = "EXECUTIVE ORDER No.") -> bytes:
+BODY = ["By the power vested in me as Mayor of the City of New York, it is hereby ordered:"] * 4
+
+
+def _pdf(number: str, day: str = "July 18, 2026", heading: str = "EXECUTIVE ORDER No.",
+         body: list[str] = BODY) -> bytes:
     import fitz
 
     doc = fitz.open()
-    doc.new_page().insert_text((72, 72), f"{heading} {number}\n{day}\n" + "\n".join(
-        ["By the power vested in me as Mayor of the City of New York, it is hereby ordered:"] * 4))
+    doc.new_page().insert_text((72, 72), f"{heading} {number}\n{day}\n" + "\n".join(body))
     return doc.tobytes()
 
 
@@ -57,7 +60,7 @@ def repo(tmp_path, monkeypatch):
 @pytest.fixture
 def run(repo, fake_fetcher_cls):
     def _run(items, *, today=TODAY, total=None, pdf=None, name="report", fetcher=None, accept=()):
-        page = {"totalResults": len(items) if total is None else total,
+        page = {"pageSize": 10, "totalResults": len(items) if total is None else total,
                 "totalPages": 1, "results": items}
         numbers = [i["link"].split("eo-")[1][:-5] for i in items]
         fetcher = fetcher or fake_fetcher_cls(
@@ -70,6 +73,10 @@ def run(repo, fake_fetcher_cls):
                              accept=frozenset(accept))
         return [r["eo_id"] for r in added], out, fetcher
     return _run
+
+
+def _text(number: str, day: str = "July 18, 2026") -> str:
+    return f"EXECUTIVE ORDER No. {number}\n\n{day}\n\n" + "\n".join(BODY)
 
 
 def _files(repo):
@@ -137,7 +144,7 @@ def test_refused_stops_at_once(repo, run, fake_fetcher_cls, method):
     class Refused(fake_fetcher_cls):
         def get_text(self, url):
             if "articlesearch" in url:
-                return json.dumps({"totalResults": 2, "totalPages": 1, "results": items})
+                return json.dumps({"pageSize": 10, "totalResults": 2, "totalPages": 1, "results": items})
             return self._answer("get_text", url)
 
         def get_bytes(self, url):
@@ -205,7 +212,7 @@ def test_an_order_with_no_readable_text_waits_for_the_next_run(repo, run, monkey
     from nyc_executive_orders import build_corpus
     from nyc_executive_orders.extract import ExtractResult
 
-    answers = [ExtractResult("", 0, 0, "ocr-failed"), ExtractResult("EXECUTIVE ORDER No. 2\nJuly 18, 2026", 1, 35, "ocr")]
+    answers = [ExtractResult("", 0, 0, "ocr-failed"), ExtractResult(_text("2"), 1, 400, "ocr")]
     monkeypatch.setattr(build_corpus, "ocr_and_extract", lambda *a, **k: answers.pop(0))
     before = _files(repo)
     pdf = {_pdf_url("2"): scanned_pdf.read_bytes()}
@@ -265,3 +272,123 @@ def test_a_stop_exits_1_and_says_why(tmp_path, monkeypatch):
     monkeypatch.setattr(rd, "run_daily", stop)
     assert rd.main(["--report-dir", str(tmp_path / "r")]) == 1
     assert "HTTP 403" in (tmp_path / "r" / "alert.md").read_text()
+
+
+@pytest.fixture
+def our_read(monkeypatch):
+    """Set what local OCR returns for a scan."""
+    from nyc_executive_orders import build_corpus
+
+    def _set(result):
+        monkeypatch.setattr(build_corpus, "ocr_and_extract", lambda *a, **k: result)
+    return _set
+
+
+@pytest.mark.parametrize("text, why", [
+    ("EXECUTIVE ORDER No. 2\n\nJuly 18, 2026\n", "little or no text after the heading"),
+    ("EXECUTIVE ORDER No. 2\n\nJuly 18, 2026\n\nWHEREAS, " + "xq zvk wjrt qqf " * 40, "needs-review"),
+], ids=["no-body", "garbled"])
+def test_incomplete_or_garbled_text_is_held(run, our_read, scanned_pdf, text, why):
+    from nyc_executive_orders.extract import ExtractResult
+
+    our_read(ExtractResult(text, 1, len(text), "ocr"))
+    pdf = {_pdf_url("2"): scanned_pdf.read_bytes()}
+    added, out, _ = run([_item("2")], pdf=pdf)
+    assert added == [] and why in (out / "alert.md").read_text()
+    assert run([_item("2")], pdf=pdf, name="ok", accept=["2026-EO-002"])[0] == ["2026-EO-002"]
+
+
+def test_a_page_our_read_got_nothing_from_holds_the_order(run, our_read, scanned_pdf):
+    from nyc_executive_orders.extract import ExtractResult
+
+    our_read(ExtractResult(_text("2"), 2, 400, "ocr", empty_pages=(2,)))
+    added, out, _ = run([_item("2")], pdf={_pdf_url("2"): scanned_pdf.read_bytes()})
+    assert added == [] and "needs-review" in (out / "alert.md").read_text()
+
+
+def test_accept_never_lets_in_an_order_with_no_text(run, our_read, scanned_pdf):
+    from nyc_executive_orders.extract import ExtractResult
+
+    our_read(ExtractResult("", 0, 0, "ocr-failed"))
+    added, out, _ = run([_item("2")], pdf={_pdf_url("2"): scanned_pdf.read_bytes()},
+                        accept=["2026-EO-002"])
+    assert added == [] and "no text could be read" in (out / "alert.md").read_text()
+
+
+PROSE = ["WHEREAS, on", "July 18, 2026", "the City acted; and", *BODY]
+
+
+@pytest.mark.parametrize("day, body, held", [
+    ("July 19 2026", ["WHEREAS, on July 18, 2026 the City acted; and", *BODY], "2026-07-19"),
+    ("July |, 2026", PROSE, "None"),          # the date in the body is not the signing date
+    ("July 18 2026", BODY, None),             # only the comma is missing
+])
+def test_the_date_is_read_from_the_heading_only(run, day, body, held):
+    added, out, _ = run([_item("2")], pdf={_pdf_url("2"): _pdf("2", day, body=body)})
+    assert added == ([] if held else ["2026-EO-002"])
+    if held:
+        assert f"scan is {held}" in (out / "alert.md").read_text()
+
+
+def _lists(fake_fetcher_cls, newest: dict, years: dict[int, list]):
+    """A fetcher whose newest page and yearly lists can differ."""
+    class Lists(fake_fetcher_cls):
+        def get_text(self, url):
+            self.text_calls.append(url)
+            if "articlesearch" not in url:
+                number = url.split("eo-")[1][:-5]
+                return f'<a href="{_pdf_url(number)}">PDF</a>'
+            if "fromDate" not in url:
+                return json.dumps(newest)
+            items = years.get(int(url.split("fromDate=")[1][:4]), [])
+            return json.dumps({"pageSize": 10, "totalResults": len(items), "totalPages": 1,
+                               "results": items})
+
+        def get_bytes(self, url):
+            self.bytes_calls.append(url)
+            number = url.split("eo-")[-1][:-4]
+            return _pdf(number, DAYS.get(number, "July 18, 2026"))
+    return Lists()
+
+
+DAYS = {"9": "December 20, 2026"}
+
+
+def test_a_short_newest_page_stops_even_if_we_hold_all_of_it(run, fake_fetcher_cls):
+    items = [_item("1", "July 15, 2026")]
+    for newest in ({"pageSize": 10, "totalResults": 1143, "results": items}, {"results": items}):
+        with pytest.raises(FetchError, match="partial list"):
+            run(items, fetcher=_lists(fake_fetcher_cls, newest, {2026: items}))
+
+
+def test_a_new_order_missing_from_the_yearly_list_stops_the_run(repo, run, fake_fetcher_cls):
+    before = _files(repo)
+    newest = {"pageSize": 10, "totalResults": 2, "results": [_item("3"), _item("2")]}
+    fetcher = _lists(fake_fetcher_cls, newest, {2026: [_item("2")]})
+    with pytest.raises(FetchError, match="2026-EO-003"):
+        run([], fetcher=fetcher)
+    assert _files(repo) == before and fetcher.bytes_calls == []
+
+
+@pytest.mark.parametrize("on_newest_page", [True, False])
+def test_last_years_order_is_found_after_january(run, fake_fetcher_cls, on_newest_page):
+    late = _item("9", "December 20, 2026")
+    items = [late] if on_newest_page else [_item("1", "July 15, 2026")]
+    newest = {"pageSize": 10, "totalResults": 1, "results": items}
+    added, out, _ = run([], today=date(2027, 3, 1), fetcher=_lists(fake_fetcher_cls, newest, {2026: [late]}),
+                        accept=[] if on_newest_page else ["2026-EO-009"])
+    assert added == ["2026-EO-009"]
+
+
+@pytest.mark.parametrize("wanted", ["2026-EO-077", "1999-EO-001", "typo"])
+def test_an_accepted_id_that_is_not_listed_alerts(run, wanted):
+    added, out, fetcher = run([_item("2")], accept=[wanted])
+    assert added == ["2026-EO-002"]
+    assert f"`{wanted}`" in (out / "alert.md").read_text()
+    assert sum("fromDate" in u for u in fetcher.text_calls) == 1  # no hunt through old years
+
+
+def test_a_leading_zero_in_the_citys_title_is_the_same_number(run):
+    """January 2026: the City listed "Executive Order 08"; the page prints "No. 8"."""
+    added, _, _ = run([_item("08")], pdf={_pdf_url("08"): _pdf("8")})
+    assert added == ["2026-EO-008"]

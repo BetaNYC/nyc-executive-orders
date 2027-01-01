@@ -183,18 +183,21 @@ the newest orders. If the archive lacks any, it downloads their PDFs, reads the 
 rebuilds the supersession graph and the agency scan, runs the whole test suite, and
 commits straight to `main`. Nothing new means one request and no commit.
 
-- **An order is added only if** its text could be read, and the order number and
-  signing date printed on it agree with the City's list. Any other order is left out,
-  reported in an issue, and tried again. These checks do not catch every misread word
-  or section number.
+- **An order is added only if** every page gave text, the text passes the quality check
+  (not `needs-review`), and the order number and signing date printed in its heading
+  agree with the City's list. Any other order is left out, reported in an issue, and
+  tried again while it is among the City's 10 newest, or whenever another order is new.
+  These checks do not catch every misread word or section number.
 - **Nothing at all is published** if a test fails, if more than 25 new orders appear
   at once, if an order already published would change (other than what it supersedes,
   what supersedes it, whether it is in effect, and the body it establishes), if the
-  City sends a partial list, or if nyc.gov refuses us (403, 406 or 429).
+  City's lists are partial or disagree with each other, or if nyc.gov refuses us
+  (403, 406 or 429).
 - **It opens an issue** when it stops, when it leaves an order out, or when the newest
   order is more than 14 days old.
 - **To add an order that was left out,** check it against its PDF, then start the
-  workflow by hand and put its id in `accept`.
+  workflow by hand and put its id in `accept`. An order with no readable text at all
+  cannot be added this way.
 - **Most new orders are scans** carrying the City's own OCR layer, which skips
   pages and misreads section numbers. Local Tesseract reads them again
   (`text_source: ocr`); if that fails, the City's text goes in as `ocr-layer`. To

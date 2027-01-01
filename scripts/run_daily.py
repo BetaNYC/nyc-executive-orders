@@ -10,7 +10,7 @@ disk (1.1 GB of git-LFS). This parses the new PDFs only.
 
 No person reads an order before it is published, so an order goes in only if its text
 was read and the number and date PRINTED on it agree with the City's list
-(:func:`check_printed`). One that fails is left out, reported, and tried again next
+(:func:`check_text`), and the text is complete and readable. One that fails is left out, reported, and tried again next
 run. --accept adds one a person has checked.
 
 Commits and pushes nothing: scripts/daily_publish.sh does that, after the tests.
@@ -47,6 +47,7 @@ from nyc_executive_orders.build_corpus import (  # noqa: E402
     parse_record,
     render_markdown,
 )
+from nyc_executive_orders.clean import TEXT_QUALITY_REVIEW  # noqa: E402
 from nyc_executive_orders.enumerate import list_latest  # noqa: E402
 from nyc_executive_orders.fetch import Fetcher, FetchError, build_fetcher  # noqa: E402
 from nyc_executive_orders.harvest import TooManyNew, run_harvest  # noqa: E402
@@ -62,22 +63,35 @@ _PRINTED_NUMBER_RE = re.compile(
     r"(EMERGENCY\s+)?EXECUTIVE\s+ORDER\s+(?:No\.?\s*)?(\d+(?:\.\d+)?)", re.IGNORECASE)
 _PRINTED_DATE_RE = re.compile(
     r"(January|February|March|April|May|June|July|August|September|October|November"
-    r"|December)\s+(\d{1,2})\s*,\s*(\d{4})", re.IGNORECASE)
+    r"|December)\s+(\d{1,2})(?:\s*[,.]\s*|\s+)(\d{4})", re.IGNORECASE)
+# Where the heading ends. Without one of these, the heading is the first 300 characters.
+_BODY_START_RE = re.compile(
+    r"WHEREAS|By\s+the\s+power|NOW,?\s+THEREFORE|hereby\s+ordered|Section\s|§", re.IGNORECASE)
+_HEADING_CHARS = 300
+# The shortest real order on file has about 300 characters after its heading.
+_MIN_BODY_CHARS = 200
 
 
 class ExistingRecordChanged(RuntimeError):
     """The run would alter an order that is already published."""
 
 
-def check_printed(record: dict) -> str | None:
-    """Why the heading printed on the order disagrees with the City's list, or None.
+def check_text(record: dict) -> str | None:
+    """Why this order should wait for a person, or None.
 
-    The heading is the first "[Emergency] Executive Order No. N" in the text, then
-    the first full date after it.
+    The heading, before any body text, must carry the number and the signing date the
+    City lists. A date in the body ("WHEREAS, on July 18, 2026") is not a signing date.
     """
+    if record["text_quality"] == TEXT_QUALITY_REVIEW:
+        return "the text reads badly or a page is missing (needs-review)"
     text = record["full_text"]
+    start = _BODY_START_RE.search(text)
+    end = min(start.start() if start else len(text), _HEADING_CHARS)
+    if len(text) - end < _MIN_BODY_CHARS:
+        return "there is little or no text after the heading"
+    text = text[:end]
     head = _PRINTED_NUMBER_RE.search(text)
-    if not head or head[2] != record["number"] or bool(head[1]) != record["is_emergency"]:
+    if not head or head[2].lstrip("0") != record["number"].lstrip("0") or bool(head[1]) != record["is_emergency"]:
         return f"the order number read from the scan is {head[0]!r}" if head else \
             "no order number could be read from the scan"
     day = _PRINTED_DATE_RE.search(text, head.end())
@@ -125,22 +139,29 @@ def run_daily(
         raise FileNotFoundError(f"registry not found at {registry}")
     report_dir.mkdir(parents=True, exist_ok=True)
 
-    latest = {mint_eo_id(e.year, e.number, e.is_emergency)
+    latest = {mint_eo_id(e.year, e.number, e.is_emergency): e.year
               for e in list_latest(fetcher, today.year)}
     if have.issuperset(latest) and not accept:
-        _finish(report_dir, [], [], latest, have, today, records)
+        _finish(report_dir, [], [], set(latest), have, today, records)
         return []
     time.sleep(delay)
 
-    # Looking back a month keeps last December in view through January.
+    # Looking back a month keeps last December in view through January. A missing or
+    # accepted order from before that widens the range to its year.
+    missing = {i: year for i, year in latest.items() if i not in have}
+    asked = [int(m[1]) for m in (re.match(r"(\d{4})-E?EO-", i) for i in accept) if m]
     harvest = run_harvest(
-        fetcher, (today - timedelta(days=31)).year, today.year,
+        fetcher,
+        min([(today - timedelta(days=31)).year, *missing.values(),
+             *(y for y in asked if y >= config.COVERAGE_FLOOR_YEAR)]),
+        today.year, must_list=missing,
         download=True, delay=delay, pdf_dir=repo_root / "pdfs",
         out_dir=report_dir, index_dir=report_dir / "index", skip_ids=have, max_new=MAX_NEW,
     )
 
     added: list[dict] = []
-    problems: list[str] = []
+    problems = [f"- `{i}` was to be accepted, but the City's list does not have it."
+                for i in sorted(accept - have - harvest.listed_ids)]
     provenance: dict[str, dict] = {}
     clashing = {c[0] for c in harvest.conflicts}
     for row, ledger in zip(harvest.index_rows, harvest.manifest_rows):
@@ -159,7 +180,8 @@ def run_daily(
             if parsed.frontmatter["text_quality"] == TEXT_QUALITY_NO_TEXT:
                 error = f"no text could be read from the PDF ({parsed.text_source})"
             elif row.eo_id not in accept:
-                error = check_printed({**row.as_dict(), "full_text": parsed.body})
+                error = check_text({**row.as_dict(), "full_text": parsed.body,
+                                    "text_quality": parsed.frontmatter["text_quality"]})
         if error:
             # Downloaded by this run and not usable. Left in place it would be
             # taken for a good copy tomorrow.
@@ -236,7 +258,7 @@ def main(argv=None) -> int:
     p.add_argument("--report-dir", type=Path, required=True)
     p.add_argument("--registry", type=Path, default=run_supersede.DEFAULT_REGISTRY)
     p.add_argument("--accept", default="",
-                   help="Ids a person checked against the PDF: skip the number and date check.")
+                   help="Ids a person checked against the PDF: skip the text, number and date checks.")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
     try:

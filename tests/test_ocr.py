@@ -54,3 +54,14 @@ def test_ocr_failure_is_flagged_not_escalated(tmp_path):
     assert result.text_source == TEXT_SOURCE_OCR_FAILED
     assert result.text == ""
     assert result.char_count == 0
+
+
+def test_a_page_with_no_text_is_named(tmp_path, scanned_pdf):
+    """A blank second page: the order must not pass as completely read."""
+    pytest.importorskip("ocrmypdf")
+    import fitz
+
+    doc = fitz.open(scanned_pdf)
+    doc.new_page()
+    doc.save(tmp_path / "two.pdf")
+    assert ocr_and_extract(tmp_path / "two.pdf").empty_pages == (2,)

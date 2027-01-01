@@ -143,11 +143,17 @@ def entry_from_result(result: dict, fallback_year: int) -> EOEntry:
 def list_latest(fetcher: Fetcher, fallback_year: int) -> list[EOEntry]:
     """The newest page of the City's list (10 entries), in ONE request.
 
-    The cheap first look of the daily run. Uses the site's own defaults.
+    The cheap first look of the daily run. Uses the site's own defaults. A page that
+    sends fewer results than it says it has is refused, like a partial year.
     """
     url = (f"{config.NYCGOV_ORIGIN}{config.ARTICLESEARCH_PATH}"
            f"?types={config.ARTICLESEARCH_TYPE}")
     payload = fetch_json(fetcher, url)
+    received = len(payload.get("results") or [])
+    total, size = payload.get("totalResults"), payload.get("pageSize")
+    if total is None or size is None or received < min(int(total), int(size)):
+        raise FetchError(f"partial list: the newest page should hold {size} of {total} "
+                         f"results and sent {received}")
     entries: list[EOEntry] = []
     _collect_page(payload, fallback_year, entries)
     if not entries:

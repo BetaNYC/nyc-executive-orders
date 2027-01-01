@@ -294,7 +294,7 @@ def parse_record(
                     reread = ocr_and_extract(pdf_path, config=ocr_config)
                     if reread.has_text:
                         extracted = reread
-                        force_review = False  # no page is missing any more
+                        force_review = bool(reread.empty_pages)  # is a page still missing?
                 if extracted.has_text:
                     body = extracted.text
                     char_count = extracted.char_count
@@ -334,6 +334,7 @@ def parse_record(
             elif do_ocr:
                 extracted = ocr_and_extract(pdf_path, config=ocr_config)
                 if extracted.text_source == TEXT_SOURCE_OCR and extracted.has_text:
+                    force_review = bool(extracted.empty_pages)
                     body = extracted.text
                     char_count = extracted.char_count
                     page_count = extracted.page_count or page_count

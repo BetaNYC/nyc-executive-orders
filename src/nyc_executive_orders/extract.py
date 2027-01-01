@@ -93,6 +93,10 @@ PARAGRAPH_GAP_RATIO = 1.35
 # plain text extraction rather than guessing.
 _MIN_GAPS_FOR_PARAGRAPHS = 6
 
+# A page with fewer letters and digits than this gave no text: a stray speck or a
+# page number, not even a signature line.
+_MIN_PAGE_CHARS = 10
+
 # Runs of spaces/tabs (not newlines) to collapse to a single space.
 _INTRALINE_WS_RE = re.compile(r"[ \t]+")
 
@@ -109,6 +113,7 @@ class ExtractResult:
     page_count: int
     char_count: int
     text_source: str  # TEXT_SOURCE_BORN_DIGITAL | ocr.TEXT_SOURCE_OCR | ...
+    empty_pages: tuple[int, ...] = ()  # 1-based pages that gave (almost) no text
 
     @property
     def has_text(self) -> bool:
@@ -220,4 +225,6 @@ def extract_pdf_text(pdf_path: str | Path) -> ExtractResult:
         page_count=page_count,
         char_count=len(text),
         text_source=TEXT_SOURCE_BORN_DIGITAL,
+        empty_pages=tuple(i for i, p in enumerate(pages, start=1)
+                          if sum(map(str.isalnum, p)) < _MIN_PAGE_CHARS),
     )
