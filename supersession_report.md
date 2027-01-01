@@ -1,6 +1,6 @@
 # Supersession graph — extraction report
 
-Corpus records: **2291**  |  Edges: **294**  |  Dangling citations: **148**  |  Extension citations skipped: **1699**
+Corpus records: **2365**  |  Edges: **307**  |  Dangling citations: **148**  |  Extension citations skipped: **1775**
 
 Deterministic, rule-based extraction (no LLM, no network). Body citations resolve year-scoped from the cited date; the containing order is the actor. Header XREFs (`X AMENDED BY Y`) make Y the actor.
 
@@ -8,14 +8,14 @@ Deterministic, rule-based extraction (no LLM, no network). Body citations resolv
 
 | verb | body-citation | header-xref | total |
 |---|---:|---:|---:|
-| amended | 112 | 0 | 112 |
+| amended | 115 | 0 | 115 |
 | repealed | 69 | 0 | 69 |
 | rescinded | 4 | 0 | 4 |
-| revoked | 104 | 0 | 104 |
-| superseded | 5 | 0 | 5 |
-| **all** | 294 | 0 | 294 |
+| revoked | 112 | 0 | 112 |
+| superseded | 7 | 0 | 7 |
+| **all** | 307 | 0 | 307 |
 
-Of these, **71** are section/paragraph-scoped (partial) edits — recorded as edges but excluded from the `in_effect` computation (a partial repeal does not take an order out of force).
+Of these, **79** are section/paragraph-scoped (partial) edits — recorded as edges but excluded from the `in_effect` computation (a partial repeal does not take an order out of force).
 
 ## `in_effect` distribution
 
@@ -23,8 +23,8 @@ Regular EOs only carry a computed value; emergency EOs are `null` in v1 (expiry 
 
 | value | all | regular only |
 |---|---:|---:|
-| false | 164 | 164 |
-| null | 2127 | 810 |
+| false | 169 | 169 |
+| null | 2196 | 814 |
 | true | 0 | 0 |
 
 `false` regular EOs = wholly revoked/superseded by a resolvable in-corpus order. No EO is set `true` (we never assert a historical order is still in force without a principled basis).
