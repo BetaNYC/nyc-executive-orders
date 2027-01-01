@@ -41,6 +41,7 @@ def repo(tmp_path, monkeypatch):
                        "SUPERSESSION_JSON": "corpus/supersession.json",
                        "REPORT_MD": "supersession_report.md"}.items():
         monkeypatch.setattr(run_supersede, name, root / path)
+    monkeypatch.setattr(rd, "rescan_agencies", lambda *a: (root / "scanned").touch())
     return root
 
 
@@ -84,6 +85,7 @@ def test_one_new_order_then_run_twice(repo, run):
     assert records[1]["text_source"] == "born-digital" and records[1]["full_text"]
     assert (repo / "corpus/2026/2026-EO-002.md").exists()
     assert json.loads((repo / "corpus/supersession.json").read_text())["corpus_records"] == 2
+    assert (repo / "scanned").exists()  # the agency scan follows every text change
     assert "lists 2 orders" in (out / "report.md").read_text()
 
     before = _files(repo)
@@ -93,10 +95,18 @@ def test_one_new_order_then_run_twice(repo, run):
     assert fetcher.bytes_calls == []
 
 
-def test_a_scan_is_added_with_its_label_and_listed(repo, run, ocr_layer_pdf):
+@pytest.mark.parametrize("read_ok, source", [(True, "ocr"), (False, "ocr-layer")])
+def test_a_scan_is_read_here_and_listed(repo, run, monkeypatch, ocr_layer_pdf, read_ok, source):
+    """Our own read replaces the City's OCR; if it fails, the City's text stands."""
+    from nyc_executive_orders import build_corpus
+    from nyc_executive_orders.extract import ExtractResult
+
+    answer = ExtractResult("Our read.", 1, 9, "ocr") if read_ok else ExtractResult("", 0, 0, "ocr-failed")
+    monkeypatch.setattr(build_corpus, "ocr_and_extract", lambda *a, **k: answer)
     added, out, _ = run([_item("2")], pdf={_pdf_url("2"): ocr_layer_pdf.read_bytes()})
     assert added == ["2026-EO-002"]
-    assert json.loads((repo / "corpus/eo.json").read_text())[1]["text_source"] == "ocr-layer"
+    record = json.loads((repo / "corpus/eo.json").read_text())[1]
+    assert record["text_source"] == source and len(record["full_text"]) > 5
     assert "1 scans" in (out / "report.md").read_text()
 
 
@@ -177,3 +187,4 @@ def test_refused_download_is_not_swallowed(tmp_path, fake_fetcher_cls):
     with pytest.raises(WAFBlocked):
         download_pdf(fake_fetcher_cls(raise_on_bytes=WAFBlocked("403")), "x", 2026, "u",
                      pdf_dir=tmp_path)
+

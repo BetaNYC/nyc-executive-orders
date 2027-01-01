@@ -57,7 +57,7 @@ Out of scope: state (gubernatorial) executive orders; agency rules and the Admin
 
 | Path                                                                         | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`corpus/`](corpus/)                                                         | **The published dataset** — 2,291 orders. One Markdown file per order (`corpus/YYYY/<eo_id>.md`: YAML frontmatter + full text) plus the bulk `corpus/eo.json`. `corpus/supersession.json` is the edge list from [Phase C](#phase-c--supersession-graph) (244 edges); `corpus/gpp_provenance.json` is the [Phase D](#phase-d--doris-gpp-integration) sidecar mapping each order to its GPP source item(s) — kept out of `eo.json` so the locked record schema holds. [Phase E](#phase-e--pre-1974-volume-split) adds the pre-1974 set alongside — **978 records, all 14 volumes**: `corpus/eo_pre1974.json` + `corpus/pre1974_provenance.json`, with the Markdown in `corpus/1946/`…`corpus/1973/`. `corpus/mentions.json` is the agency-lineage scan from [`lineage/`](lineage/) ([Phase G](#phase-g--agency-lineage)) — **15,331** registry-confirmed mentions, **8,262** proposed ones, **367** agency events and **294** order-to-order citation edges, each with exact character offsets into `full_text`, plus the registry record for all **179** agencies matched. It is what `nyc-eo-explorer` builds its agency pages from.                                                                                                                                                           |
+| [`corpus/`](corpus/)                                                         | **The published dataset** — 2,291 orders. One Markdown file per order (`corpus/YYYY/<eo_id>.md`: YAML frontmatter + full text) plus the bulk `corpus/eo.json`. `corpus/supersession.json` is the edge list from [Phase C](#phase-c--supersession-graph) (294 edges); `corpus/gpp_provenance.json` is the [Phase D](#phase-d--doris-gpp-integration) sidecar mapping each order to its GPP source item(s) — kept out of `eo.json` so the locked record schema holds. [Phase E](#phase-e--pre-1974-volume-split) adds the pre-1974 set alongside — **978 records, all 14 volumes**: `corpus/eo_pre1974.json` + `corpus/pre1974_provenance.json`, with the Markdown in `corpus/1946/`…`corpus/1973/`. `corpus/mentions.json` is the agency-lineage scan from [`lineage/`](lineage/) ([Phase G](#phase-g--agency-lineage)) — **15,331** registry-confirmed mentions, **8,262** proposed ones, **367** agency events and **294** order-to-order citation edges, each with exact character offsets into `full_text`, plus the registry record for all **179** agencies matched. It is what `nyc-eo-explorer` builds its agency pages from.                                                                                                                                                           |
 | [`pdfs/`](pdfs/)                                                             | **Primary source PDFs**, one per order (`pdfs/YYYY/<eo_id>.pdf`, git-LFS) — what every corpus record's text was extracted or OCR'd from.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | [`sources/gpp/`](sources/gpp/)                                               | **Second-source lineage from DORIS's Government Publications Portal.** `sources/gpp/YYYY/<eo_id>--<fileset_id>.pdf` (2,435 files) holds a GPP-scanned copy for orders that already have a primary PDF elsewhere — kept for provenance diversity, not as the record of truth (some orders have 2–3 GPP scans on file). [`sources/gpp/volumes/`](sources/gpp/volumes/) holds the 14 bound pre-1974 compilation scans (1946–1973, image-only) — human-readably named and indexed in [its own README](sources/gpp/volumes/README.md) — plus `volumes/ocr/`, the committed per-page OCR output [Phase E](#phase-e--pre-1974-volume-split) splits into records (now complete: all 14 volumes, 2,936 pages). `sources/gpp/inputs/` is the committed GPP inventory + overlap-analysis snapshot the integration re-derives from, so the merge is reproducible and CI-checkable. |
 | [`src/nyc_executive_orders/`](src/nyc_executive_orders/)                     | The Python package: harvesters (`fetch.py`, `enumerate.py`, `download.py`), the parse pipeline (`textlayer.py`, `extract.py`, `ocr.py`, `enrich.py`, `clean.py`, `build_corpus.py`), the supersession engine (`supersede.py`), the GPP integration (`gpp.py`), and the pre-1974 volume split (`vlm_ocr.py`, `volume_split.py`, `build_pre1974.py`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -100,7 +100,7 @@ Everything before ~2002 is scanned images requiring OCR; later orders are a mix 
 - [x] **Trace the agencies through the orders** — [Phase G](#phase-g--agency-lineage): **15,331** agency mentions located to the character, **367** reorganization events (established / renamed / abolished / transferred) and **294** order-to-order citation edges, published as `corpus/mentions.json`. The edges exist; the graph and the review lists are open work.
 - [x] **Repair the born-digital path** — the audit in [`docs/born-digital-audit.md`](docs/born-digital-audit.md) was the worklist. The gate now reads the PDF text render mode, which separated **666** scans carrying a second-hand OCR layer from the real born-digital files; the tier tests every body against the dictionary instead of a shape heuristic. Those 666, plus 14 born-digital files holding a scanned page, have since been re-read by the VLM, which recovered all **59 pages** that never reached a published body ([runbook and result](docs/ocr-layer-cutover-instructions.md)).
 - [ ] **Tune the quality flags** — `low-ink-coverage` is probably too strict, and 44 documents are still `needs-review` for a missing page the VLM has since recovered ([Phase F](#what-still-needs-work)).
-- [ ] **Maintain** it forward as new orders are signed.
+- [ ] **Maintain** it forward as new orders are signed — the [daily run](#daily-updates) finds them and opens a pull request; a person still merges it.
 - [ ] _(Explore)_ an MCP server, and whether this folds into [`nyc-charter-laws-rules`](https://github.com/BetaNYC/nyc-charter-laws-rules).
 
 ---
@@ -140,24 +140,23 @@ Phase A mints a synthetic id prefixed by signing year and series:
 
 ### The WAF / fetch layer
 
-nyc.gov fronts its content with a WAF that rejects plain non-browser HTTP (403).
-The fetch layer (`src/nyc_executive_orders/fetch.py`) is an abstraction with two
-live backends: a `requests` client sending **browser-like headers** (fast path),
-falling back to **headless Playwright** (real browser network stack) on a WAF
-block. Playwright is an **optional** dependency (`pip install
-'nyc-executive-orders[live]'` + `python -m playwright install chromium`) and is
-imported lazily, so the package and its offline tests don't require it. Tests
-inject a fake fetcher; an autouse guard blocks real sockets, so the suite never
-touches the network.
+The harvester names itself plainly (`BetaNYC-civic-data/1.0`), and nyc.gov answers
+it (checked 2027-01-01). If the site refuses (403) or asks us to slow down (429),
+the run **stops**: there is no automatic second way in, and a person decides what
+comes next. The fetch layer (`src/nyc_executive_orders/fetch.py`) also has a
+headless Playwright backend, used only when a person passes `--backend playwright`
+(`pip install 'nyc-executive-orders[live]'` + `python -m playwright install
+chromium`). Tests inject a fake fetcher; an autouse guard blocks real sockets, so
+the suite never touches the network.
 
 ### Running the harvest
 
-Harvesting makes **live calls to nyc.gov** and must be run by a human under
-BetaNYC's go-slow authorization — never by CI or an agent. The supervised entry
-point refuses to run without an explicit acknowledgement flag:
+Harvesting makes **live calls to nyc.gov**. New orders are picked up by the
+[daily run](#daily-updates). A harvest by hand, over whole years, is run by a human
+under BetaNYC's go-slow authorization. The supervised entry point refuses to run without an explicit acknowledgement flag:
 
 ```bash
-# Download every current-era EO PDF, go-slow (default 2.5s between calls):
+# Download every current-era EO PDF, go-slow (default 5s between calls):
 python scripts/run_harvest_live.py --from-year 2022 --to-year 2026 \
     --i-am-a-human-running-this-supervised
 
@@ -173,6 +172,29 @@ The library CLI (`python -m nyc_executive_orders harvest --from-year 2022
 clean run, `1` if the run completed but hit any errors (so `&&` chaining and CI
 gate on "finished clean"), and — for `run_harvest_live.py` — `2` when the
 `--i-am-a-human-running-this-supervised` flag is missing.
+
+### Daily updates
+
+`.github/workflows/daily.yml` runs `scripts/run_daily.py` once a day. It reads the
+City's list for the year, downloads the PDF of every order the corpus lacks, reads
+the text, **appends** the records, rebuilds the supersession graph and the agency
+scan, runs the test suite, and opens a pull request. It never pushes to `main`. Nothing new means no
+pull request, and running it twice changes nothing.
+
+- **It downloads no git-LFS objects.** Only the new PDFs are parsed, so a day's
+  LFS cost is uploading that day's orders. (`run_parse.py` rebuilds everything and
+  needs all the PDFs.)
+- **Most new orders are scans** carrying the City's own OCR layer, which skips
+  pages and misreads section numbers. Local Tesseract reads them again
+  (`text_source: ocr`); if that fails, the City's text goes in as `ocr-layer`. The
+  pull request lists them all. To replace that text
+  with a better read, run `scripts/run_post1974_ocr.py` for them and rebuild
+  ([Phase F](#phase-f--vlm-ocr-migration-post-1974)).
+- **It stops, with the corpus untouched,** if the site refuses it (403/429) or
+  sends a partial list. A PDF that will not open is reported and tried again the
+  next day; the other orders go through.
+- **It opens an issue** when a run fails, when an order could not be added, or
+  when the newest order is more than 14 days old.
 
 ### Dry-run pipeline wrapper
 
@@ -238,7 +260,7 @@ transitively. Phase B is the EO-specific layer on top: the URL prefix, the
 Same **go-slow** posture and same human/operator authorization gate as Phase A —
 Internet Archive is a nonprofit on constrained infrastructure; the archiver's
 client is throttled below IA's shared ~30 req/min budget and `--delay` adds
-further margin (default 2.5s between downloads).
+further margin (default 5s between downloads).
 
 ```bash
 # Live dry-run first (enumerate + parse + merge, NO downloads):
@@ -929,7 +951,7 @@ mis-tuned ink threshold or by a page that has since been recovered
 It is the most complete open compilation of NYC mayoral executive orders we know of, but it is
 **not yet authoritative**: OCR text of the oldest scans is imperfect (faithful to the source,
 not perfected), and while the
-supersession graph is populated (Phase C: 244 edges, 140 regular
+supersession graph is populated (Phase C: 294 edges, 168 regular
 orders computed out of force), metadata backfill continues. The Phase D merge closed all but
 **2 known-missing numbered orders** — Bloomberg EO 59 and Adams EEO 471 — confirmed absent from
 every source we've checked, including GPP's own deposits; both are now accountability findings

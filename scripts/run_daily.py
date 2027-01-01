@@ -2,8 +2,8 @@
 """Add newly posted mayoral orders to the corpus. Run once a day (issue #23).
 
 Reads the City's list, downloads the PDF of every order the corpus does not hold,
-reads its text, appends it, and rebuilds the supersession graph. It reuses the
-harvest, parse and supersede stages as they are; the only new idea is APPENDING.
+reads its text, appends it, and rebuilds the supersession graph and the agency
+scan. It reuses the harvest, parse, supersede and lineage stages as they are; the only new idea is APPENDING.
 A full `run_parse.py` needs every source PDF on disk (1.1 GB of git-LFS). This
 parses the new PDFs only, so a daily checkout downloads no LFS objects.
 
@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import subprocess
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -46,6 +47,15 @@ STALE_DAYS = 14
 
 def _dump(path: Path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def rescan_agencies(registry: Path, scratch: Path) -> None:
+    """Refresh corpus/mentions.json. `lineage/` is standalone, so run it as a command."""
+    subprocess.run(
+        [sys.executable, str(run_supersede.REPO_ROOT / "lineage" / "run_scan.py"),
+         "--registry", str(registry), "--out", str(scratch),
+         "--mentions-out", str(run_supersede.CORPUS_DIR / "mentions.json")],
+        check=True)
 
 
 def run_daily(
@@ -109,6 +119,7 @@ def run_daily(
             path = corpus_dir / VLM_PROVENANCE_FILENAME
             _dump(path, {**json.loads(path.read_text(encoding="utf-8")), **provenance})
         run_supersede.main(["--registry", str(registry)])
+        rescan_agencies(registry, report_dir / "lineage")
 
     newest = max((r["date_signed"] or "" for r in records + added), default="")
     if newest < (today - timedelta(days=STALE_DAYS)).isoformat():

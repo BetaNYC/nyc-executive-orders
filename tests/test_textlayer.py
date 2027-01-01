@@ -169,3 +169,19 @@ def test_summarize_counts_the_new_class(born_digital_pdf, ocr_layer_pdf, scanned
                         (born_digital_pdf, ocr_layer_pdf, scanned_pdf)])
     assert counts == {CLASS_TEXT: 1, CLASS_OCR_LAYER: 1,
                       CLASS_SCANNED: 1, CLASS_ERROR: 0}
+
+
+def test_a_scan_redrawn_with_made_up_fonts_is_an_ocr_layer(tmp_path, born_digital_pdf):
+    """The 2026-EEO-1.65 shape: a copier scan whose OCR text is drawn visibly."""
+    import fitz
+
+    doc = fitz.open(born_digital_pdf)
+    doc.set_metadata({"producer": "Adobe Acrobat (64-bit) 26 Paper Capture Plug-in"})
+    path = tmp_path / "kept_fonts.pdf"
+    doc.save(path)
+    assert classify_pdf(path).classification == CLASS_TEXT  # the producer alone is not enough
+
+    for font in doc[0].get_fonts():
+        doc.xref_set_key(font[0], "BaseFont", "/*Times#20New#20Roman-14730")
+    doc.save(tmp_path / "redrawn.pdf")
+    assert classify_pdf(tmp_path / "redrawn.pdf").classification == CLASS_OCR_LAYER
