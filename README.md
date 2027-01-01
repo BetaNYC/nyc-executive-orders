@@ -6,7 +6,7 @@
 
 An open, complete, machine-readable archive of **New York City mayoral executive orders** — the public compilation the City is _legally required_ to maintain.
 
-> **Status: the archive is live.** The full 1974–present corpus — **2,365 orders** as per-EO Markdown + bulk JSON, backed by 2,365 source PDFs plus 2,435 second-source scans from DORIS's Government Publications Portal — is published in [`corpus/`](corpus/). The 2014–2021 (de Blasio) cohort, previously an eight-year hole, was backfilled from the Internet Archive in July 2026 ([Phase B.4](#phase-b4--de-blasio-era-backfill-20142021)) and is now complete (91/91). The GPP integration ([Phase D](#phase-d--doris-gpp-integration)) closed all but 2 known-missing numbered orders. The supersession graph is populated deterministically from the corpus text ([Phase C](#phase-c--supersession-graph)). **All 14 pre-1974 bound volumes are now OCR'd** — 2,936 pages of image scan, 1946–1973 — and split into **978 additional per-order records** published separately as `corpus/eo_pre1974.json` ([Phase E](#phase-e--pre-1974-volume-split)). **Every post-1974 scan dated through July 14, 2026 has been read by that same local vision-language model** — **1,766 documents, 2,848 pages**, in two runs ([Phase F](#phase-f--vlm-ocr-migration-post-1974)). The first replaced Tesseract on the 1,086 image-only PDFs; the second replaced the second-hand OCR layer that an [audit](docs/born-digital-audit.md) found hiding in 666 "born-digital" records, and recovered all **59 pages** that had been missing from published bodies. No document lost its text in either run (see [`sample_vlm_diff/`](sample_vlm_diff/)). The other **525** orders are genuinely born-digital and publish their own text layer. **The **74** orders added on 2027-01-01 were read by local Tesseract (`text_source: ocr`) and wait for that model.** Coverage and text are still being refined (quality-flag tuning, metadata backfill, pre-1974 segmentation review), and known gaps and limits are documented, not hidden. See [Status](#status).
+> **Status: the archive is live.** The full 1974–present corpus — **2,365 orders** as per-EO Markdown + bulk JSON, backed by 2,365 source PDFs plus 2,435 second-source scans from DORIS's Government Publications Portal — is published in [`corpus/`](corpus/). The 2014–2021 (de Blasio) cohort, previously an eight-year hole, was backfilled from the Internet Archive in July 2026 ([Phase B.4](#phase-b4--de-blasio-era-backfill-20142021)) and is now complete (91/91). The GPP integration ([Phase D](#phase-d--doris-gpp-integration)) closed all but 2 known-missing numbered orders. The supersession graph is populated deterministically from the corpus text ([Phase C](#phase-c--supersession-graph)). **All 14 pre-1974 bound volumes are now OCR'd** — 2,936 pages of image scan, 1946–1973 — and split into **978 additional per-order records** published separately as `corpus/eo_pre1974.json` ([Phase E](#phase-e--pre-1974-volume-split)). **Every post-1974 scan dated through July 14, 2026 has been read by that same local vision-language model** — **1,766 documents, 2,848 pages**, in two runs ([Phase F](#phase-f--vlm-ocr-migration-post-1974)). The first replaced Tesseract on the 1,086 image-only PDFs; the second replaced the second-hand OCR layer that an [audit](docs/born-digital-audit.md) found hiding in 666 "born-digital" records, and recovered all **59 pages** that had been missing from published bodies. No document lost its text in either run (see [`sample_vlm_diff/`](sample_vlm_diff/)). The other **525** orders are genuinely born-digital and publish their own text layer. **The **74** orders added on 2027-01-01 were read by local Tesseract (`text_source: ocr`) and wait for that model. New orders are added by software and no person checks them first, so read the PDF before quoting one ([Daily updates](#daily-updates)).** Coverage and text are still being refined (quality-flag tuning, metadata backfill, pre-1974 segmentation review), and known gaps and limits are documented, not hidden. See [Status](#status).
 
 Vibe coded with [Claude](https://claude.ai) by [BetaNYC](https://beta.nyc).
 
@@ -100,7 +100,7 @@ Everything before ~2002 is scanned images requiring OCR; later orders are a mix 
 - [x] **Trace the agencies through the orders** — [Phase G](#phase-g--agency-lineage): **18,810** agency mentions located to the character, **404** reorganization events (established / renamed / abolished / transferred) and **365** order-to-order citation edges, published as `corpus/mentions.json`. The edges exist; the graph and the review lists are open work.
 - [x] **Repair the born-digital path** — the audit in [`docs/born-digital-audit.md`](docs/born-digital-audit.md) was the worklist. The gate now reads the PDF text render mode, which separated **666** scans carrying a second-hand OCR layer from the real born-digital files; the tier tests every body against the dictionary instead of a shape heuristic. Those 666, plus 14 born-digital files holding a scanned page, have since been re-read by the VLM, which recovered all **59 pages** that never reached a published body ([runbook and result](docs/ocr-layer-cutover-instructions.md)).
 - [ ] **Tune the quality flags** — `low-ink-coverage` is probably too strict, and 44 documents are still `needs-review` for a missing page the VLM has since recovered ([Phase F](#what-still-needs-work)).
-- [ ] **Maintain** it forward as new orders are signed — the [daily run](#daily-updates) finds them and opens a pull request; a person still merges it.
+- [x] **Maintain** it forward as new orders are signed — the [daily run](#daily-updates) finds them and adds them by itself.
 - [ ] _(Explore)_ an MCP server, and whether this folds into [`nyc-charter-laws-rules`](https://github.com/BetaNYC/nyc-charter-laws-rules).
 
 ---
@@ -175,29 +175,33 @@ gate on "finished clean"), and — for `run_harvest_live.py` — `2` when the
 
 ### Daily updates
 
-`.github/workflows/daily.yml` runs `scripts/run_daily.py` once a day. It reads the
-City's list for the year, downloads the PDF of every order the corpus lacks, reads
-the text, **appends** the records, rebuilds the supersession graph and the agency
-scan, runs the test suite, and opens a pull request. It never pushes to `main`. Nothing new means no
-pull request, and running it twice changes nothing.
+New orders are added by software, and **no person checks them first. Before you quote
+an order, read its PDF** (`source_pdf_url` in each record).
 
-- **It downloads no git-LFS objects.** Only the new PDFs are parsed, so a day's
-  LFS cost is uploading that day's orders. (`run_parse.py` rebuilds everything and
-  needs all the PDFs.)
+`.github/workflows/daily.yml` runs three times a day, every day. It asks nyc.gov for
+the newest orders. If the archive lacks any, it downloads their PDFs, reads the text,
+rebuilds the supersession graph and the agency scan, runs the whole test suite, and
+commits straight to `main`. Nothing new means one request and no commit.
+
+- **An order is added only if** its text could be read, and the order number and
+  signing date printed on it agree with the City's list. Any other order is left out,
+  reported in an issue, and tried again. These checks do not catch every misread word
+  or section number.
+- **Nothing at all is published** if a test fails, if more than 25 new orders appear
+  at once, if an order already published would change (other than what it supersedes,
+  what supersedes it, whether it is in effect, and the body it establishes), if the
+  City sends a partial list, or if nyc.gov refuses us (403, 406 or 429).
+- **It opens an issue** when it stops, when it leaves an order out, or when the newest
+  order is more than 14 days old.
+- **To add an order that was left out,** check it against its PDF, then start the
+  workflow by hand and put its id in `accept`.
 - **Most new orders are scans** carrying the City's own OCR layer, which skips
   pages and misreads section numbers. Local Tesseract reads them again
-  (`text_source: ocr`); if that fails, the City's text goes in as `ocr-layer`. The
-  pull request lists them all. To replace that text
-  with a better read, run `scripts/run_post1974_ocr.py` for them and rebuild
+  (`text_source: ocr`); if that fails, the City's text goes in as `ocr-layer`. To
+  replace either with a better read, run `scripts/run_post1974_ocr.py` and rebuild
   ([Phase F](#phase-f--vlm-ocr-migration-post-1974)).
-- **It stops, with the corpus untouched,** if the site refuses it (403/429) or
-  sends a partial list. A PDF that will not open is reported and tried again the
-  next day; the other orders go through.
-- **If its open pull request conflicts with `main`,** it starts that branch over from `main`,
-  adds the missing orders back, and names any hand edits that were replaced in a comment.
-- **It opens an issue** when a run fails, when an order could not be added (no PDF, or no
-  readable text; it is tried again the next day), or
-  when the newest order is more than 14 days old.
+- **It downloads no git-LFS objects.** Only the new PDFs are parsed. (`run_parse.py`
+  rebuilds everything and needs all the PDFs.)
 
 ### Dry-run pipeline wrapper
 

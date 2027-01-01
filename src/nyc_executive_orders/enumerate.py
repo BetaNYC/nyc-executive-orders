@@ -140,6 +140,21 @@ def entry_from_result(result: dict, fallback_year: int) -> EOEntry:
     )
 
 
+def list_latest(fetcher: Fetcher, fallback_year: int) -> list[EOEntry]:
+    """The newest page of the City's list (10 entries), in ONE request.
+
+    The cheap first look of the daily run. Uses the site's own defaults.
+    """
+    url = (f"{config.NYCGOV_ORIGIN}{config.ARTICLESEARCH_PATH}"
+           f"?types={config.ARTICLESEARCH_TYPE}")
+    payload = fetch_json(fetcher, url)
+    entries: list[EOEntry] = []
+    _collect_page(payload, fallback_year, entries)
+    if not entries:
+        raise FetchError("the City's list came back empty")
+    return entries
+
+
 def enumerate_year(
     fetcher: Fetcher,
     year: int,

@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""Add newly posted mayoral orders to the corpus. Run once a day (issue #23).
+"""Add newly posted mayoral orders to the corpus. Runs three times a day (issue #23).
 
-Reads the City's list, downloads the PDF of every order the corpus does not hold,
-reads its text, appends it, and rebuilds the supersession graph and the agency
-scan. It reuses the harvest, parse, supersede and lineage stages as they are; the only new idea is APPENDING.
-A full `run_parse.py` needs every source PDF on disk (1.1 GB of git-LFS). This
-parses the new PDFs only, so a daily checkout downloads no LFS objects.
+One request reads the newest page of the City's list; if the corpus holds all of it,
+that is the whole run. Otherwise it reads the year's list, downloads the PDF of every
+missing order, reads its text, appends it, and rebuilds the supersession graph and
+the agency scan. It reuses the harvest, parse, supersede and lineage stages as they
+are; the only new idea is APPENDING. A full `run_parse.py` needs every source PDF on
+disk (1.1 GB of git-LFS). This parses the new PDFs only.
 
-Commits and pushes nothing: .github/workflows/daily.yml does that, after the tests.
+No person reads an order before it is published, so an order goes in only if its text
+was read and the number and date PRINTED on it agree with the City's list
+(:func:`check_printed`). One that fails is left out, reported, and tried again next
+run. --accept adds one a person has checked.
+
+Commits and pushes nothing: scripts/daily_publish.sh does that, after the tests.
 
 Writes to --report-dir:
-  report.md   what was added, and the counts (the pull request body)
-  alert.md    only when a person is needed: an order that could not be added, or
-              no new order on the City's list for 14 days
+  report.md   what was added, and the counts (the commit message)
+  alert.md    empty unless a person is needed
 
-Exit codes: 0 finished (look for alert.md), 1 stopped early with the corpus
-untouched: refused, partial list, or a failed request for the list.
+Exit codes: 0 finished (look at alert.md), 1 stopped, publish nothing: refused,
+partial list, more than MAX_NEW new orders, or an existing record would change.
 
     uv run --extra ocr python scripts/run_daily.py --report-dir /tmp/eo-daily
 """
@@ -25,9 +30,11 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import subprocess
 import sys
-from datetime import date, timedelta
+import time
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -40,10 +47,51 @@ from nyc_executive_orders.build_corpus import (  # noqa: E402
     parse_record,
     render_markdown,
 )
+from nyc_executive_orders.enumerate import list_latest  # noqa: E402
 from nyc_executive_orders.fetch import Fetcher, FetchError, build_fetcher  # noqa: E402
-from nyc_executive_orders.harvest import run_harvest  # noqa: E402
+from nyc_executive_orders.harvest import TooManyNew, run_harvest  # noqa: E402
+from nyc_executive_orders.identity import mint_eo_id  # noqa: E402
 
 STALE_DAYS = 14
+# About a month of orders. More at once means the list or our reading of it broke.
+MAX_NEW = 25
+# The only fields of an existing record a run may change (run_supersede.py).
+GRAPH_FIELDS = {"supersedes", "superseded_by", "in_effect", "establishes_entity"}
+
+_PRINTED_NUMBER_RE = re.compile(
+    r"(EMERGENCY\s+)?EXECUTIVE\s+ORDER\s+(?:No\.?\s*)?(\d+(?:\.\d+)?)", re.IGNORECASE)
+_PRINTED_DATE_RE = re.compile(
+    r"(January|February|March|April|May|June|July|August|September|October|November"
+    r"|December)\s+(\d{1,2})\s*,\s*(\d{4})", re.IGNORECASE)
+
+
+class ExistingRecordChanged(RuntimeError):
+    """The run would alter an order that is already published."""
+
+
+def check_printed(record: dict) -> str | None:
+    """Why the heading printed on the order disagrees with the City's list, or None.
+
+    The heading is the first "[Emergency] Executive Order No. N" in the text, then
+    the first full date after it.
+    """
+    text = record["full_text"]
+    head = _PRINTED_NUMBER_RE.search(text)
+    if not head or head[2] != record["number"] or bool(head[1]) != record["is_emergency"]:
+        return f"the order number read from the scan is {head[0]!r}" if head else \
+            "no order number could be read from the scan"
+    day = _PRINTED_DATE_RE.search(text, head.end())
+    try:
+        printed = datetime.strptime(" ".join(day.groups()).title(), "%B %d %Y").date() if day else None
+    except ValueError:  # "June 31"
+        printed = None
+    if str(printed) != record["date_signed"]:
+        return f"the date read from the scan is {printed}, the City's list says {record['date_signed']}"
+    return None
+
+
+def _unchanged_part(records: list[dict]) -> list[dict]:
+    return [{k: v for k, v in r.items() if k not in GRAPH_FIELDS} for r in records]
 
 
 def _dump(path: Path, data) -> None:
@@ -67,6 +115,7 @@ def run_daily(
     repo_root: Path = run_supersede.REPO_ROOT,
     registry: Path = run_supersede.DEFAULT_REGISTRY,
     delay: float = config.DEFAULT_DELAY_SECONDS,
+    accept: frozenset[str] = frozenset(),
 ) -> list[dict]:
     """Add every order on the City's list that the corpus lacks; return them."""
     corpus_dir = repo_root / "corpus"
@@ -76,11 +125,18 @@ def run_daily(
         raise FileNotFoundError(f"registry not found at {registry}")
     report_dir.mkdir(parents=True, exist_ok=True)
 
+    latest = {mint_eo_id(e.year, e.number, e.is_emergency)
+              for e in list_latest(fetcher, today.year)}
+    if have.issuperset(latest) and not accept:
+        _finish(report_dir, [], [], latest, have, today, records)
+        return []
+    time.sleep(delay)
+
     # Looking back a month keeps last December in view through January.
     harvest = run_harvest(
         fetcher, (today - timedelta(days=31)).year, today.year,
         download=True, delay=delay, pdf_dir=repo_root / "pdfs",
-        out_dir=report_dir, index_dir=report_dir / "index", skip_ids=have,
+        out_dir=report_dir, index_dir=report_dir / "index", skip_ids=have, max_new=MAX_NEW,
     )
 
     added: list[dict] = []
@@ -102,6 +158,8 @@ def run_daily(
             parsed = parse_record(record, repo_root=repo_root, do_ocr=True, ocr_config=None)
             if parsed.frontmatter["text_quality"] == TEXT_QUALITY_NO_TEXT:
                 error = f"no text could be read from the PDF ({parsed.text_source})"
+            elif row.eo_id not in accept:
+                error = check_printed({**row.as_dict(), "full_text": parsed.body})
         if error:
             # Downloaded by this run and not usable. Left in place it would be
             # taken for a good copy tomorrow.
@@ -125,23 +183,31 @@ def run_daily(
             _dump(path, {**json.loads(path.read_text(encoding="utf-8")), **provenance})
         run_supersede.main(["--registry", str(registry)])
         rescan_agencies(registry, report_dir / "lineage")
+        after = json.loads((corpus_dir / "eo.json").read_text(encoding="utf-8"))
+        if _unchanged_part(after) != _unchanged_part(records + added):
+            raise ExistingRecordChanged("the run would change orders already published")
 
+    _finish(report_dir, added, problems, harvest.listed_ids, have, today, records)
+    return added
+
+
+def _finish(report_dir: Path, added: list[dict], problems: list[str], listed: set[str],
+            have: set[str], today: date, records: list[dict]) -> None:
+    """Write report.md and alert.md (empty when nobody is needed)."""
     newest = max((r["date_signed"] or "" for r in records + added), default="")
     if newest < (today - timedelta(days=STALE_DAYS)).isoformat():
         problems.append(f"- No new order for {STALE_DAYS} days. The newest we hold is dated "
                         f"{newest}. Check that the City's list still works.")
 
     (report_dir / "report.md").write_text(
-        render_report(added, problems, harvest.listed_ids, have), encoding="utf-8")
-    if problems:
-        (report_dir / "alert.md").write_text("\n".join(problems) + "\n", encoding="utf-8")
-    return added
+        render_report(added, problems, listed, have), encoding="utf-8")
+    (report_dir / "alert.md").write_text("".join(p + "\n" for p in problems), encoding="utf-8")
 
 
 def render_report(added: list[dict], problems: list[str], listed: set[str], have: set[str]) -> str:
     held = have | {r["eo_id"] for r in added}
     lines = [
-        f"The City lists {len(listed)} orders for the years checked. The archive holds "
+        f"The City's list, as far as this run read it, has {len(listed)} orders. The archive holds "
         f"{len(listed & held)} of them, {len(added)} added by this run. "
         f"It now holds {len(held)} orders from 1974 on.",
         "",
@@ -156,8 +222,8 @@ def render_report(added: list[dict], problems: list[str], listed: set[str], have
         ]
         rescan = [r["eo_id"] for r in added if r["text_source"] != "born-digital"]
         if rescan:
-            lines += ["", f"**Read the text against the PDF: {len(rescan)} scans** "
-                          "(`scripts/run_post1974_ocr.py` has not read them yet): "
+            lines += ["", f"**{len(rescan)} scans read by software, not checked by a person.** "
+                          "`scripts/run_post1974_ocr.py` has not read them yet: "
                           + ", ".join(f"`{i}`" for i in rescan)]
     if problems:
         lines += ["", "**Not added, or needs a person:**", "", *problems]
@@ -169,12 +235,18 @@ def main(argv=None) -> int:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--report-dir", type=Path, required=True)
     p.add_argument("--registry", type=Path, default=run_supersede.DEFAULT_REGISTRY)
+    p.add_argument("--accept", default="",
+                   help="Ids a person checked against the PDF: skip the number and date check.")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
     try:
-        run_daily(build_fetcher(), date.today(), args.report_dir, registry=args.registry)
-    except (FetchError, ValueError) as exc:  # ValueError: the list was not JSON
-        print(f"STOPPED, corpus untouched: {exc}", file=sys.stderr)
+        run_daily(build_fetcher(), date.today(), args.report_dir, registry=args.registry,
+                  accept=frozenset(re.findall(r"[^\s,]+", args.accept)))
+    except (FetchError, TooManyNew, ExistingRecordChanged, ValueError) as exc:
+        # ValueError: the list was not JSON
+        args.report_dir.mkdir(parents=True, exist_ok=True)
+        (args.report_dir / "alert.md").write_text(f"- Stopped: {exc}\n", encoding="utf-8")
+        print(f"STOPPED, publish nothing: {exc}", file=sys.stderr)
         return 1
     print((args.report_dir / "report.md").read_text(encoding="utf-8"))
     return 0

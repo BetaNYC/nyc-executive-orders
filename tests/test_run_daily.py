@@ -25,6 +25,15 @@ def _pdf_url(number: str) -> str:
     return f"{ORIGIN}/content/dam/executive-orders/2026/eo-{number}.pdf"
 
 
+def _pdf(number: str, day: str = "July 18, 2026", heading: str = "EXECUTIVE ORDER No.") -> bytes:
+    import fitz
+
+    doc = fitz.open()
+    doc.new_page().insert_text((72, 72), f"{heading} {number}\n{day}\n" + "\n".join(
+        ["By the power vested in me as Mayor of the City of New York, it is hereby ordered:"] * 4))
+    return doc.tobytes()
+
+
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
     """A one-order corpus: 2026-EO-001, dated July 15."""
@@ -46,18 +55,19 @@ def repo(tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def run(repo, fake_fetcher_cls, born_digital_pdf):
-    def _run(items, *, today=TODAY, total=None, pdf=None, name="report", fetcher=None):
+def run(repo, fake_fetcher_cls):
+    def _run(items, *, today=TODAY, total=None, pdf=None, name="report", fetcher=None, accept=()):
         page = {"totalResults": len(items) if total is None else total,
                 "totalPages": 1, "results": items}
         numbers = [i["link"].split("eo-")[1][:-5] for i in items]
         fetcher = fetcher or fake_fetcher_cls(
             pages={1: json.dumps(page)},
             texts={f"{ORIGIN}/news/eo-{n}.html": f'<a href="{_pdf_url(n)}">PDF</a>' for n in numbers},
-            pdf_bytes=pdf or {}, default_pdf=born_digital_pdf.read_bytes())
+            pdf_bytes={**{_pdf_url(n): _pdf(n) for n in numbers}, **(pdf or {})})
         out = repo.parent / name
         added = rd.run_daily(fetcher, today, out, repo_root=repo,
-                             registry=repo / "registry.json", delay=0)
+                             registry=repo / "registry.json", delay=0,
+                             accept=frozenset(accept))
         return [r["eo_id"] for r in added], out, fetcher
     return _run
 
@@ -71,8 +81,8 @@ def test_nothing_new_changes_nothing(repo, run):
     added, out, fetcher = run([_item("1", "July 15, 2026")])
     assert added == []
     assert _files(repo) == before
-    assert len(fetcher.text_calls) == 1  # the list only: no article page
-    assert not (out / "alert.md").exists()
+    assert len(fetcher.text_calls) == 1  # one list request, no article page
+    assert (out / "alert.md").read_text() == ""
 
 
 def test_one_new_order_then_run_twice(repo, run):
@@ -86,7 +96,7 @@ def test_one_new_order_then_run_twice(repo, run):
     assert (repo / "corpus/2026/2026-EO-002.md").exists()
     assert json.loads((repo / "corpus/supersession.json").read_text())["corpus_records"] == 2
     assert (repo / "scanned").exists()  # the agency scan follows every text change
-    assert "lists 2 orders" in (out / "report.md").read_text()
+    assert "has 2 orders" in (out / "report.md").read_text()
 
     before = _files(repo)
     added, _, fetcher = run(items, name="second")
@@ -103,11 +113,12 @@ def test_a_scan_is_read_here_and_listed(repo, run, monkeypatch, ocr_layer_pdf, r
 
     answer = ExtractResult("Our read.", 1, 9, "ocr") if read_ok else ExtractResult("", 0, 0, "ocr-failed")
     monkeypatch.setattr(build_corpus, "ocr_and_extract", lambda *a, **k: answer)
-    added, out, _ = run([_item("2")], pdf={_pdf_url("2"): ocr_layer_pdf.read_bytes()})
+    added, out, _ = run([_item("2")], pdf={_pdf_url("2"): ocr_layer_pdf.read_bytes()},
+                        accept=["2026-EO-002"])
     assert added == ["2026-EO-002"]
     record = json.loads((repo / "corpus/eo.json").read_text())[1]
     assert record["text_source"] == source and len(record["full_text"]) > 5
-    assert "1 scans" in (out / "report.md").read_text()
+    assert "1 scans read by software" in (out / "report.md").read_text()
 
 
 def test_partial_list_stops_with_corpus_untouched(repo, run):
@@ -163,7 +174,7 @@ def test_unreadable_number_is_reported(run):
 def test_fourteen_quiet_days_raise_an_alert(run):
     items = [_item("1", "July 15, 2026")]
     _, out, _ = run(items, today=date(2026, 7, 29), name="day14")
-    assert not (out / "alert.md").exists()
+    assert (out / "alert.md").read_text() == ""
     _, out, _ = run(items, today=date(2026, 7, 30), name="day15")
     assert "No new order for 14 days" in (out / "alert.md").read_text()
 
@@ -194,7 +205,7 @@ def test_an_order_with_no_readable_text_waits_for_the_next_run(repo, run, monkey
     from nyc_executive_orders import build_corpus
     from nyc_executive_orders.extract import ExtractResult
 
-    answers = [ExtractResult("", 0, 0, "ocr-failed"), ExtractResult("Read.", 1, 5, "ocr")]
+    answers = [ExtractResult("", 0, 0, "ocr-failed"), ExtractResult("EXECUTIVE ORDER No. 2\nJuly 18, 2026", 1, 35, "ocr")]
     monkeypatch.setattr(build_corpus, "ocr_and_extract", lambda *a, **k: answers.pop(0))
     before = _files(repo)
     pdf = {_pdf_url("2"): scanned_pdf.read_bytes()}
@@ -204,3 +215,53 @@ def test_an_order_with_no_readable_text_waits_for_the_next_run(repo, run, monkey
 
     added, _, _ = run([_item("2")], pdf=pdf, name="next")
     assert added == ["2026-EO-002"]
+
+
+@pytest.mark.parametrize("pdf, why", [
+    (_pdf("3"), "number read from the scan is 'EXECUTIVE ORDER No. 3'"),
+    (_pdf("2", heading="EMERGENCY EXECUTIVE ORDER No."), "number read from the scan"),
+    (_pdf("2", heading="NOTICE"), "no order number could be read"),
+    (_pdf("2", day="July 17, 2026"), "scan is 2026-07-17, the City's list says 2026-07-18"),
+    (_pdf("2", day="July |, 2026"), "scan is None"),
+])
+def test_an_order_that_fails_a_check_is_left_out_and_the_rest_go_in(repo, run, pdf, why):
+    items = [_item("2"), _item("4")]
+    added, out, _ = run(items, pdf={_pdf_url("2"): pdf})
+    assert added == ["2026-EO-004"]
+    assert why in (out / "alert.md").read_text()
+    assert not (repo / "pdfs/2026/2026-EO-002.pdf").exists()
+    assert not (repo / "corpus/2026/2026-EO-002.md").exists()
+
+    # Tried again next run, and a person who checked the PDF can let it in.
+    added, _, fetcher = run(items, pdf={_pdf_url("2"): pdf}, name="again")
+    assert added == [] and fetcher.bytes_calls == [_pdf_url("2")]
+    added, _, _ = run(items, pdf={_pdf_url("2"): pdf}, name="ok", accept=["2026-EO-002"])
+    assert added == ["2026-EO-002"]
+
+
+def test_far_too_many_new_orders_stops_before_any_download(repo, run, fake_fetcher_cls):
+    before = _files(repo)
+    items = [_item(str(n)) for n in range(2, 2 + rd.MAX_NEW + 1)]
+    with pytest.raises(rd.TooManyNew, match="26 new orders"):
+        run(items)
+    assert _files(repo) == before
+
+
+def test_a_changed_existing_record_stops_the_run(repo, run, monkeypatch):
+    def meddle(*_):
+        records = json.loads((repo / "corpus/eo.json").read_text())
+        records[0]["title"] = "Something else"
+        (repo / "corpus/eo.json").write_text(json.dumps(records))
+
+    monkeypatch.setattr(rd, "rescan_agencies", meddle)
+    with pytest.raises(rd.ExistingRecordChanged):
+        run([_item("2")])
+
+
+def test_a_stop_exits_1_and_says_why(tmp_path, monkeypatch):
+    def stop(*_, **__):
+        raise WAFBlocked("HTTP 403")
+
+    monkeypatch.setattr(rd, "run_daily", stop)
+    assert rd.main(["--report-dir", str(tmp_path / "r")]) == 1
+    assert "HTTP 403" in (tmp_path / "r" / "alert.md").read_text()

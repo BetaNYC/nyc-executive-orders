@@ -32,6 +32,10 @@ from .resolve_pdf import resolve_pdf_url
 logger = logging.getLogger("nyc_executive_orders.harvest")
 
 
+class TooManyNew(RuntimeError):
+    """The site lists more new orders than a routine run should ever add."""
+
+
 @dataclass
 class HarvestResult:
     index_rows: list[IndexRow] = field(default_factory=list)
@@ -210,6 +214,7 @@ def run_harvest(
     index_dir: str | Path = config.DEFAULT_INDEX_DIR,
     write_outputs: bool = True,
     skip_ids: Collection[str] = (),
+    max_new: int | None = None,
 ) -> HarvestResult:
     """Run the Phase A pipeline over an inclusive year range.
 
@@ -217,7 +222,8 @@ def run_harvest(
     produces a full index/manifest of what *would* be downloaded.
 
     Orders whose `eo_id` is in `skip_ids` are counted in `enumerated` and then
-    left alone: no article page, no PDF. The daily run passes what it has.
+    left alone: no article page, no PDF. The daily run passes what it has, and
+    `max_new` stops it before any download if the list looks far too new.
     """
     on_fetch = _delayer(delay)
     result = HarvestResult(dry_run=not download)
@@ -227,11 +233,14 @@ def run_harvest(
     )
     result.enumerated = len(entries)
 
+    result.listed_ids = {mint_eo_id(e.year, e.number, e.is_emergency) for e in entries}
+    fresh = result.listed_ids.difference(skip_ids)
+    if max_new is not None and len(fresh) > max_new:
+        raise TooManyNew(f"{len(fresh)} new orders listed, more than the {max_new} allowed")
+
     pdf_dir_path = Path(pdf_dir)
     for entry in entries:
-        eo_id = mint_eo_id(entry.year, entry.number, entry.is_emergency)
-        result.listed_ids.add(eo_id)
-        if eo_id in skip_ids:
+        if mint_eo_id(entry.year, entry.number, entry.is_emergency) in skip_ids:
             continue
         _process_entry(
             fetcher,
