@@ -6,7 +6,7 @@
 
 An open, complete, machine-readable archive of **New York City mayoral executive orders** — the public compilation the City is _legally required_ to maintain.
 
-> **Status: the archive is live.** The full 1974–present corpus — **2,365 orders** as per-EO Markdown + bulk JSON, backed by 2,365 source PDFs plus 2,435 second-source scans from DORIS's Government Publications Portal — is published in [`corpus/`](corpus/). The 2014–2021 (de Blasio) cohort, previously an eight-year hole, was backfilled from the Internet Archive in July 2026 ([Phase B.4](#phase-b4--de-blasio-era-backfill-20142021)) and is now complete (91/91). The GPP integration ([Phase D](#phase-d--doris-gpp-integration)) closed all but 2 known-missing numbered orders. The supersession graph is populated deterministically from the corpus text ([Phase C](#phase-c--supersession-graph)). **All 14 pre-1974 bound volumes are now OCR'd** — 2,936 pages of image scan, 1946–1973 — and split into **978 additional per-order records** published separately as `corpus/eo_pre1974.json` ([Phase E](#phase-e--pre-1974-volume-split)). **Every post-1974 scan has now been read by that same local vision-language model** — **1,766 documents, 2,848 pages**, in two runs ([Phase F](#phase-f--vlm-ocr-migration-post-1974)). The first replaced Tesseract on the 1,086 image-only PDFs; the second replaced the second-hand OCR layer that an [audit](docs/born-digital-audit.md) found hiding in 666 "born-digital" records, and recovered all **59 pages** that had been missing from published bodies. No document lost its text in either run (see [`sample_vlm_diff/`](sample_vlm_diff/)). The other **525** orders are genuinely born-digital and publish their own text layer. **No Tesseract or second-hand OCR text is left in the corpus.** Coverage and text are still being refined (quality-flag tuning, metadata backfill, pre-1974 segmentation review), and known gaps and limits are documented, not hidden. See [Status](#status).
+> **Status: the archive is live.** The full 1974–present corpus — **2,365 orders** as per-EO Markdown + bulk JSON, backed by 2,365 source PDFs plus 2,435 second-source scans from DORIS's Government Publications Portal — is published in [`corpus/`](corpus/). The 2014–2021 (de Blasio) cohort, previously an eight-year hole, was backfilled from the Internet Archive in July 2026 ([Phase B.4](#phase-b4--de-blasio-era-backfill-20142021)) and is now complete (91/91). The GPP integration ([Phase D](#phase-d--doris-gpp-integration)) closed all but 2 known-missing numbered orders. The supersession graph is populated deterministically from the corpus text ([Phase C](#phase-c--supersession-graph)). **All 14 pre-1974 bound volumes are now OCR'd** — 2,936 pages of image scan, 1946–1973 — and split into **978 additional per-order records** published separately as `corpus/eo_pre1974.json` ([Phase E](#phase-e--pre-1974-volume-split)). **Every post-1974 scan dated through July 14, 2026 has been read by that same local vision-language model** — **1,766 documents, 2,848 pages**, in two runs ([Phase F](#phase-f--vlm-ocr-migration-post-1974)). The first replaced Tesseract on the 1,086 image-only PDFs; the second replaced the second-hand OCR layer that an [audit](docs/born-digital-audit.md) found hiding in 666 "born-digital" records, and recovered all **59 pages** that had been missing from published bodies. No document lost its text in either run (see [`sample_vlm_diff/`](sample_vlm_diff/)). The other **525** orders are genuinely born-digital and publish their own text layer. **The **74** orders added on 2027-01-01 were read by local Tesseract (`text_source: ocr`) and wait for that model.** Coverage and text are still being refined (quality-flag tuning, metadata backfill, pre-1974 segmentation review), and known gaps and limits are documented, not hidden. See [Status](#status).
 
 Vibe coded with [Claude](https://claude.ai) by [BetaNYC](https://beta.nyc).
 
@@ -57,7 +57,7 @@ Out of scope: state (gubernatorial) executive orders; agency rules and the Admin
 
 | Path                                                                         | What it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`corpus/`](corpus/)                                                         | **The published dataset** — 2,365 orders. One Markdown file per order (`corpus/YYYY/<eo_id>.md`: YAML frontmatter + full text) plus the bulk `corpus/eo.json`. `corpus/supersession.json` is the edge list from [Phase C](#phase-c--supersession-graph) (307 edges); `corpus/gpp_provenance.json` is the [Phase D](#phase-d--doris-gpp-integration) sidecar mapping each order to its GPP source item(s) — kept out of `eo.json` so the locked record schema holds. [Phase E](#phase-e--pre-1974-volume-split) adds the pre-1974 set alongside — **978 records, all 14 volumes**: `corpus/eo_pre1974.json` + `corpus/pre1974_provenance.json`, with the Markdown in `corpus/1946/`…`corpus/1973/`. `corpus/mentions.json` is the agency-lineage scan from [`lineage/`](lineage/) ([Phase G](#phase-g--agency-lineage)) — **15,331** registry-confirmed mentions, **8,262** proposed ones, **367** agency events and **294** order-to-order citation edges, each with exact character offsets into `full_text`, plus the registry record for all **179** agencies matched. It is what `nyc-eo-explorer` builds its agency pages from.                                                                                                                                                           |
+| [`corpus/`](corpus/)                                                         | **The published dataset** — 2,365 orders. One Markdown file per order (`corpus/YYYY/<eo_id>.md`: YAML frontmatter + full text) plus the bulk `corpus/eo.json`. `corpus/supersession.json` is the edge list from [Phase C](#phase-c--supersession-graph) (305 edges); `corpus/gpp_provenance.json` is the [Phase D](#phase-d--doris-gpp-integration) sidecar mapping each order to its GPP source item(s) — kept out of `eo.json` so the locked record schema holds. [Phase E](#phase-e--pre-1974-volume-split) adds the pre-1974 set alongside — **978 records, all 14 volumes**: `corpus/eo_pre1974.json` + `corpus/pre1974_provenance.json`, with the Markdown in `corpus/1946/`…`corpus/1973/`. `corpus/mentions.json` is the agency-lineage scan from [`lineage/`](lineage/) ([Phase G](#phase-g--agency-lineage)) — **18,810** registry-confirmed mentions, **7,359** proposed ones, **404** agency events and **365** order-to-order citation edges, each with exact character offsets into `full_text`, plus the registry record for all **221** agencies matched. It is what `nyc-eo-explorer` builds its agency pages from.                                                                                                                                                           |
 | [`pdfs/`](pdfs/)                                                             | **Primary source PDFs**, one per order (`pdfs/YYYY/<eo_id>.pdf`, git-LFS) — what every corpus record's text was extracted or OCR'd from.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | [`sources/gpp/`](sources/gpp/)                                               | **Second-source lineage from DORIS's Government Publications Portal.** `sources/gpp/YYYY/<eo_id>--<fileset_id>.pdf` (2,435 files) holds a GPP-scanned copy for orders that already have a primary PDF elsewhere — kept for provenance diversity, not as the record of truth (some orders have 2–3 GPP scans on file). [`sources/gpp/volumes/`](sources/gpp/volumes/) holds the 14 bound pre-1974 compilation scans (1946–1973, image-only) — human-readably named and indexed in [its own README](sources/gpp/volumes/README.md) — plus `volumes/ocr/`, the committed per-page OCR output [Phase E](#phase-e--pre-1974-volume-split) splits into records (now complete: all 14 volumes, 2,936 pages). `sources/gpp/inputs/` is the committed GPP inventory + overlap-analysis snapshot the integration re-derives from, so the merge is reproducible and CI-checkable. |
 | [`src/nyc_executive_orders/`](src/nyc_executive_orders/)                     | The Python package: harvesters (`fetch.py`, `enumerate.py`, `download.py`), the parse pipeline (`textlayer.py`, `extract.py`, `ocr.py`, `enrich.py`, `clean.py`, `build_corpus.py`), the supersession engine (`supersede.py`), the GPP integration (`gpp.py`), and the pre-1974 volume split (`vlm_ocr.py`, `volume_split.py`, `build_pre1974.py`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -65,7 +65,7 @@ Out of scope: state (gubernatorial) executive orders; agency rules and the Admin
 | [`scripts/`](scripts/)                                                       | Supervised entry points for each live harvest phase, plus the offline `run_parse.py`, `run_supersede.py`, and the Phase E pair (`run_volume_ocr.py`, `run_pre1974_build.py`) plus its `run_picture_clips.py` / `build_web_crops.py` side-cars. `run_full_vlm_pre_1974.sh` (repo root) drives the Phase E stages end-to-end, one volume at a time. All live-network scripts are gated — see each Phase section below before running one. Phase E is not: it is local compute, not a harvest.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | [`sources/ocr/`](sources/ocr/)                                               | **The post-1974 VLM OCR output** — one directory per scanned order (`sources/ocr/YYYY/<eo_id>/page_XXXX.json`), **1,766 documents, 2,848 pages**, committed as plain JSON rather than LFS. These page records are the switch for [Phase F](#phase-f--vlm-ocr-migration-post-1974): a document that has them publishes the VLM text, and deleting them takes that document back to its earlier text source. |
 | [`sample_vlm_diff/`](sample_vlm_diff/)                                       | **Before-and-after evidence for [Phase F](#phase-f--vlm-ocr-migration-post-1974)** — old text, VLM text and a unified diff for the 20 largest changes in each of the two runs (40 files), written by `scripts/report_post1974_ocr.py --stage diff`. Read [`1974-EO-001.md`](sample_vlm_diff/1974-EO-001.md) first. |
-| [`tests/`](tests/)                                                           | 496 offline tests (no live network calls); a real-data cross-check runs against the committed corpus + GPP inventory as a regression guard.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| [`tests/`](tests/)                                                           | Offline tests (no live network calls); a real-data cross-check runs against the committed corpus + GPP inventory as a regression guard.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | [`qa-ui/`](qa-ui/)                                                           | A local React+Vite app for reviewing [Phase E](#phase-e--pre-1974-volume-split) VLM OCR output — page image with bboxes, rendered Markdown, and the QA signals (ink coverage, token confidence, finish reason) side by side. Reads the committed `sources/gpp/volumes/ocr/` directly, so it works from a fresh clone; see [its own README](qa-ui/README.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | [`docs/`](docs/)                                                              | **The hand-written notes on the machine-reading work** — [`vlm-overview.md`](docs/vlm-overview.md) (a plain-English tour of the VLM pipeline), [`born-digital-audit.md`](docs/born-digital-audit.md) (the measured audit of the born-digital path), [`metrics-walkthrough.md`](docs/metrics-walkthrough.md) (what each quality metric does), [`post-1974-vlm-execution-instructions.md`](docs/post-1974-vlm-execution-instructions.md) and [`post1974-run-summary.md`](docs/post1974-run-summary.md) (the operator runbook and the first run's own failures), [`ocr-layer-cutover-instructions.md`](docs/ocr-layer-cutover-instructions.md) (the runbook and result for the second run), and [`ner_lineage_proposal.md`](docs/ner_lineage_proposal.md) (the design proposal behind [Phase G](#phase-g--agency-lineage)). |
 | `gpp_integration_report.md`, `supersession_report.md`, `pre1974_report.md`, `post1974_ocr_report.md` | Generated summaries from the latest merge / supersede / OCR-migration runs, written to the repo root by their run — regenerated every run, not hand-edited. |
@@ -96,8 +96,8 @@ Everything before ~2002 is scanned images requiring OCR; later orders are a mix 
 - [x] **Annotate supersession** (`supersedes` / `superseded_by` / `in_effect` / `establishes_entity`) — deterministic, rule-based extraction from the corpus text ([Phase C](#phase-c--supersession-graph)); metadata backfill continues.
 - [x] **Cross-verify against the City's own deposits** — DORIS Government Publications Portal integration ([Phase D](#phase-d--doris-gpp-integration)): 79 net-new orders recovered, 73 of 74 previously-unrecoverable gaps closed, dual-provenance scans added for 2,129 orders.
 - [x] **Split the pre-1974 volumes** (14 bound compilations, 1946–1973) into per-order records — **all 14 volumes OCR'd** (2,936 pages) and split into **978 records** ([Phase E](#phase-e--pre-1974-volume-split)); segmentation review and index reconciliation continue.
-- [x] **Read every post-1974 scan with a vision-language model** — **1,766** documents (**2,848 pages**) now publish local `dots.ocr` text ([Phase F](#phase-f--vlm-ocr-migration-post-1974)): 1,086 migrated from Tesseract, 680 from a PDF text layer that was second-hand OCR or was missing pages. **0** documents lost their text.
-- [x] **Trace the agencies through the orders** — [Phase G](#phase-g--agency-lineage): **15,331** agency mentions located to the character, **367** reorganization events (established / renamed / abolished / transferred) and **294** order-to-order citation edges, published as `corpus/mentions.json`. The edges exist; the graph and the review lists are open work.
+- [x] **Read the post-1974 scans with a vision-language model** (orders dated through July 14, 2026) — **1,766** documents (**2,848 pages**) now publish local `dots.ocr` text ([Phase F](#phase-f--vlm-ocr-migration-post-1974)): 1,086 migrated from Tesseract, 680 from a PDF text layer that was second-hand OCR or was missing pages. **0** documents lost their text.
+- [x] **Trace the agencies through the orders** — [Phase G](#phase-g--agency-lineage): **18,810** agency mentions located to the character, **404** reorganization events (established / renamed / abolished / transferred) and **365** order-to-order citation edges, published as `corpus/mentions.json`. The edges exist; the graph and the review lists are open work.
 - [x] **Repair the born-digital path** — the audit in [`docs/born-digital-audit.md`](docs/born-digital-audit.md) was the worklist. The gate now reads the PDF text render mode, which separated **666** scans carrying a second-hand OCR layer from the real born-digital files; the tier tests every body against the dictionary instead of a shape heuristic. Those 666, plus 14 born-digital files holding a scanned page, have since been re-read by the VLM, which recovered all **59 pages** that never reached a published body ([runbook and result](docs/ocr-layer-cutover-instructions.md)).
 - [ ] **Tune the quality flags** — `low-ink-coverage` is probably too strict, and 44 documents are still `needs-review` for a missing page the VLM has since recovered ([Phase F](#what-still-needs-work)).
 - [ ] **Maintain** it forward as new orders are signed — the [daily run](#daily-updates) finds them and opens a pull request; a person still merges it.
@@ -193,7 +193,10 @@ pull request, and running it twice changes nothing.
 - **It stops, with the corpus untouched,** if the site refuses it (403/429) or
   sends a partial list. A PDF that will not open is reported and tried again the
   next day; the other orders go through.
-- **It opens an issue** when a run fails, when an order could not be added, or
+- **If its open pull request conflicts with `main`,** it starts that branch over from `main`,
+  adds the missing orders back, and names any hand edits that were replaced in a comment.
+- **It opens an issue** when a run fails, when an order could not be added (no PDF, or no
+  readable text; it is tried again the next day), or
   when the newest order is more than 14 days old.
 
 ### Dry-run pipeline wrapper
@@ -701,7 +704,7 @@ did not parse into a reconcilable list.
 ## Phase F — VLM OCR migration (post-1974)
 
 Phase E proved the vision-language model on the oldest, hardest paper. Phase F points the same
-model at the modern scans. **Every post-1974 page that needed OCR has been read by local
+model at the modern scans. **Every page dated through July 14, 2026 that needed OCR has been read by local
 `dots.ocr`, and the corpus publishes that text** under `text_source: ocr-vlm`. It took two runs:
 
 | Run | What it replaced | Documents | Pages |
@@ -812,7 +815,8 @@ its letterhead and `EXECUTIVE ORDER NO. 57`.
 
 ### What still needs work
 
-Nothing is left to OCR. What is left is the review flags:
+The 74 orders added on 2027-01-01, and any the [daily run](#daily-updates) adds, were read by
+Tesseract and wait for the VLM. After that, what is left is the review flags:
 
 - **44 documents are `needs-review` only because of a missing page they now have.** `build_corpus.py`
   forces review on any PDF with a text-empty page, and it does not clear that verdict when the VLM
@@ -866,20 +870,20 @@ known agency name is looked for in every order.
 
 ### The four passes
 
-1. **Names we know** (`scan.py`) — all 586 searchable registry names, in one compiled pattern,
-   longest first. **15,331** finds, of which 2,560 are mayoral letterhead rather than a real
+1. **Names we know** (`scan.py`) — all 2,664 searchable registry names, in one compiled pattern,
+   longest first. **18,810** finds, of which 3,069 are mayoral letterhead rather than a real
    reference (`letterhead.py` tells them apart).
 2. **Names we do not know** (`discover.py`) — phrases shaped like agency names that pass one did
-   not match: **8,262** proposed, **616** at 3 or more sightings for a person to read. This pass is
-   not a backstop. The registry marks all 317 of its agencies `status: "active"` and fills in
-   `founding_date` / `dissolution_date` for none, so a body that was shut down can only appear
+   not match: **7,359** proposed, **579** at 3 or more sightings for a person to read. This pass is
+   not a backstop. The registry marks all 2,156 of its entries `status: "active"` and fills in
+   `founding_date` / `dissolution_date` for 4, so a body that was shut down can only appear
    here. DoITT, the Board of Estimate and the Bureau of the Budget all come from this pass, and the
    history is made of exactly those.
-3. **What an order does to an agency** (`reorg.py`) — **367** events: 272 `establishes`, 40
-   `continues`, 21 `renames`, 21 `transfers_to`, 11 `abolishes`, 1 `merges_into`, 1 `succeeds`.
-   **496** more sentences named something the passes could not attach, and each says why.
-4. **What an order does to another order** (`citations.py`) — **294** edges (`actor`, `target`,
-   `verb`, `source`, `partial`), plus **150** citations that resolve to no order we hold.
+3. **What an order does to an agency** (`reorg.py`) — **404** events: 293 `establishes`, 54
+   `continues`, 20 `renames`, 23 `transfers_to`, 12 `abolishes`, 1 `merges_into`, 1 `succeeds`.
+   **522** more sentences named something the passes could not attach, and each says why.
+4. **What an order does to another order** (`citations.py`) — **365** edges (`actor`, `target`,
+   `verb`, `source`, `partial`), plus **118** citations that resolve to no order we hold.
 
 **The promise the tests hold to:** `full_text[start:end] == text`, character for character, for
 every find in every pass and for every role inside every event. `lineage/tests/test_real_corpus.py`
@@ -906,10 +910,10 @@ uv run --no-project --with pytest python -m pytest lineage/tests -q
 regenerate and commit it whenever the corpus or the registry moves, or the explorer shows last
 month's answer. `tests/test_corpus_consistency.py` fails
 when a stored position no longer matches the text, and the daily run re-scans. The counts in this
-section describe the 2026-09-10 scan; the file carries its own current ones.
+README are from 2027-01-01; the file carries its own current ones.
 `lineage/out/` stays gitignored scratch. The file also carries the registry's own
-record for each of the 179 agencies a run matched, because a reader handed
-`"office-of-the-mayor"` and nothing else cannot label it. 121 of those rows include the agency's
+record for each of the 221 agencies a run matched, because a reader handed
+`"office-of-the-mayor"` and nothing else cannot label it. 131 of those rows include the agency's
 own description of itself, which is **CC BY-SA 4.0** — the file states that credit in
 `agency_description_credit`, and anything that displays the text has to state it too.
 
@@ -917,9 +921,9 @@ own description of itself, which is **CC BY-SA 4.0** — the file states that cr
 
 **The edges exist; the graph does not.** No agency has a lifespan, and the review lists are the
 work that closes that gap. Pass one matches names **exactly**, so OCR damage causes quiet misses —
-approximate matching is left out on purpose until somebody measures how much is missed. 265 of the
-367 events name at least one body that has no `agency_id` yet, which gives an unresolved sentence
-rather than a silent link. `renames` is review-grade: 21 events, and a hand check of 5 found 2
+approximate matching is left out on purpose until somebody measures how much is missed. 295 of the
+404 events name at least one body that has no `agency_id` yet, which gives an unresolved sentence
+rather than a silent link. `renames` is review-grade: 20 events, and an earlier hand check of 5 found 2
 wrong ("designated as the administering agency" is a job, not a rename). Every limit is enumerated
 in [`lineage/README.md`](lineage/README.md) under "What it does not do".
 
@@ -935,11 +939,10 @@ corpus, and the result — **2,365 orders** — is published in [`corpus/`](corp
 local compute, not a harvest — adding **978 more records** for a repository total of **3,343
 documents**.
 
-**The OCR is finished.** [Phase F](#phase-f--vlm-ocr-migration-post-1974) has read every post-1974
-scan with the same local vision-language model Phase E uses — **1,766 documents, 2,848 pages** —
+**The VLM has read every scan dated through July 14, 2026.** [Phase F](#phase-f--vlm-ocr-migration-post-1974) read them with the same local vision-language model Phase E uses — **1,766 documents, 2,848 pages** —
 and the corpus publishes that text under `text_source: ocr-vlm`. The other **525** orders are
-genuinely born-digital. The 74 orders added on 2027-01-01 are read by Tesseract and wait for the VLM. **0 documents
-lost their text** in either run, all **59 pages** that were missing from published bodies are
+labelled born-digital; 8 of them are really scans that Acrobat redrew with made-up fonts, and still need the VLM. The 74 orders added on 2027-01-01 were read by
+Tesseract (`text_source: ocr`) and wait for the VLM. **0 documents lost their text** in either run, all **59 pages** that were missing from published bodies are
 recovered, and the 228 documents that read `$` for `§` now read `§`. See
 [`sample_vlm_diff/`](sample_vlm_diff/) for the before-and-after.
 
@@ -951,7 +954,7 @@ mis-tuned ink threshold or by a page that has since been recovered
 It is the most complete open compilation of NYC mayoral executive orders we know of, but it is
 **not yet authoritative**: OCR text of the oldest scans is imperfect (faithful to the source,
 not perfected), and while the
-supersession graph is populated (Phase C: 307 edges, 169 regular
+supersession graph is populated (Phase C: 305 edges, 167 regular
 orders computed out of force), metadata backfill continues. The Phase D merge closed all but
 **2 known-missing numbered orders** — Bloomberg EO 59 and Adams EEO 471 — confirmed absent from
 every source we've checked, including GPP's own deposits; both are now accountability findings
@@ -971,11 +974,11 @@ against. All of that is enumerated per volume in `pre1974_report.md`. Gaps are l
 hidden. See [Want to help?](#want-to-help) below.
 
 **The agencies are now traced through the text.** [Phase G](#phase-g--agency-lineage) locates
-**15,331** agency mentions to the character, proposes **8,262** names the registry does not
-carry, and reads **367** reorganization events and **294** order-to-order citation edges out of
+**18,810** agency mentions to the character, proposes **7,359** names the registry does not
+carry, and reads **404** reorganization events and **365** order-to-order citation edges out of
 the sentences — published as `corpus/mentions.json`, which is what `nyc-eo-explorer` builds its
-agency pages from. Read it as **review-grade, not finished**: 265 of the 367 events name a body
-with no `agency_id` yet, 496 sentences resolved to nothing, and no agency has a lifespan, so
+agency pages from. Read it as **review-grade, not finished**: 295 of the 404 events name a body
+with no `agency_id` yet, 522 sentences resolved to nothing, and no agency has a lifespan, so
 there is a set of edges here and not yet a graph.
 
 ## Want to help?
@@ -990,8 +993,8 @@ This is early-stage, openly built infrastructure — there's concrete work ready
   `src/nyc_executive_orders/`, no GPU needed: clear the text-empty-page verdict in `build_corpus.py`
   once the VLM has supplied the page, and re-tune `MIN_COVERED_FRACTION` in `vlm_pages.py` against
   the 2,848 committed page records.
-- **The lineage review lists ([Phase G](#phase-g--agency-lineage))** — **616** proposed agency
-  names seen 3 or more times, and **496** reorganization sentences that named a body the scan
+- **The lineage review lists ([Phase G](#phase-g--agency-lineage))** — **579** proposed agency
+  names seen 3 or more times, and **522** reorganization sentences that named a body the scan
   could not attach. The `one-side-only` half of the second list is the part that pays: each row
   names a body that belongs in `lineage/data/extra_agencies.json`, and every name moved across
   turns unresolved sentences into edges on the next run. No GPU, no registry needed for the
@@ -1005,7 +1008,7 @@ This is early-stage, openly built infrastructure — there's concrete work ready
 ```bash
 git clone https://github.com/BetaNYC/nyc-executive-orders.git && cd nyc-executive-orders
 git lfs install && git lfs pull        # source PDFs are LFS-tracked
-uv run --with pytest python -m pytest  # 496 tests, offline, no network
+uv run --with pytest python -m pytest  # offline, no network
 ```
 
 That is everything you need for the corpus, the tests, and all of the Phase E work *except*
