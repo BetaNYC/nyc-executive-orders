@@ -366,3 +366,33 @@ def test_an_order_that_keeps_a_part_is_not_out_of_force(text, partial):
     annotate_records(records, result)
     assert {e.partial for e in result.edges if e.target == "2000-EO-048"} == {partial}
     assert records[0]["in_effect"] is (None if partial else False)
+
+
+@pytest.mark.parametrize("actor, text, target, expected", [
+    # 1976-EO-073 s.4: the revocation is inside quoted text and names other orders.
+    ("1976-EO-073", "§ 4. Former paragraph 7 of Executive Order No. 2 dated January 1, 1974, as "
+     "amended by Executive Order No. 40 dated September 25, 1975 shall be renumbered paragraph "
+     "8 thereof. It shall read as follows: \"8. Executive Order No. 9 dated March 4, 1966 and "
+     "Executive Order No. 4 dated January 28, 1970 are hereby rescinded.\"", "1975-EO-040", None),
+    # 1986-EO-105 s.1: only Section 1(b) goes.
+    ("1986-EO-105", "Section 1. Prior order amended. Section 1(b) of prior Executive Order No. 16, "
+     "dated July 26, 1978, as amended by Executive Order No. 78, dated October 5, 1984, is hereby "
+     "repealed.", "1978-EO-016", None),
+    ("1986-EO-105", "Section 1. Prior order amended. Section 1(b) of prior Executive Order No. 16, "
+     "dated July 26, 1978, as amended by Executive Order No. 78, dated October 5, 1984, is hereby "
+     "repealed.", "1984-EO-078", None),
+    # 2026-EO-024 s.17: "Section 4 of" a later item does not cut the list short.
+    ("2026-EO-024", "§ 17. Executive Order No. 48, dated February 22, 2000; Section 4 of Executive "
+     "Order\nNo. 4, dated January 31, 2022; and Executive Order No. 13, dated April 6, 2022 are "
+     "hereby REVOKED.", "2000-EO-048", False),
+    ("2026-EO-024", "§ 17. Executive Order No. 48, dated February 22, 2000; Section 4 of Executive "
+     "Order\nNo. 4, dated January 31, 2022; and Executive Order No. 13, dated April 6, 2022 are "
+     "hereby REVOKED.", "2022-EO-004", None),
+    # 1976-EO-050 s.9: a quoted title is not a clause boundary.
+    ("1976-EO-050", "§ 9. Executive Order No. 19, dated July 29, 1974 and entitled \"Submission of "
+     "Space Requests\" is hereby repealed.", "1974-EO-019", False),
+])
+def test_what_the_revoking_clause_really_covers(actor, text, target, expected):
+    records = [_rec(target, int(target[:4])), _rec(actor, int(actor[:4]), full_text=text)]
+    annotate_records(records, compute(records, []))
+    assert records[0]["in_effect"] is expected

@@ -1,6 +1,6 @@
 # Supersession graph — extraction report
 
-Corpus records: **2365**  |  Edges: **307**  |  Dangling citations: **148**  |  Extension citations skipped: **1775**
+Corpus records: **2365**  |  Edges: **305**  |  Dangling citations: **140**  |  Extension citations skipped: **1774**
 
 Deterministic, rule-based extraction (no LLM, no network). Body citations resolve year-scoped from the cited date; the containing order is the actor. Header XREFs (`X AMENDED BY Y`) make Y the actor.
 
@@ -10,12 +10,12 @@ Deterministic, rule-based extraction (no LLM, no network). Body citations resolv
 |---|---:|---:|---:|
 | amended | 115 | 0 | 115 |
 | repealed | 69 | 0 | 69 |
-| rescinded | 4 | 0 | 4 |
-| revoked | 112 | 0 | 112 |
+| rescinded | 1 | 0 | 1 |
+| revoked | 113 | 0 | 113 |
 | superseded | 7 | 0 | 7 |
-| **all** | 307 | 0 | 307 |
+| **all** | 305 | 0 | 305 |
 
-Of these, **79** are section/paragraph-scoped (partial) edits — recorded as edges but excluded from the `in_effect` computation (a partial repeal does not take an order out of force).
+Of these, **105** are section/paragraph-scoped (partial) edits — recorded as edges but excluded from the `in_effect` computation (a partial repeal does not take an order out of force).
 
 ## `in_effect` distribution
 
@@ -23,8 +23,8 @@ Regular EOs only carry a computed value; emergency EOs are `null` in v1 (expiry 
 
 | value | all | regular only |
 |---|---:|---:|
-| false | 169 | 169 |
-| null | 2196 | 814 |
+| false | 167 | 167 |
+| null | 2198 | 816 |
 | true | 0 | 0 |
 
 `false` regular EOs = wholly revoked/superseded by a resolvable in-corpus order. No EO is set `true` (we never assert a historical order is still in force without a principled basis).
@@ -33,26 +33,26 @@ Regular EOs only carry a computed value; emergency EOs are `null` in v1 (expiry 
 
 Recorded here, never written into the fields. `not-in-corpus` = the cited order was never archived; `no-year` = the citation carried no date, so it could not be year-scoped (never guessed by number alone).
 
-- **no-year**: 87
-- **not-in-corpus**: 61
+- **no-year**: 83
+- **not-in-corpus**: 57
 
 Distinct unrecoverable targets (most-cited first):
 
-- `1970-EO-020` — cited 5×
-- `1971-EO-031` — cited 5×
 - `1968-EO-071` — cited 4×
-- `1970-EO-023` — cited 4×
+- `1970-EO-020` — cited 4×
+- `1971-EO-031` — cited 4×
+- `1970-EO-023` — cited 3×
 - `1966-EO-009` — cited 3×
 - `1970-EO-004` — cited 3×
 - `1973-EO-074` — cited 3×
 - `1965-EO-178` — cited 3×
-- `1971-EO-074` — cited 2×
 - `1970-EO-021` — cited 2×
 - `1968-EO-084` — cited 2×
 - `1967-EO-038` — cited 2×
 - `1969-EO-109` — cited 2×
 - `1970-EO-007` — cited 2×
 - `2023-EO-011` — cited 1×
+- `1971-EO-074` — cited 1×
 - `1973-EO-075` — cited 1×
 - `1957-EO-038` — cited 1×
 - `1962-EO-024` — cited 1×
