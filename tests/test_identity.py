@@ -29,6 +29,13 @@ def test_emergency_dotted_label_preserved():
     assert mint_eo_id(2026, "2.37", is_emergency=True) == "2026-EEO-2.37"
 
 
+def test_emergency_leading_zero_is_the_same_order():
+    """The City's titles write both "08" and "8"; one order must not get two ids."""
+    assert mint_eo_id(2026, "08", is_emergency=True) == mint_eo_id(2026, "8", is_emergency=True)
+    assert mint_eo_id(2026, "01.5", is_emergency=True) == "2026-EEO-1.5"
+    assert mint_eo_id(2026, "1.08", is_emergency=True) == "2026-EEO-1.08"
+
+
 def _id_from_title(title: str, year: int = 2026) -> str:
     """Mirror the harvest's title -> eo_id path (parse then mint)."""
     return mint_eo_id(year, parse_number(title), parse_is_emergency(title))

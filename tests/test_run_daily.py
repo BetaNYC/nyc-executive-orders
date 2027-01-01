@@ -392,3 +392,14 @@ def test_a_leading_zero_in_the_citys_title_is_the_same_number(run):
     """January 2026: the City listed "Executive Order 08"; the page prints "No. 8"."""
     added, _, _ = run([_item("08")], pdf={_pdf_url("08"): _pdf("8")})
     assert added == ["2026-EO-008"]
+
+
+def test_an_emergency_order_listed_as_08_then_8_goes_in_once(run):
+    """Both reviewers of PR #25 got two ids for this one order."""
+    def listed(number):
+        item = {**_item(number), "title": f"Emergency Executive Order {number}"}
+        return run([item], pdf={_pdf_url(number): _pdf("8", heading="EMERGENCY EXECUTIVE ORDER No.")},
+                   name=number)[0]
+
+    assert listed("08") == ["2026-EEO-8"]
+    assert listed("8") == []

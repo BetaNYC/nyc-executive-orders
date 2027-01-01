@@ -53,9 +53,10 @@ def mint_eo_id(year: int, number: int | str | None, is_emergency: bool) -> str:
         label = str(number).strip()
         if is_emergency:
             # Emergency numbering is a mixed integer/dotted scheme; preserve the
-            # label literally so dotted pairs (1.37 vs 2.37) stay distinct and
-            # ids line up with the city's own short ids (eeo-718, eeo-1.37).
-            num = label
+            # label so dotted pairs (1.37 vs 2.37) stay distinct and ids line up
+            # with the city's own short ids (eeo-718, eeo-1.37). Only leading
+            # zeros go: "08" and "8" are one order, and must not publish twice.
+            num = re.sub(r"^0+(?=\d)", "", label)
         elif label.isdigit():
             # Regular EOs are a plain integer sequence — zero-pad for sortability.
             num = f"{int(label):03d}"
